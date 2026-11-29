@@ -1,0 +1,182 @@
+{
+  "date": "2026-11-29",
+  "story_window": "2026-11-28",
+  "dek": "Guides on keeping Collector traces across a restart, and on tracing, evaluating and auditing AI agents.",
+  "stories": [
+    {
+      "title": "Keep Collector spans on disk so a restart does not drop them",
+      "url": "https://telemetry.dev/blog/opentelemetry-collector-persistent-queue-setup",
+      "publisher": "telemetry.dev",
+      "published": "2026-11-28",
+      "category_key": "observability",
+      "summary": "The OpenTelemetry Collector can keep exporter batches on disk instead of only in memory. A guide shows how to wire storage, mount durable disk, and prove the setup with a kill test.",
+      "body": [
+        "The OpenTelemetry Collector is a service that receives and exports traces from AI applications and agents. A span is a record of one operation in a trace. Telemetry.dev is a service that accepts standard OpenTelemetry traces from those applications. By default, an exporter's sending queue lives only in memory. A Collector restart then empties that queue, and waiting spans disappear. One agent run can emit many spans.",
+        "A Telemetry.dev guide shows how to keep accepted but undelivered batches on disk. First, add a file storage extension and point the exporter sending queue at it. Then place the storage directory on a disk that outlives the Collector process. In Docker, mount a named volume at the queue path. In Kubernetes, give each replica its own persistent volume through a StatefulSet. A shared volume or a temporary empty directory does not provide this protection.",
+        "Prove the setup before you trust it. Send a known number of spans while the backend is unreachable. Then stop the Collector abruptly, restart it, bring the backend back, and count the spans that arrive. A persistent queue does not guarantee delivery. It does not protect spans that never reached the queue, or spans dropped when the queue is full. It also does not cover exhausted retries, a lost disk, or spans still in an application buffer."
+      ],
+      "format": "full",
+      "takeaway": "Engineers who send agent traces through a Collector should store the sending queue on durable disk and prove it with a hard-kill test.",
+      "image": "/edition-images/2026-11-29/persistent-queue.webp",
+      "image_width": 1280,
+      "image_height": 720,
+      "image_provenance": {
+        "kind": "generated-editorial",
+        "generator": "built-in-imagegen",
+        "prompt": "Use case: infographic-diagram. Asset type: newspaper story infographic, a standalone PNG.\nPrimary request: explain how an OpenTelemetry Collector persistent queue keeps waiting trace batches on disk across a restart.\nSource-supported facts: the exporter sending queue is in memory by default; file storage on a durable disk keeps accepted but undelivered batches across a Collector restart; this is not a delivery guarantee.\nStyle: warm newsprint paper, dark ink, restrained rust or brown accent, generous spacing, typography and layout similar to the reference newspaper infographic.\nComposition: landscape, about 16:9; a clear title and 4 connected boxes plus a footer label; readable at article width.\nText (verbatim, exact spelling, no extra words):\nTitle: Keep waiting spans on disk\nBox 1: Agent traces enter Collector\nBox 2: Waiting batches stored on disk\nBox 3: Collector restarts\nBox 4: Batches export to backend\nFooter: Persistence is not a delivery guarantee\nConstraints: no invented metrics, no unsupported product architecture, no fake screenshots, no logos, no \"AI-generated\" label, footer, caption or watermark text; preserve source/editorial distinction. Do not add any words other than the verbatim text above.",
+        "based_on": [
+          "https://telemetry.dev/blog/opentelemetry-collector-persistent-queue-setup"
+        ],
+        "reviewed": true,
+        "sha256": "162b0b4335858d3236e073b2051696bb123c46bcf61402c8d2c9160626e3d649",
+        "optimization": {
+          "format": "webp",
+          "quality": 82,
+          "max_width": 1440,
+          "source_sha256": "3f372e0c2e3c6ed01b45acd212d592fc589bd8a31fc0c2a972c2a1afb78da384"
+        }
+      },
+      "source": "news",
+      "interest_score": 8,
+      "dedupe_key": "article:telemetry.dev/blog/opentelemetry-collector-persistent-queue-setup",
+      "score_reason": "Practical primary-source instrumentation guidance that prevents loss of agent traces across a Collector restart.",
+      "source_evidence": {
+        "url": "https://telemetry.dev/blog/opentelemetry-collector-persistent-queue-setup",
+        "publication_date": "2026-11-28",
+        "raw_date": "2026-11-28T10:02:05.735Z",
+        "method": "Primary page has article:published_time 2026-11-28T10:02:05.735Z and a time element with the same datetime, displayed as November 28, 2026."
+      }
+    },
+    {
+      "title": "Trace, evaluate and audit AI agents as three separate jobs",
+      "url": "https://www.metwaves.com/blog/ai-agent-observability",
+      "publisher": "Metwaves",
+      "published": "2026-11-28",
+      "category_key": "observability",
+      "summary": "A production guide recommends tracing every agent run with OpenTelemetry, scoring quality separately, and writing a distinct append-only audit trail for regulated work.",
+      "body": [
+        "A Metwaves production guide explains how to monitor and audit an AI agent. OpenTelemetry is an open standard for traces and metrics. It now has agreed names for an agent run, each model call and each tool call.",
+        "Teams often buy one tool and expect it to do monitoring, evaluation and audit. Monitoring asks what happened in a run and why it was slow or expensive. Evaluation asks whether the agent is still right often enough. An audit trail asks who did what, to which record, and with whose approval.",
+        "The recommended first step is to trace every agent run as OpenTelemetry spans. Record tokens, cost, latency, errors and approvals on those spans. Alert on cost per task, error rate and how often cases are escalated. The guide also recommends a fixed test set before every change, plus scored samples of live runs. Message content stays out of traces unless you opt in. Turn content capture on only where the data may sit in your tracing tool, and redact personal, health or payment data.",
+        "For regulated work, write a separate, append-only audit trail. That trail should record who asked, what the agent did, to which record, and who approved it. The guide says nobody should be able to change those events after they are written."
+      ],
+      "format": "full",
+      "takeaway": "Teams that operate agents should trace each run with OpenTelemetry, and keep evaluation and audit as separate workflows.",
+      "image": "/edition-images/2026-11-29/three-jobs.webp",
+      "image_width": 1280,
+      "image_height": 720,
+      "image_provenance": {
+        "kind": "generated-editorial",
+        "generator": "built-in-imagegen",
+        "prompt": "Use case: infographic-diagram. Asset type: newspaper story infographic, a standalone PNG.\nPrimary request: explain that monitoring, evaluation and audit of an AI agent are three separate jobs.\nSource-supported facts: observability asks what happened in a run; evaluation asks whether the agent is still right; an audit trail asks who did what, to which record, and with whose approval; the first recommended step is to trace each run as OpenTelemetry spans.\nStyle: warm newsprint paper, dark ink, restrained rust or brown accent, generous spacing, typography and layout similar to the reference newspaper infographic.\nComposition: landscape, about 16:9; a clear title, three equal columns, and a footer label; readable at article width.\nText (verbatim, exact spelling, no extra words):\nTitle: Three jobs for an AI agent\nColumn 1 heading: Observability\nColumn 1 label: What happened\nColumn 2 heading: Evaluation\nColumn 2 label: Was it right\nColumn 3 heading: Audit trail\nColumn 3 label: Who did what\nFooter: Trace each run as OpenTelemetry spans\nConstraints: no invented metrics, no unsupported product architecture, no fake screenshots, no logos, no \"AI-generated\" label, footer, caption or watermark text; preserve source/editorial distinction. Do not add any words other than the verbatim text above.",
+        "based_on": [
+          "https://www.metwaves.com/blog/ai-agent-observability"
+        ],
+        "reviewed": true,
+        "sha256": "65b57354f6b5e22de7904e9352d75d76cc9d6382cfb42d9c02ae25ef8644fbdd",
+        "optimization": {
+          "format": "webp",
+          "quality": 82,
+          "max_width": 1440,
+          "source_sha256": "ff31630c434f297a2971c3ba2fa25bea55d5fc4953d201e87c5e988e75759a55"
+        }
+      },
+      "source": "news",
+      "interest_score": 7,
+      "dedupe_key": "article:www.metwaves.com/blog/ai-agent-observability",
+      "score_reason": "Eligible operational guidance that separates observability, evaluation and audit, with less force than a first-party product change.",
+      "source_evidence": {
+        "url": "https://www.metwaves.com/blog/ai-agent-observability",
+        "publication_date": "2026-11-28",
+        "raw_date": "2026-11-28T17:00:00Z",
+        "method": "The article states Published November 28, 2026. The WordPress REST API reports date_gmt 2026-11-28T17:00:00Z for slug ai-agent-observability. A later modified_gmt of 2026-11-28T17:59:20Z is a same-day update, not the publication date."
+      }
+    }
+  ],
+  "research": {
+    "status": "complete",
+    "completed_sources": [
+      "hn",
+      "news",
+      "github"
+    ],
+    "checked_urls": [
+      "https://arize.com/blog/",
+      "https://arize.com/blog/all/",
+      "https://langfuse.com/blog",
+      "https://langfuse.com/changelog",
+      "https://www.langchain.com/blog",
+      "https://www.braintrust.dev/blog",
+      "https://docs.braintrust.dev/changelog",
+      "https://opentelemetry.io/blog/",
+      "https://www.elastic.co/observability-labs/blog",
+      "https://www.datadoghq.com/blog/",
+      "https://www.datadoghq.com/blog/index.xml",
+      "https://www.honeycomb.io/blog/",
+      "https://changelog.honeycomb.io/",
+      "https://www.digitalocean.com/blog",
+      "https://www.splunk.com/en_us/blog/observability.html",
+      "https://help.splunk.com/en/splunk-observability-cloud/release-notes/november-2026",
+      "https://www.dynatrace.com/news/",
+      "https://telemetry.dev/blog",
+      "https://telemetry.dev/blog/opentelemetry-collector-persistent-queue-setup",
+      "https://www.metwaves.com/blog/ai-agent-observability",
+      "https://www.metwaves.com/wp-json/wp/v2/posts?slug=ai-agent-observability"
+    ],
+    "excluded": [
+      {
+        "url": "https://news.ycombinator.com/item?id=50680510",
+        "reason": "ArXiv paper on distinguishing training from inference via GPU cable current; not AI observability."
+      },
+      {
+        "url": "https://news.ycombinator.com/item?id=50680076",
+        "reason": "Open discussion about what people do while agents work; not an observability publication."
+      },
+      {
+        "url": "https://news.ycombinator.com/item?id=50678533",
+        "reason": "Show HN about the Netflix Prize challenge; not AI observability."
+      },
+      {
+        "url": "https://news.ycombinator.com/item?id=50678283",
+        "reason": "Ask HN about copyright for AI-generated code; not AI observability."
+      },
+      {
+        "url": "https://news.ycombinator.com/item?id=50676699",
+        "reason": "Show HN for an iPhone control CLI; not AI observability."
+      },
+      {
+        "url": "https://news.ycombinator.com/item?id=50673729",
+        "reason": "Discussion of Claude training opt-out; not AI observability."
+      },
+      {
+        "url": "https://langfuse.com/changelog/2026-11-27-ai-gateway-guardrails",
+        "reason": "Original publication is 2026-11-27, outside the 2026-11-28 window; already in the 2026-11-28 edition."
+      },
+      {
+        "url": "https://langfuse.com/changelog/2026-11-27-organization-model-definitions",
+        "reason": "Original publication is 2026-11-27, outside the window; already in the 2026-11-28 edition."
+      },
+      {
+        "url": "https://merge.news/post/By6AykPhXjFWY8iKzKQf",
+        "reason": "Secondary aggregator dated 2026-11-28; Splunk official Observability Cloud release notes and A2A docs show the Agent-to-Agent AI Assistant capability as of 2026-11-12, with the November notes last updated 2026-11-24."
+      },
+      {
+        "url": "https://www.digitalocean.com/blog/now-generally-available-insights",
+        "reason": "DigitalOcean Insights GA is dated November 24, 2026, outside the window."
+      },
+      {
+        "url": "https://www.elastic.co/observability-labs/blog/elastic-observability-9-6-apm-llm-tracing-ai-sre",
+        "reason": "Original publication is November 23, 2026, outside the window."
+      },
+      {
+        "url": "https://www.groundcover.com/blog/claude-platform-tracing-groundcover",
+        "reason": "Original publication is November 22, 2026, outside the window."
+      },
+      {
+        "url": "https://logz.io/news-posts/ai-observability/",
+        "reason": "Original publication is November 17, 2026, outside the window."
+      }
+    ],
+    "note": "Scoped sweep of the 2026-11-28 HN candidates, eight GitHub watchlist release checks (zero stable releases in the window), and configured official publisher surfaces, supplemented by exact-date searches. Splunk's observability blog index returned HTTP 403, so the official November 2026 Observability Cloud release notes were checked instead; they contain no 2026-11-28 items and were last updated 2026-11-24. Honeycomb changelog dateModified of 2026-11-29 is an index modification time, not a new post; the latest changelog entry is 2026-11-25. Datadog blog RSS has no 2026-11-28 item. Not an exhaustive web sweep. No dateModified or HN submission time was used as publication evidence."
+  }
+}

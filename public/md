@@ -1,53 +1,43 @@
-# AI Observability Daily — 2026-11-28
+# AI Observability Daily — 2026-11-29
 
 By Soumendra Kumar Sahoo
 
 Canonical: https://tidytraces.com/
-Coverage window: 2026-11-27
+Coverage window: 2026-11-28
 
-## Langfuse adds guardrails that redact sensitive content before trace capture
+## Keep Collector spans on disk so a restart does not drop them
 
-Source: Langfuse — https://langfuse.com/changelog/2026-11-27-ai-gateway-guardrails
-Published: 2026-11-27
+Source: telemetry.dev — https://telemetry.dev/blog/opentelemetry-collector-persistent-queue-setup
+Published: 2026-11-28
 Channel: news
 
-Langfuse is an AI engineering platform that traces and evaluates model applications. Its AI Gateway now offers guardrails for sensitive content in requests and model responses. Teams can configure detection for personal information, secrets, prompt injection and custom patterns, or connect an existing Amazon Bedrock guardrail.
+The OpenTelemetry Collector is a service that receives and exports traces from AI applications and agents. A span is a record of one operation in a trace. Telemetry.dev is a service that accepts standard OpenTelemetry traces from those applications. By default, an exporter's sending queue lives only in memory. A Collector restart then empties that queue, and waiting spans disappear. One agent run can emit many spans.
 
-A matching rule can block traffic, replace sensitive text with a label, or log matches for monitoring. Langfuse says replacement happens before the content is forwarded or returned and before full trace capture. Rules can apply across an organization, or they can target particular users and API keys. A rule can cover the latest turn, the full input, the model output, or both. The announcement describes configurable controls. It does not report detection accuracy.
+A Telemetry.dev guide shows how to keep accepted but undelivered batches on disk. First, add a file storage extension and point the exporter sending queue at it. Then place the storage directory on a disk that outlives the Collector process. In Docker, mount a named volume at the queue path. In Kubernetes, give each replica its own persistent volume through a StatefulSet. A shared volume or a temporary empty directory does not provide this protection.
 
-Why it matters: Teams capturing model traffic should check rule scope and test redaction with representative sensitive inputs before relying on the resulting traces.
+Prove the setup before you trust it. Send a known number of spans while the backend is unreachable. Then stop the Collector abruptly, restart it, bring the backend back, and count the spans that arrive. A persistent queue does not guarantee delivery. It does not protect spans that never reached the queue, or spans dropped when the queue is full. It also does not cover exhausted retries, a lost disk, or spans still in an application buffer.
 
-![Langfuse adds guardrails that redact sensitive content before trace capture](/edition-images/2026-11-28/guardrails-revised.webp)
+Why it matters: Engineers who send agent traces through a Collector should store the sending queue on durable disk and prove it with a hard-kill test.
 
-## Langfuse shares model pricing definitions across projects
+![Keep Collector spans on disk so a restart does not drop them](/edition-images/2026-11-29/persistent-queue.webp)
 
-Source: Langfuse — https://langfuse.com/changelog/2026-11-27-organization-model-definitions
-Published: 2026-11-27
+## Trace, evaluate and audit AI agents as three separate jobs
+
+Source: Metwaves — https://www.metwaves.com/blog/ai-agent-observability
+Published: 2026-11-28
 Channel: news
 
-Langfuse is an AI engineering platform that traces model applications and helps teams measure their costs. Organization owners and administrators can now define model prices once for every project, rather than repeat custom definitions in each project. Shared definitions can use custom or negotiated rates, or start from a cloned Langfuse default.
+A Metwaves production guide explains how to monitor and audit an AI agent. OpenTelemetry is an open standard for traces and metrics. It now has agreed names for an agent run, each model call and each tool call.
 
-When Langfuse resolves a model for cost inference, it checks project definitions first, then organization definitions, then Langfuse defaults. A team can clone an organization definition into a project to override it there. Organization definitions can also be synchronized through the Organization Models API. The project Models API now returns a scope field for each model and deprecates its earlier managed-model flag. The changelog does not claim that changing a definition alters provider billing.
+Teams often buy one tool and expect it to do monitoring, evaluation and audit. Monitoring asks what happened in a run and why it was slow or expensive. Evaluation asks whether the agent is still right often enough. An audit trail asks who did what, to which record, and with whose approval.
 
-Why it matters: Teams comparing inferred model costs across projects should check shared rates and any project overrides against their actual contracts.
+The recommended first step is to trace every agent run as OpenTelemetry spans. Record tokens, cost, latency, errors and approvals on those spans. Alert on cost per task, error rate and how often cases are escalated. The guide also recommends a fixed test set before every change, plus scored samples of live runs. Message content stays out of traces unless you opt in. Turn content capture on only where the data may sit in your tracing tool, and redact personal, health or payment data.
 
-![Langfuse shares model pricing definitions across projects](/edition-images/2026-11-28/pricing.webp)
+For regulated work, write a separate, append-only audit trail. That trail should record who asked, what the agent did, to which record, and who approved it. The guide says nobody should be able to change those events after they are written.
 
-## Railtown plans model comparisons using data from agent runs
+Why it matters: Teams that operate agents should trace each run with OpenTelemetry, and keep evaluation and audit as separate workflows.
 
-Source: Railtown AI · Newsfile — https://www.newsfilecorp.com/release/326088
-Published: 2026-11-27
-Channel: news
-
-Railtown AI builds agent development and observability tools, including the Conductr cloud platform. It has announced on-demand model evaluation capabilities intended to help teams assess alternative models against the quality and reliability needs of an application. The company says its observability technology can run locally or through Conductr and provides visibility into agent execution during development and production.
-
-The proposed evaluation uses historical execution data captured from real agent runs. Teams can use the comparison to investigate whether a smaller model or a different deployment environment is suitable for a workload. The announced options include commercial cloud models, Apple on-device models, and Apple's Private Cloud Compute where available. They also include open-weight models hosted on infrastructure that the user controls. Railtown also describes combining the capability with its open-source Railtracks Swift agent development kit for Apple developers.
-
-The announcement does not provide benchmark results or a detailed evaluation procedure, so its cost and quality benefits remain company expectations. Railtown expects to make the capability available soon and says it plans a technical blog demonstrating its use.
-
-Why it matters: Teams considering model substitutions can watch for the technical guide and compare alternatives against their own quality and reliability requirements.
-
-![Railtown plans model comparisons using data from agent runs](/edition-images/2026-11-28/railtown-evaluation-revised.webp)
+![Trace, evaluate and audit AI agents as three separate jobs](/edition-images/2026-11-29/three-jobs.webp)
 
 ---
 
