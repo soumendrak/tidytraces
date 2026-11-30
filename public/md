@@ -1,43 +1,47 @@
-# AI Observability Daily — 2026-11-29
+# AI Observability Daily — 2026-11-30
 
 By Soumendra Kumar Sahoo
 
 Canonical: https://tidytraces.com/
-Coverage window: 2026-11-28
+Coverage window: 2026-11-29
 
-## Keep Collector spans on disk so a restart does not drop them
+## Tell a Collector memory refusal apart from a full export queue
 
-Source: telemetry.dev — https://telemetry.dev/blog/opentelemetry-collector-persistent-queue-setup
-Published: 2026-11-28
+Source: telemetry.dev — https://telemetry.dev/blog/opentelemetry-collector-memory-limiter-why-it-refuses-spans
+Published: 2026-11-29
 Channel: news
 
-The OpenTelemetry Collector is a service that receives and exports traces from AI applications and agents. A span is a record of one operation in a trace. Telemetry.dev is a service that accepts standard OpenTelemetry traces from those applications. By default, an exporter's sending queue lives only in memory. A Collector restart then empties that queue, and waiting spans disappear. One agent run can emit many spans.
+The OpenTelemetry Collector is a service that receives traces from applications and agents, and then exports them. The memory_limiter is a processor that checks heap use on a timer. Telemetry.dev is a service that accepts standard OpenTelemetry traces from AI applications and agents.
 
-A Telemetry.dev guide shows how to keep accepted but undelivered batches on disk. First, add a file storage extension and point the exporter sending queue at it. Then place the storage directory on a disk that outlives the Collector process. In Docker, mount a named volume at the queue path. In Kubernetes, give each replica its own persistent volume through a StatefulSet. A shared volume or a temporary empty directory does not provide this protection.
+A Telemetry.dev guide explains the message "data refused due to high memory usage." This message is backpressure, not proof that spans were lost. Agent runs often emit a burst of spans, such as a model call and tool steps. The hard limit is limit_mib. The soft limit is that hard limit minus spike_limit_mib. Refusals start at the soft limit. The guide uses a hard limit of 4,000 MiB and a spike allowance of 800 MiB, so refusals start at 3,200 MiB.
 
-Prove the setup before you trust it. Send a known number of spans while the backend is unreachable. Then stop the Collector abruptly, restart it, bring the backend back, and count the spans that arrive. A persistent queue does not guarantee delivery. It does not protect spans that never reached the queue, or spans dropped when the queue is full. It also does not cover exhausted retries, a lost disk, or spans still in an application buffer.
+A sender that retries can deliver the refused batch after memory recovers. A sender that does not retry loses the batch. Watch otelcol_receiver_refused_* for limiter refusals at the front of the pipeline. Watch otelcol_exporter_enqueue_failed_* for a full sending queue at the back.
 
-Why it matters: Engineers who send agent traces through a Collector should store the sending queue on durable disk and prove it with a hard-kill test.
+First, place memory_limiter first in every pipeline, before the batch processor. Then set GOMEMLIMIT near 80 percent of the hard memory limit. If refusals are routine, give the Collector more memory. If a slow exporter holds batches in memory, fix that path first.
 
-![Keep Collector spans on disk so a restart does not drop them](/edition-images/2026-11-29/persistent-queue.webp)
+Why it matters: Engineers who send agent traces through a Collector should treat memory refusals as a sizing signal, confirm that senders retry, and use the two metric families to see which side failed.
 
-## Trace, evaluate and audit AI agents as three separate jobs
+![Tell a Collector memory refusal apart from a full export queue](/edition-images/2026-11-30/memory-limiter.webp)
 
-Source: Metwaves — https://www.metwaves.com/blog/ai-agent-observability
-Published: 2026-11-28
+## Trace the whole AI request, not only the model call
+
+Source: lukaswalter.dev — https://www.lukaswalter.dev/posts/observe-the-whole-ai-request-not-just-the-model-call/
+Published: 2026-11-29
 Channel: news
 
-A Metwaves production guide explains how to monitor and audit an AI agent. OpenTelemetry is an open standard for traces and metrics. It now has agreed names for an agent run, each model call and each tool call.
+OpenTelemetry is an open standard for traces and metrics. A span is a record of one operation in a trace. A guide by Lukas Walter explains how to observe an AI request beyond the model call. The support assistant cases in the guide are hypothetical, not measurements from a running application.
 
-Teams often buy one tool and expect it to do monitoring, evaluation and audit. Monitoring asks what happened in a run and why it was slow or expensive. Evaluation asks whether the agent is still right often enough. An audit trail asks who did what, to which record, and with whose approval.
+In the illustrative case, a support assistant takes too long to prepare a reply. The model dashboard shows a successful call with the usual duration. The delay occurred while the application retrieved a policy, before generation began.
 
-The recommended first step is to trace every agent run as OpenTelemetry spans. Record tokens, cost, latency, errors and approvals on those spans. Alert on cost per task, error rate and how often cases are escalated. The guide also recommends a fixed test set before every change, plus scored samples of live runs. Message content stays out of traces unless you opt in. Turn content capture on only where the data may sit in your tracing tool, and redact personal, health or payment data.
+Start with the operation that the user requested. Record its outcome, and then work inward through its dependencies. Use a parent span for the feature operation. Add child spans for work that needs its own diagnosis, such as retrieval, tool calls, and validation.
 
-For regulated work, write a separate, append-only audit trail. That trail should record who asked, what the agent did, to which record, and who approved it. The guide says nobody should be able to change those events after they are written.
+Keep a small set of application outcomes, and record a controlled reason when an outcome needs explanation. The guide's examples include draft_ready and review_required. These are application values, not OpenTelemetry conventions. An HTTP success can still return a request for manual review.
 
-Why it matters: Teams that operate agents should trace each run with OpenTelemetry, and keep evaluation and audit as separate workflows.
+Keep the application outcome explicit, so dashboards do not infer it from exceptions or HTTP codes. A later quality score should link to the exact response it judged. Start with one feature, and add spans only when they answer a diagnostic question.
 
-![Trace, evaluate and audit AI agents as three separate jobs](/edition-images/2026-11-29/three-jobs.webp)
+Why it matters: Engineers who debug slow or incomplete AI replies should instrument the user-facing operation and its outcome, not only the model call.
+
+![Trace the whole AI request, not only the model call](/edition-images/2026-11-30/whole-request.webp)
 
 ---
 
