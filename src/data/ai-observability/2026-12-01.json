@@ -1,0 +1,296 @@
+{
+  "date": "2026-12-01",
+  "story_window": "2026-11-30",
+  "dek": "Datadog Insights for recurring agent-trace failures, Datadog AI Gateway for model access and spend, and a guide to Collector batch tuning for large model spans.",
+  "stories": [
+    {
+      "title": "Datadog Insights groups recurring agent failures from production traces",
+      "url": "https://www.datadoghq.com/blog/automate-improvements-datadog-agent-observability/",
+      "publisher": "Datadog",
+      "published": "2026-11-30",
+      "category_key": "agents",
+      "summary": "Insights is generally available in Datadog Agent Observability. It analyzes production traces to find recurring issues, recommend fixes, and turn failing interactions into evaluation cases.",
+      "body": [
+        "Datadog Agent Observability is a product that records traces from AI agents. A trace is a record of the steps in one agent run. Insights is a feature that analyzes those traces. The article uses a customer support agent as a worked example.",
+        "An agent can look healthy while it fails its users. It may return a plausible answer without completing the task, or it may retry a failing tool. Teams then inspect traces, reproduce failures, write tests, and verify changes by hand. Repeating that work slows releases.",
+        "First, Insights analyzes calls and sessions for applications that already send traces. It groups repeated failures into findings, explains their cause and impact, and recommends a fix. Then a connected workflow can hand that evidence to Bits Code, which is Datadog's coding assistant. The team reviews and approves the prepared change and tests. Next, failing interactions can be added to an evaluation dataset. Datadog can compare the original agent and the revised agent offline, and then on a limited share of live traffic.",
+        "After a change runs in production, Insights keeps analyzing new traces. It can resolve a finding when the behavior no longer appears, and it can surface the finding again if the behavior returns."
+      ],
+      "format": "full",
+      "takeaway": "Engineers who send agent traces to Datadog should review Insights findings, approve proposed fixes, and add failing interactions to an evaluation dataset.",
+      "image": "/edition-images/2026-12-01/insights-loop.webp",
+      "image_width": 1280,
+      "image_height": 720,
+      "image_provenance": {
+        "kind": "generated-editorial",
+        "generator": "built-in-imagegen",
+        "prompt": "Use case: infographic-diagram. Asset type: newspaper story infographic, a standalone PNG. Primary request: explain how Datadog Insights turns recurring failures in production agent traces into a reviewed fix and evaluation cases. Source-supported facts: Insights analyzes production traces and groups repeated failures into findings; it explains cause and impact and recommends a fix; a connected workflow can hand that evidence to Bits Code; the team reviews and approves; failing interactions can become evaluation cases; compare original and revised agents offline, then on limited live traffic. Style: warm newsprint, dark ink, restrained rust and gold accent, generous spacing, like a printed newspaper diagram. Composition: landscape, about 16:9; a clear title and 4 labelled connected steps; large readable sans-serif text at article width. Text (verbatim): Title: From recurring trace failures to a reviewed fix. Labels: 1. Production traces. 2. Insights groups repeated failures. 3. Team reviews a recommended fix. 4. Offline test, then limited live traffic. Constraints: no invented metrics, no unsupported product architecture, no fake screenshots, no unrelated logos, no AI-generated label or watermark text, no footer caption, no dates, no version numbers; preserve source and editorial distinction.",
+        "based_on": [
+          "https://www.datadoghq.com/blog/automate-improvements-datadog-agent-observability/"
+        ],
+        "reviewed": true,
+        "sha256": "95f6dbe73a09dcd3268dea9e222d0aff8f234bdf450da312cd9016d90592289c",
+        "optimization": {
+          "format": "webp",
+          "quality": 82,
+          "max_width": 1440,
+          "source_sha256": "bc628358711d7ed1809ca0238e88490fa21e9aad6fbfc4182c1a8510fd91844e"
+        }
+      },
+      "source": "news",
+      "interest_score": 8,
+      "dedupe_key": "article:www.datadoghq.com/blog/automate-improvements-datadog-agent-observability",
+      "score_reason": "Official generally available Insights feature with a concrete production-trace to evaluation workflow for operating AI agents.",
+      "source_evidence": {
+        "url": "https://www.datadoghq.com/blog/automate-improvements-datadog-agent-observability/",
+        "publication_date": "2026-11-30",
+        "raw_date": "2026-11-30T00:00:00.000Z",
+        "method": "Primary page has a time element datetime=2026-11-30 displayed as Nov 30, 2026, meta name=date content=2026-11-30, and JSON-LD datePublished 2026-11-30T00:00:00.000Z."
+      }
+    },
+    {
+      "title": "Route LLM traffic through Datadog AI Gateway to control access and spend",
+      "url": "https://www.datadoghq.com/blog/govern-access-datadog-ai-gateway/",
+      "publisher": "Datadog",
+      "published": "2026-11-30",
+      "category_key": "agents",
+      "summary": "Datadog AI Gateway is in Limited Availability for customer organizations. Agents send large language model traffic through one endpoint for access control, budgets, backup routing, and recorded requests.",
+      "body": [
+        "Datadog AI Gateway is a managed service that receives large language model traffic from agents at one endpoint. A large language model, or LLM, is a model that generates text. The gateway records supported inference requests as spans in Datadog Agent Observability. A span is a record of one operation in a trace.",
+        "API keys can end up in many configuration files. Teams may not see token spending clearly until invoices arrive. When one provider starts limiting how many requests it will accept, an agent that depends on it can stall.",
+        "First, the platform team connects each provider account to Datadog once. Product teams point their OpenAI or Anthropic client libraries at the gateway and authenticate with a Datadog access token. Access policies approve a set of models, and the gateway rejects requests that no policy allows. Routing rules let an agent call one stable model name. If the first provider limits requests, the gateway can try the same model on another configured provider.",
+        "Budgets can set daily, weekly, or monthly spending limits for a company, a team, a person, a model, or a tagged agent. In block mode, the gateway rejects matching new requests once the budget is exhausted. Metadata-only capture tracks usage and cost without recording prompt and response content in gateway spans."
+      ],
+      "format": "full",
+      "takeaway": "Platform teams should connect provider accounts once, start budgets in alert mode, and confirm that gateway requests appear as spans in Agent Observability.",
+      "image": "/edition-images/2026-12-01/ai-gateway.webp",
+      "image_width": 1280,
+      "image_height": 720,
+      "image_provenance": {
+        "kind": "generated-editorial",
+        "generator": "built-in-imagegen",
+        "prompt": "Use case: infographic-diagram. Asset type: newspaper story infographic, a standalone PNG. Primary request: explain that Datadog AI Gateway sits in front of many model providers so teams can control access and spend and still record requests as spans. Source-supported facts: agents send large language model traffic through one endpoint; access policies approve or reject models; if the first provider limits requests the gateway can try another configured provider; budgets can reject new requests when exhausted; supported inference requests are recorded as spans in Agent Observability. Style: warm newsprint, dark ink, restrained rust and gold accent, generous spacing, like a printed newspaper diagram. Composition: landscape, about 16:9; a clear title and 4 labelled connected elements; large readable sans-serif text at article width. Text (verbatim): Title: One gateway for model access and spend. Labels: Agents and apps to AI Gateway. Access policies allow or reject. Backup route if a provider limits requests. Budgets can block new requests. Recorded as spans in Agent Observability. Constraints: no invented metrics, no unsupported product architecture, no fake screenshots, no unrelated logos, no AI-generated label or watermark text, no footer caption, no dates, no version numbers; preserve source and editorial distinction.",
+        "based_on": [
+          "https://www.datadoghq.com/blog/govern-access-datadog-ai-gateway/"
+        ],
+        "reviewed": true,
+        "sha256": "b472250b7af257b03e73d2cbc088005d51336caa8f30b8462c7ae90697860072",
+        "optimization": {
+          "format": "webp",
+          "quality": 82,
+          "max_width": 1440,
+          "source_sha256": "c67d35df6a7a53744fe412716759aa1ee28bb09bb03e5b186343a321191f7114"
+        }
+      },
+      "source": "news",
+      "interest_score": 8,
+      "dedupe_key": "article:www.datadoghq.com/blog/govern-access-datadog-ai-gateway",
+      "score_reason": "Official Limited Availability product announcement that routes LLM traffic, enforces access and budgets, and records supported requests as Agent Observability spans.",
+      "source_evidence": {
+        "url": "https://www.datadoghq.com/blog/govern-access-datadog-ai-gateway/",
+        "publication_date": "2026-11-30",
+        "raw_date": "2026-11-30T00:00:00.000Z",
+        "method": "Primary page has a time element datetime=2026-11-30 displayed as Nov 30, 2026, meta name=date content=2026-11-30, and JSON-LD datePublished 2026-11-30T00:00:00.000Z."
+      }
+    },
+    {
+      "title": "Tune Collector batches by data size when model spans are large",
+      "url": "https://telemetry.dev/blog/opentelemetry-collector-batch-processor-tune-trace-batches",
+      "publisher": "telemetry.dev",
+      "published": "2026-11-30",
+      "category_key": "observability",
+      "summary": "A Telemetry.dev guide shows how to set Collector batch triggers and caps. For large language model spans, item counts can hide oversized export requests, so the guide also covers exporter byte limits.",
+      "body": [
+        "The OpenTelemetry Collector is a service that receives traces from applications and agents, and then exports them. The batch processor buffers spans and releases them in groups, so the exporter sends fewer, larger requests. A span is a record of one operation in a trace.",
+        "Spans that carry a prompt and a completion can be much larger than ordinary service spans. A batch of many such spans can exceed a backend request size limit. send_batch_size and timeout are triggers that flush a batch. send_batch_max_size is a cap that limits how large a batch can be.",
+        "First, if you set send_batch_max_size, keep it equal to or larger than send_batch_size. Then read the otelcol_processor_batch metrics before you change a setting, to see whether size or timeout is firing. These metrics count items, not bytes, so also watch backend rejections. Put the memory_limiter processor first in the pipeline, and keep batching last.",
+        "Upstream marks the batch processor as deprecated and points users to sending_queue.batch on the exporter. send_batch_size becomes min_size, timeout becomes flush_timeout, and send_batch_max_size becomes max_size. The exporter can size batches by items or by bytes. For large, variable LLM spans, a bytes sizer ties the limit to what the backend rejects. When you migrate, add sending_queue.batch, remove the batch processor, and then re-read metrics and backend responses."
+      ],
+      "format": "full",
+      "takeaway": "Collector operators should read batch trigger metrics first, cap batches below the backend limit, and size large model spans in bytes.",
+      "image": "/edition-images/2026-12-01/batch-processor.webp",
+      "image_width": 1280,
+      "image_height": 720,
+      "image_provenance": {
+        "kind": "generated-editorial",
+        "generator": "built-in-imagegen",
+        "prompt": "Use case: infographic-diagram. Asset type: newspaper story infographic, a standalone PNG. Primary request: explain that OpenTelemetry Collector batching should use a size cap, and that large model spans may need a bytes limit rather than an item count. Source-supported facts: send_batch_size and timeout are triggers that flush a batch; send_batch_max_size is the cap; item counts can hide oversized export requests when spans carry prompts; the batch processor is deprecated in favor of sending_queue.batch on the exporter, which can size batches by items or by bytes. Style: warm newsprint, dark ink, restrained rust and gold accent, generous spacing, like a printed newspaper diagram. Composition: landscape, about 16:9; a clear title and 4 labelled connected elements; large readable sans-serif text at article width. Text (verbatim): Title: Tune batches by size, not only by count. Labels: Large model spans enter the Collector. Triggers: send_batch_size and timeout. Cap: send_batch_max_size. Exporter sending_queue.batch can use a bytes sizer. Constraints: no invented metrics, no unsupported product architecture, no fake screenshots, no unrelated logos, no AI-generated label or watermark text, no footer caption, no dates, no version numbers; preserve source and editorial distinction.",
+        "based_on": [
+          "https://telemetry.dev/blog/opentelemetry-collector-batch-processor-tune-trace-batches"
+        ],
+        "reviewed": true,
+        "sha256": "7f7f6e176cbd334709a693ef1b24466a0b89328cd5f7351337cc072db4993118",
+        "optimization": {
+          "format": "webp",
+          "quality": 82,
+          "max_width": 1440,
+          "source_sha256": "2b0bda3a5293f5fc00d7d771e42975074f27e329033236b790b443d04608619a"
+        }
+      },
+      "source": "news",
+      "interest_score": 8,
+      "dedupe_key": "article:telemetry.dev/blog/opentelemetry-collector-batch-processor-tune-trace-batches",
+      "score_reason": "Practical primary-source guidance for tuning Collector batch triggers and caps, including a bytes sizer for large language model spans.",
+      "source_evidence": {
+        "url": "https://telemetry.dev/blog/opentelemetry-collector-batch-processor-tune-trace-batches",
+        "publication_date": "2026-11-30",
+        "raw_date": "2026-11-30T10:02:53.645Z",
+        "method": "Primary page has article:published_time 2026-11-30T10:02:53.645Z, a time element with the same datetime displayed as November 30, 2026, and JSON-LD datePublished with the same ISO timestamp."
+      }
+    }
+  ],
+  "research": {
+    "status": "complete",
+    "completed_sources": [
+      "hn",
+      "news",
+      "github"
+    ],
+    "checked_urls": [
+      "https://arize.com/blog/",
+      "https://arize.com/blog/alyx-gets-better-at-doing-things/",
+      "https://arize.com/blog/how-to-test-a-new-model-in-your-agent/",
+      "https://langfuse.com/blog",
+      "https://langfuse.com/changelog",
+      "https://langfuse.com/changelog/2026-11-30-ai-gateway-bedrock-iam-role",
+      "https://langfuse.com/changelog/2026-11-30-ai-gateway-decision-model-guardrails",
+      "https://langfuse.com/changelog/2026-11-30-ai-gateway-openai-moderation-lakera-guard",
+      "https://langfuse.com/changelog/2026-11-30-billable-units-dashboards-alerts",
+      "https://www.langchain.com/blog",
+      "https://www.braintrust.dev/blog",
+      "https://docs.braintrust.dev/changelog",
+      "https://opentelemetry.io/blog/",
+      "https://www.elastic.co/observability-labs/blog",
+      "https://www.elastic.co/observability-labs/blog/opentelemetry-process-metrics-migration-edot",
+      "https://www.datadoghq.com/blog/",
+      "https://www.datadoghq.com/blog/index.xml",
+      "https://www.datadoghq.com/blog/automate-improvements-datadog-agent-observability/",
+      "https://www.datadoghq.com/blog/govern-access-datadog-ai-gateway/",
+      "https://www.datadoghq.com/blog/control-ai-costs-evaluate-ai-roi/",
+      "https://www.datadoghq.com/blog/bits-ai-autonomous-ops/",
+      "https://www.datadoghq.com/blog/engineering/distributed-datafusion-metrics-queries/",
+      "https://www.honeycomb.io/blog/",
+      "https://changelog.honeycomb.io/",
+      "https://www.digitalocean.com/blog",
+      "https://www.splunk.com/en_us/blog/observability.html",
+      "https://help.splunk.com/en/splunk-observability-cloud/release-notes/november-2026",
+      "https://www.dynatrace.com/news/",
+      "https://telemetry.dev/blog",
+      "https://telemetry.dev/blog/opentelemetry-collector-batch-processor-tune-trace-batches",
+      "https://github.com/langfuse/langfuse/releases/tag/v4.89.0",
+      "https://github.com/langfuse/langfuse/releases/tag/v4.90.0",
+      "https://github.com/braintrustdata/braintrust-sdk-javascript/releases/tag/braintrust%404.0.0"
+    ],
+    "excluded": [
+      {
+        "url": "https://labs.iximiuz.com/courses/observability-101",
+        "reason": "Generic metrics course. Original publication is 2026-11-27, outside the window, and it is not AI observability."
+      },
+      {
+        "url": "https://github.com/massdriver-cloud/iac-bench",
+        "reason": "HN item about benchmarking LLMs on OpenTofu generation; not AI observability."
+      },
+      {
+        "url": "https://arstechnica.com/ai/2026/11/anthropic-delays-ai-model-training-to-address-safety-self-improvement-concerns/",
+        "reason": "Generic AI safety news; not observability of AI systems."
+      },
+      {
+        "url": "https://www.adriankrebs.ch/hn-ai-sentiment/",
+        "reason": "HN sentiment tracker for AI models; not observability of AI systems."
+      },
+      {
+        "url": "https://www.crowdgpt.net/",
+        "reason": "Collaborative model training product; not AI observability."
+      },
+      {
+        "url": "https://github.com/dualverse-ai/pocketrl",
+        "reason": "Show HN for training an LLM with reinforcement learning; not AI observability."
+      },
+      {
+        "url": "https://blog.google/products-and-platforms/products/search/search-services-history-controls/",
+        "reason": "Google Search and Maps training opt-out; not AI observability."
+      },
+      {
+        "url": "https://gameautoresearch.github.io/",
+        "reason": "Benchmark for training game bots; not AI observability."
+      },
+      {
+        "url": "https://piano.alexitc.com",
+        "reason": "Show HN for a piano practice app; not AI observability."
+      },
+      {
+        "url": "https://www.reuters.com/world/openai-asks-indian-court-rule-copyright-law-cannot-cover-overseas-ai-training-2026-11-30/",
+        "reason": "Copyright litigation; not AI observability."
+      },
+      {
+        "url": "https://arize.com/blog/alyx-gets-better-at-doing-things/",
+        "reason": "Original publication is 2026-11-20, outside the window. dateModified is not original publication."
+      },
+      {
+        "url": "https://arize.com/blog/how-to-test-a-new-model-in-your-agent/",
+        "reason": "Original publication is 2026-11-05, outside the window."
+      },
+      {
+        "url": "https://www.elastic.co/observability-labs/blog/opentelemetry-process-metrics-migration-edot",
+        "reason": "Official 2026-11-30 post about migrating OpenTelemetry process metrics from state to cpu.mode. Traditional infrastructure metrics with no concrete link to operating AI systems."
+      },
+      {
+        "url": "https://www.datadoghq.com/blog/bits-ai-autonomous-ops/",
+        "reason": "Official 2026-11-30 post about Bits AI fixing traditional production issues. It is AI for operations, not observability of AI systems."
+      },
+      {
+        "url": "https://www.datadoghq.com/blog/opentelemetry-semantic-equivalence/",
+        "reason": "Official 2026-11-30 post about querying OpenTelemetry and Datadog semantics together. Traditional observability with no concrete AI-system angle."
+      },
+      {
+        "url": "https://www.datadoghq.com/blog/kubernetes-actions/",
+        "reason": "Official 2026-11-30 post about Kubernetes workload actions. Not AI observability."
+      },
+      {
+        "url": "https://www.datadoghq.com/blog/engineering/distributed-datafusion-metrics-queries/",
+        "reason": "Official 2026-11-30 engineering post about scaling Datadog's metrics query backend for AI workloads. It is platform engineering, not operator-facing AI observability."
+      },
+      {
+        "url": "https://www.datadoghq.com/blog/investigate-hosts-without-ssh-datadog-agent-mcp/",
+        "reason": "Official 2026-11-30 post about host investigation through the Datadog Agent MCP. Not observability of AI applications."
+      },
+      {
+        "url": "https://www.datadoghq.com/blog/control-ai-costs-evaluate-ai-roi/",
+        "reason": "Official 2026-11-30 Cloud Cost Management post. Not selected; the edition already covers LLM spend control in the AI Gateway story."
+      },
+      {
+        "url": "https://www.datadoghq.com/blog/datadog-l1-to-l7-map/",
+        "reason": "Official 2026-11-30 post about a network service map. Not AI observability."
+      },
+      {
+        "url": "https://langfuse.com/changelog/2026-11-30-ai-gateway-bedrock-iam-role",
+        "reason": "Official dated changelog entry. Not selected; the edition already has three full stories, including Datadog AI Gateway."
+      },
+      {
+        "url": "https://langfuse.com/changelog/2026-11-30-ai-gateway-decision-model-guardrails",
+        "reason": "Official dated changelog entry related to gateway guardrails already covered on 2026-11-28. Not selected."
+      },
+      {
+        "url": "https://langfuse.com/changelog/2026-11-30-ai-gateway-openai-moderation-lakera-guard",
+        "reason": "Official dated changelog entry. Not selected; the edition already has three full stories."
+      },
+      {
+        "url": "https://langfuse.com/changelog/2026-11-30-billable-units-dashboards-alerts",
+        "reason": "Official dated changelog entry. Not selected; the edition already has three full stories."
+      },
+      {
+        "url": "https://github.com/langfuse/langfuse/releases/tag/v4.89.0",
+        "reason": "Stable GitHub release on 2026-11-30. Substantive changes also appear in the same-day Langfuse changelog entries, which were reviewed and not selected."
+      },
+      {
+        "url": "https://github.com/langfuse/langfuse/releases/tag/v4.90.0",
+        "reason": "Stable GitHub release on 2026-11-30. Overlaps the billable-units changelog entry, which was reviewed and not selected."
+      },
+      {
+        "url": "https://github.com/braintrustdata/braintrust-sdk-javascript/releases/tag/braintrust%404.0.0",
+        "reason": "Stable major JavaScript SDK release on 2026-11-30. Not selected; the edition already has three full stories, and the docs changelog page only had a dateModified of 2026-11-30, not a dated announcement."
+      }
+    ],
+    "note": "Scoped sweep of configured official surfaces, plus targeted checks of telemetry.dev and Datadog posts whose RSS or index dates were 2026-11-30. DateModified and RSS pubDate alone were not treated as original publication. No claim of exhaustive coverage."
+  }
+}

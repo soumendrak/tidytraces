@@ -1,47 +1,63 @@
-# AI Observability Daily — 2026-11-30
+# AI Observability Daily — 2026-12-01
 
 By Soumendra Kumar Sahoo
 
 Canonical: https://tidytraces.com/
-Coverage window: 2026-11-29
+Coverage window: 2026-11-30
 
-## Tell a Collector memory refusal apart from a full export queue
+## Datadog Insights groups recurring agent failures from production traces
 
-Source: telemetry.dev — https://telemetry.dev/blog/opentelemetry-collector-memory-limiter-why-it-refuses-spans
-Published: 2026-11-29
+Source: Datadog — https://www.datadoghq.com/blog/automate-improvements-datadog-agent-observability/
+Published: 2026-11-30
 Channel: news
 
-The OpenTelemetry Collector is a service that receives traces from applications and agents, and then exports them. The memory_limiter is a processor that checks heap use on a timer. Telemetry.dev is a service that accepts standard OpenTelemetry traces from AI applications and agents.
+Datadog Agent Observability is a product that records traces from AI agents. A trace is a record of the steps in one agent run. Insights is a feature that analyzes those traces. The article uses a customer support agent as a worked example.
 
-A Telemetry.dev guide explains the message "data refused due to high memory usage." This message is backpressure, not proof that spans were lost. Agent runs often emit a burst of spans, such as a model call and tool steps. The hard limit is limit_mib. The soft limit is that hard limit minus spike_limit_mib. Refusals start at the soft limit. The guide uses a hard limit of 4,000 MiB and a spike allowance of 800 MiB, so refusals start at 3,200 MiB.
+An agent can look healthy while it fails its users. It may return a plausible answer without completing the task, or it may retry a failing tool. Teams then inspect traces, reproduce failures, write tests, and verify changes by hand. Repeating that work slows releases.
 
-A sender that retries can deliver the refused batch after memory recovers. A sender that does not retry loses the batch. Watch otelcol_receiver_refused_* for limiter refusals at the front of the pipeline. Watch otelcol_exporter_enqueue_failed_* for a full sending queue at the back.
+First, Insights analyzes calls and sessions for applications that already send traces. It groups repeated failures into findings, explains their cause and impact, and recommends a fix. Then a connected workflow can hand that evidence to Bits Code, which is Datadog's coding assistant. The team reviews and approves the prepared change and tests. Next, failing interactions can be added to an evaluation dataset. Datadog can compare the original agent and the revised agent offline, and then on a limited share of live traffic.
 
-First, place memory_limiter first in every pipeline, before the batch processor. Then set GOMEMLIMIT near 80 percent of the hard memory limit. If refusals are routine, give the Collector more memory. If a slow exporter holds batches in memory, fix that path first.
+After a change runs in production, Insights keeps analyzing new traces. It can resolve a finding when the behavior no longer appears, and it can surface the finding again if the behavior returns.
 
-Why it matters: Engineers who send agent traces through a Collector should treat memory refusals as a sizing signal, confirm that senders retry, and use the two metric families to see which side failed.
+Why it matters: Engineers who send agent traces to Datadog should review Insights findings, approve proposed fixes, and add failing interactions to an evaluation dataset.
 
-![Tell a Collector memory refusal apart from a full export queue](/edition-images/2026-11-30/memory-limiter.webp)
+![Datadog Insights groups recurring agent failures from production traces](/edition-images/2026-12-01/insights-loop.webp)
 
-## Trace the whole AI request, not only the model call
+## Route LLM traffic through Datadog AI Gateway to control access and spend
 
-Source: lukaswalter.dev — https://www.lukaswalter.dev/posts/observe-the-whole-ai-request-not-just-the-model-call/
-Published: 2026-11-29
+Source: Datadog — https://www.datadoghq.com/blog/govern-access-datadog-ai-gateway/
+Published: 2026-11-30
 Channel: news
 
-OpenTelemetry is an open standard for traces and metrics. A span is a record of one operation in a trace. A guide by Lukas Walter explains how to observe an AI request beyond the model call. The support assistant cases in the guide are hypothetical, not measurements from a running application.
+Datadog AI Gateway is a managed service that receives large language model traffic from agents at one endpoint. A large language model, or LLM, is a model that generates text. The gateway records supported inference requests as spans in Datadog Agent Observability. A span is a record of one operation in a trace.
 
-In the illustrative case, a support assistant takes too long to prepare a reply. The model dashboard shows a successful call with the usual duration. The delay occurred while the application retrieved a policy, before generation began.
+API keys can end up in many configuration files. Teams may not see token spending clearly until invoices arrive. When one provider starts limiting how many requests it will accept, an agent that depends on it can stall.
 
-Start with the operation that the user requested. Record its outcome, and then work inward through its dependencies. Use a parent span for the feature operation. Add child spans for work that needs its own diagnosis, such as retrieval, tool calls, and validation.
+First, the platform team connects each provider account to Datadog once. Product teams point their OpenAI or Anthropic client libraries at the gateway and authenticate with a Datadog access token. Access policies approve a set of models, and the gateway rejects requests that no policy allows. Routing rules let an agent call one stable model name. If the first provider limits requests, the gateway can try the same model on another configured provider.
 
-Keep a small set of application outcomes, and record a controlled reason when an outcome needs explanation. The guide's examples include draft_ready and review_required. These are application values, not OpenTelemetry conventions. An HTTP success can still return a request for manual review.
+Budgets can set daily, weekly, or monthly spending limits for a company, a team, a person, a model, or a tagged agent. In block mode, the gateway rejects matching new requests once the budget is exhausted. Metadata-only capture tracks usage and cost without recording prompt and response content in gateway spans.
 
-Keep the application outcome explicit, so dashboards do not infer it from exceptions or HTTP codes. A later quality score should link to the exact response it judged. Start with one feature, and add spans only when they answer a diagnostic question.
+Why it matters: Platform teams should connect provider accounts once, start budgets in alert mode, and confirm that gateway requests appear as spans in Agent Observability.
 
-Why it matters: Engineers who debug slow or incomplete AI replies should instrument the user-facing operation and its outcome, not only the model call.
+![Route LLM traffic through Datadog AI Gateway to control access and spend](/edition-images/2026-12-01/ai-gateway.webp)
 
-![Trace the whole AI request, not only the model call](/edition-images/2026-11-30/whole-request.webp)
+## Tune Collector batches by data size when model spans are large
+
+Source: telemetry.dev — https://telemetry.dev/blog/opentelemetry-collector-batch-processor-tune-trace-batches
+Published: 2026-11-30
+Channel: news
+
+The OpenTelemetry Collector is a service that receives traces from applications and agents, and then exports them. The batch processor buffers spans and releases them in groups, so the exporter sends fewer, larger requests. A span is a record of one operation in a trace.
+
+Spans that carry a prompt and a completion can be much larger than ordinary service spans. A batch of many such spans can exceed a backend request size limit. send_batch_size and timeout are triggers that flush a batch. send_batch_max_size is a cap that limits how large a batch can be.
+
+First, if you set send_batch_max_size, keep it equal to or larger than send_batch_size. Then read the otelcol_processor_batch metrics before you change a setting, to see whether size or timeout is firing. These metrics count items, not bytes, so also watch backend rejections. Put the memory_limiter processor first in the pipeline, and keep batching last.
+
+Upstream marks the batch processor as deprecated and points users to sending_queue.batch on the exporter. send_batch_size becomes min_size, timeout becomes flush_timeout, and send_batch_max_size becomes max_size. The exporter can size batches by items or by bytes. For large, variable LLM spans, a bytes sizer ties the limit to what the backend rejects. When you migrate, add sending_queue.batch, remove the batch processor, and then re-read metrics and backend responses.
+
+Why it matters: Collector operators should read batch trigger metrics first, cap batches below the backend limit, and size large model spans in bytes.
+
+![Tune Collector batches by data size when model spans are large](/edition-images/2026-12-01/batch-processor.webp)
 
 ---
 
