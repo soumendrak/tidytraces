@@ -1,61 +1,77 @@
-# AI Observability Daily — 2026-12-02
+# AI Observability Daily — 2026-12-03
 
 By Soumendra Kumar Sahoo
 
 Canonical: https://tidytraces.com/
-Coverage window: 2026-12-01
+Coverage window: 2026-12-02
 
-## Record which skills were available, requested, and actually loaded
+## Run Patterns on traces you already store in other tools
 
-Source: Langfuse — https://langfuse.com/blog/2026-12-01-building-skill-management-and-tracing
-Published: 2026-12-01
+Source: Braintrust — https://www.braintrust.dev/blog/patterns-external-sources
+Published: 2026-12-02
 Channel: news
 
-Langfuse is an observability platform that records traces from large language model applications. A trace is a record of the steps in one agent run. A skill is a folder of instructions that an agent can load when a task needs them.
+Braintrust is an observability platform for large language model applications. Patterns is the Braintrust feature that finds recurring issues and opportunities in production. It can also find problems in requests that appeared to succeed. Loop is the workspace where you ask open questions about traces and logs.
 
-Teams at Langfuse wanted to know which skills an agent actually used, and whether a later revision performed better. Each coding harness loaded and reported skills in a different way. Counting a model's tool call as a load also hid failures, such as a missing path or a blocked read.
+Observability data often sits across tools and formats. Agent traces may live in Langfuse, while application logs and service metrics live in Datadog. Patterns could not use that data when it was not already logged to Braintrust.
 
-First, the application reports the available skill catalog on model spans and on skill-loading tool spans with one OpenTelemetry attribute. OpenTelemetry is a set of standards for recording traces. Then the Langfuse ingestion pipeline parses incoming tool observations. It recognizes dedicated skill tools, generic file readers, and literal file-print commands in shell observations, and it does not execute shell code. A skill counts as loaded only when a recognized loader succeeds and returns a non-null result. The catalog on a tool span prevents ordinary file reads from being treated as skill loads.
+First, you select a provider under Settings, then Integrations, then Loop connectors, and you authorize access. Loop uses the provider's MCP tools to read the data. MCP is a protocol that lets an application expose tools to an AI client. Next, you enable Use as a pattern source so Patterns can include that source in recurring investigations. Then you describe the application and the behavior you want to study. For a support agent, you can ask Patterns to look for tool failures followed by answers that ignore them. Patterns runs continuously and works even when the Braintrust project has no new logs. When a finding appears, you review its summary, examples, and metrics such as request counts and latency. You can then build an eval and compare fixes before you ship.
 
-Langfuse does not model later context compaction, when a long session trims earlier skill text. Some loaders that are not yet in the rule table are missed. Loads that never emit a tool span stay invisible.
+Why it matters: Engineers who store agent traces in Langfuse, LangSmith, or Datadog should connect those sources in Loop before they migrate any history.
 
-Why it matters: Engineers who run agents with skills should report the available catalog on spans, then review available, requested, and loaded signals before they compare skill revisions.
+![Run Patterns on traces you already store in other tools](/edition-images/2026-12-03/braintrust-patterns.webp)
 
-![Record which skills were available, requested, and actually loaded](/edition-images/2026-12-02/skill-tracing.webp)
+## Train a docs agent on tasks built from its production traces
 
-## Inspect traces and sessions in the same Langfuse layout
-
-Source: Langfuse — https://langfuse.com/changelog/2026-12-01-unified-trace-session-view
-Published: 2026-12-01
+Source: LangChain — https://www.langchain.com/blog/fine-tuning-an-open-model-on-our-docs-agents-traces
+Published: 2026-12-02
 Channel: news
 
-Langfuse is an observability platform that records traces from large language model applications. A trace is a record of the steps in one agent run. A session groups more than one related trace, such as the turns in a conversation.
+Chat LangChain is an agent that answers questions about the LangChain stack from documentation and a public support knowledge base. LangSmith is the LangChain platform that records traces and runs evaluations. A trace is a record of the steps in one agent run.
 
-Traces and sessions previously used different layouts and inspection views. An engineer who opened a session could not use the same tree, timeline, and graph views that a trace provided. An engineer who opened a trace could not use the conversation view that a session provided.
+Frontier models answered the docs questions well, but they cost too much to run on every question. A cheaper open model scored behind a stronger comparison model.
 
-First, traces and sessions now share the same layout, drawer, and inspection views. Traces gain the Messages conversation view from sessions. Sessions gain the side drawer and the tree, timeline, and graph views from traces. Then you can open an observation from the Observations table. An observation is a recorded step inside a trace. If the trace belongs to a session, you can switch between Trace and Session in the same drawer. Next, you can select Messages in a trace to read the conversation that the trace captured. You can also select a row in the Sessions table to open the session in a drawer on Messages without leaving the table. Or you can switch to the Session tab and inspect the session in the tree, timeline, or graph view.
+First, an internal agent built tasks from production traces. Automated graders scored each answer. The team held out 128 questions for a benchmark and used a mocked environment that mirrors production. Training on a larger teacher model's full trajectories raised the score by 0.052, but the student became too slow for chat. Direct preference optimization on the final answer only, which they call answer-only DPO, gave the largest gain of 0.056. That is the version they deployed.
 
-Why it matters: Engineers who debug multi-turn agents in Langfuse should use the shared drawer to move between the conversation view and the trace views.
+They then split production traffic among the fine-tune, the base open model, and the previous production model. They scored every response with online evals in LangSmith. The fine-tune led on groundedness. Follow-up questions fell to 36 percent of threads, against 41 percent for the previous model. A concise-answer instruction cut runs over 30 seconds from 18.7 percent to 5.9 percent. The team will keep feeding new traces and online eval results into training.
 
-![Inspect traces and sessions in the same Langfuse layout](/edition-images/2026-12-02/session-view.webp)
+Why it matters: Engineers who post-train a model for a production agent should build a benchmark from that agent's traces, then confirm the fine-tune with online evals.
 
-## Treat a Collector debug export as a checkpoint, not as proof of delivery
+![Train a docs agent on tasks built from its production traces](/edition-images/2026-12-03/langchain-traces.webp)
 
-Source: telemetry.dev — https://telemetry.dev/blog/how-to-use-the-opentelemetry-collector-debug-exporter
-Published: 2026-12-01
+## Stop silent MCP failures when agents query observability data
+
+Source: SigNoz — https://signoz.io/blog/signoz-mcp-server-v1/
+Published: 2026-12-02
 Channel: news
 
-The OpenTelemetry Collector is a service that receives, processes, and exports telemetry such as traces. A span is a record of one operation in a trace. The debug exporter writes telemetry to the Collector's own output. It does not send data to a network backend.
+SigNoz is an observability platform that stores traces, metrics, and logs. An MCP server exposes SigNoz tools to AI clients. MCP is a protocol that lets an application expose tools to an agent.
 
-A clean span dump in the Collector log can look complete. The article says this does not prove that an exporter delivered the span, or that the span appears in a trace view.
+A tool call can succeed and still return the wrong data. The agent may then keep investigating without realizing the results are off.
 
-First, add the debug exporter in a separate test configuration, not in the production pipeline. Bind the receiver to the local address and keep the batch timeout short. Then send one synthetic span with a name you can search for. Use detailed verbosity while you inspect one span. Do not attach real prompts, user messages, or customer data, because detailed output writes every attribute to the log. Next, add your real exporter beside the debug exporter in the same pipeline so one span goes to both. Watch the Collector logs and internal metrics for export errors or a full queue. Then search the backend for the synthetic span. Only a span you find there counts as received.
+First, five query tools read the same filter parameter. An agent used to learn one name from the aggregate-logs tool and pass it to the search-logs tool. The search tool ignored it, ran with an empty filter, and returned the latest logs from every service. Passing the old name now returns an error that tells the agent to use filter. Invalid filters now return an error instead of being ignored, so a bad error value no longer returns all traces. Twelve tools now accept RFC 3339 timestamps instead of only Unix milliseconds, and each result reports the window it queried. Every tool error also carries a stable code, and common errors include a next step.
 
-Remove the debug exporter from production pipelines after the check. Detailed output can place prompt text in logs.
+On the Observability MCP benchmark, agents answered 19 to 24 percent more questions correctly than with the previous server. The failed tool call rate dropped by 58 to 66 percent. Median session time fell from 30.9 seconds to 20.3 seconds on a tested model. The benchmark is open source.
 
-Why it matters: Engineers who send agent traces through a Collector should confirm a synthetic span in the backend and keep real prompts out of detailed debug output.
+Why it matters: Engineers who let agents query SigNoz through MCP should upgrade the server, then confirm that filter names and error codes match what their agents send.
 
-![Treat a Collector debug export as a checkpoint, not as proof of delivery](/edition-images/2026-12-02/debug-exporter.webp)
+![Stop silent MCP failures when agents query observability data](/edition-images/2026-12-03/signoz-mcp.webp)
+
+## Render live Langfuse charts inside an AI chat
+
+Source: Langfuse — https://langfuse.com/changelog/2026-12-02-mcp-apps-widgets
+Published: 2026-12-02
+Channel: news
+
+Langfuse is an observability platform that records traces from large language model applications. Its MCP server exposes Langfuse tools to AI clients. MCP is a protocol that lets an application expose tools to an agent.
+
+Engineers who asked an AI client about Langfuse metrics previously received text only, even when they wanted a chart of model usage or spend.
+
+You can now ask a compatible client for a metric or a saved dashboard widget. The Langfuse MCP server then plots live project data next to the response. You can inspect model usage and spend, for example a stacked bar chart of daily model distribution or a line chart of cost per model. Where the host supports it, you can change the time range from the chart toolbar and then ask follow-up questions about the updated chart. You can also reuse a saved dashboard widget or build an ad-hoc chart across observations, scores, and billable units. Clients that do not support MCP Apps still receive a structured text summary. To use the feature, connect a project API key to the public MCP endpoint in a compatible host. Then ask for a chart in a new conversation.
+
+Why it matters: Engineers who inspect Langfuse metrics in chat should connect a project API key to the MCP server in a host that supports MCP Apps.
+
+![Render live Langfuse charts inside an AI chat](/edition-images/2026-12-03/langfuse-charts.webp)
 
 ---
 
