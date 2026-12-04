@@ -1,77 +1,41 @@
-# AI Observability Daily — 2026-12-03
+# AI Observability Daily — 2026-12-04
 
 By Soumendra Kumar Sahoo
 
 Canonical: https://tidytraces.com/
-Coverage window: 2026-12-02
+Coverage window: 2026-12-03
 
-## Run Patterns on traces you already store in other tools
+## Give LangSmith Engine a Goal so it studies the traces that matter
 
-Source: Braintrust — https://www.braintrust.dev/blog/patterns-external-sources
-Published: 2026-12-02
+Source: LangChain — https://www.langchain.com/blog/goal-oriented-agent-improvement-langsmith-engine
+Published: 2026-12-03
 Channel: news
 
-Braintrust is an observability platform for large language model applications. Patterns is the Braintrust feature that finds recurring issues and opportunities in production. It can also find problems in requests that appeared to succeed. Loop is the workspace where you ask open questions about traces and logs.
+LangSmith is the LangChain platform for observing and improving AI agents. Engine is a persistent agent inside LangSmith. It studies production traces, finds gaps, and recommends changes to your agent. A trace is a record of one agent run.
 
-Observability data often sits across tools and formats. Agent traces may live in Langfuse, while application logs and service metrics live in Datadog. Patterns could not use that data when it was not already logged to Braintrust.
+Improving an agent for a business outcome is hard when traces do not record that outcome. Engineers then sort findings that do not show whether a change helped the result they care about.
 
-First, you select a provider under Settings, then Integrations, then Loop connectors, and you authorize access. Loop uses the provider's MCP tools to read the data. MCP is a protocol that lets an application expose tools to an AI client. Next, you enable Use as a pattern source so Patterns can include that source in recurring investigations. Then you describe the application and the behavior you want to study. For a support agent, you can ask Patterns to look for tool failures followed by answers that ignore them. Patterns runs continuously and works even when the Braintrust project has no new logs. When a finding appears, you review its summary, examples, and metrics such as request counts and latency. You can then build an eval and compare fixes before you ship.
+First, you describe the outcome you want in natural language. You can create a Goal in LangSmith, or you can send Engine a message in Slack. Engine then helps you choose a metric to track that outcome. Next, it checks whether the metric already exists in trace data or feedback, or whether an evaluator can measure it. If the signal is missing, Engine can help you add it, including a pull request that records the outcome as feedback on traces. For Content Studio, an internal LangChain design agent, the Goal was that generated content gets used in marketing campaigns. Engine found no trace-level signal for posted content and opened a pull request to attach that feedback. It found that revision requests often regenerated the whole video, and it recommended scene-only edits. Engine still looks for important findings outside your Goals, but less often.
 
-Why it matters: Engineers who store agent traces in Langfuse, LangSmith, or Datadog should connect those sources in Loop before they migrate any history.
+Why it matters: Teams who use Engine should define a Goal for the production outcome they care about, then confirm that this outcome is recorded on traces before they judge the recommendations.
 
-![Run Patterns on traces you already store in other tools](/edition-images/2026-12-03/braintrust-patterns.webp)
+![Give LangSmith Engine a Goal so it studies the traces that matter](/edition-images/2026-12-04/langsmith-engine-goals.webp)
 
-## Train a docs agent on tasks built from its production traces
+## See whether an agent loaded your skill, then test a change before you ship it
 
-Source: LangChain — https://www.langchain.com/blog/fine-tuning-an-open-model-on-our-docs-agents-traces
-Published: 2026-12-02
+Source: Langfuse — https://langfuse.com/blog/2026-12-03-engineering-the-langfuse-skill
+Published: 2026-12-03
 Channel: news
 
-Chat LangChain is an agent that answers questions about the LangChain stack from documentation and a public support knowledge base. LangSmith is the LangChain platform that records traces and runs evaluations. A trace is a record of the steps in one agent run.
+Langfuse is an open-source platform that records and evaluates the steps of large language model applications. The Langfuse skill is a package of instructions that helps a coding agent use Langfuse. Langfuse uses the skill in Halo, its in-app agent, and also ships it for external coding agents.
 
-Frontier models answered the docs questions well, but they cost too much to run on every question. A cheaper open model scored behind a stronger comparison model.
+A distributed skill is one that other people install into their own agents. After a user clones that skill, the builder no longer controls the agent setup and cannot see how the agent runs.
 
-First, an internal agent built tasks from production traces. Automated graders scored each answer. The team held out 128 questions for a benchmark and used a mocked environment that mirrors production. Training on a larger teacher model's full trajectories raised the score by 0.052, but the student became too slow for chat. Direct preference optimization on the final answer only, which they call answer-only DPO, gave the largest gain of 0.056. That is the version they deployed.
+First, Langfuse keeps one source of truth for the skill in a GitHub repository. A merge syncs an immutable skill bundle into Langfuse Skill Management under a production label. Halo fetches that labeled skill at runtime, so the team can roll a change forward or back without a redeploy. Next, every Halo run records skill use in traces through tool observations such as skill and skill_read. Each generation shows whether a skill was available to the model and whether the model requested it. If a task fails, you can see whether the skill was never offered, the model ignored it, or the file load failed. Then, before a change ships, Langfuse runs candidate and baseline jobs with Harbor in isolated Modal sandboxes. A Langfuse plugin turns each job into an experiment so the team can compare versions.
 
-They then split production traffic among the fine-tune, the base open model, and the previous production model. They scored every response with online evals in LangSmith. The fine-tune led on groundedness. Follow-up questions fell to 36 percent of threads, against 41 percent for the previous model. A concise-answer instruction cut runs over 30 seconds from 18.7 percent to 5.9 percent. The team will keep feeding new traces and online eval results into training.
+Why it matters: Engineers who ship a skill for other teams should link skill versions to traces, and they should test a candidate in isolated sandboxes before they publish it.
 
-Why it matters: Engineers who post-train a model for a production agent should build a benchmark from that agent's traces, then confirm the fine-tune with online evals.
-
-![Train a docs agent on tasks built from its production traces](/edition-images/2026-12-03/langchain-traces.webp)
-
-## Stop silent MCP failures when agents query observability data
-
-Source: SigNoz — https://signoz.io/blog/signoz-mcp-server-v1/
-Published: 2026-12-02
-Channel: news
-
-SigNoz is an observability platform that stores traces, metrics, and logs. An MCP server exposes SigNoz tools to AI clients. MCP is a protocol that lets an application expose tools to an agent.
-
-A tool call can succeed and still return the wrong data. The agent may then keep investigating without realizing the results are off.
-
-First, five query tools read the same filter parameter. An agent used to learn one name from the aggregate-logs tool and pass it to the search-logs tool. The search tool ignored it, ran with an empty filter, and returned the latest logs from every service. Passing the old name now returns an error that tells the agent to use filter. Invalid filters now return an error instead of being ignored, so a bad error value no longer returns all traces. Twelve tools now accept RFC 3339 timestamps instead of only Unix milliseconds, and each result reports the window it queried. Every tool error also carries a stable code, and common errors include a next step.
-
-On the Observability MCP benchmark, agents answered 19 to 24 percent more questions correctly than with the previous server. The failed tool call rate dropped by 58 to 66 percent. Median session time fell from 30.9 seconds to 20.3 seconds on a tested model. The benchmark is open source.
-
-Why it matters: Engineers who let agents query SigNoz through MCP should upgrade the server, then confirm that filter names and error codes match what their agents send.
-
-![Stop silent MCP failures when agents query observability data](/edition-images/2026-12-03/signoz-mcp.webp)
-
-## Render live Langfuse charts inside an AI chat
-
-Source: Langfuse — https://langfuse.com/changelog/2026-12-02-mcp-apps-widgets
-Published: 2026-12-02
-Channel: news
-
-Langfuse is an observability platform that records traces from large language model applications. Its MCP server exposes Langfuse tools to AI clients. MCP is a protocol that lets an application expose tools to an agent.
-
-Engineers who asked an AI client about Langfuse metrics previously received text only, even when they wanted a chart of model usage or spend.
-
-You can now ask a compatible client for a metric or a saved dashboard widget. The Langfuse MCP server then plots live project data next to the response. You can inspect model usage and spend, for example a stacked bar chart of daily model distribution or a line chart of cost per model. Where the host supports it, you can change the time range from the chart toolbar and then ask follow-up questions about the updated chart. You can also reuse a saved dashboard widget or build an ad-hoc chart across observations, scores, and billable units. Clients that do not support MCP Apps still receive a structured text summary. To use the feature, connect a project API key to the public MCP endpoint in a compatible host. Then ask for a chart in a new conversation.
-
-Why it matters: Engineers who inspect Langfuse metrics in chat should connect a project API key to the MCP server in a host that supports MCP Apps.
-
-![Render live Langfuse charts inside an AI chat](/edition-images/2026-12-03/langfuse-charts.webp)
+![See whether an agent loaded your skill, then test a change before you ship it](/edition-images/2026-12-04/langfuse-skill-loop.webp)
 
 ---
 

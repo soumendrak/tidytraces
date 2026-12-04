@@ -1,184 +1,94 @@
 {
-  "date": "2026-12-03",
-  "story_window": "2026-12-02",
-  "dek": "Braintrust can run Patterns on traces in Langfuse, LangSmith, and Datadog. LangChain trains a docs agent from production traces. SigNoz reduces silent MCP failures, and Langfuse renders charts in chat.",
+  "date": "2026-12-04",
+  "story_window": "2026-12-03",
+  "dek": "LangSmith Engine can take a Goal in plain language and study traces toward that outcome. Langfuse traces its skill in Halo and tests a candidate in sandboxes before it ships.",
   "stories": [
     {
-      "title": "Run Patterns on traces you already store in other tools",
-      "url": "https://www.braintrust.dev/blog/patterns-external-sources",
-      "publisher": "Braintrust",
-      "published": "2026-12-02",
-      "category_key": "observability",
-      "summary": "Braintrust can now connect Langfuse, LangSmith, and Datadog as Loop sources. Patterns can then investigate those traces and logs without a migration of your history.",
-      "body": [
-        "Braintrust is an observability platform for large language model applications. Patterns is the Braintrust feature that finds recurring issues and opportunities in production. It can also find problems in requests that appeared to succeed. Loop is the workspace where you ask open questions about traces and logs.",
-        "Observability data often sits across tools and formats. Agent traces may live in Langfuse, while application logs and service metrics live in Datadog. Patterns could not use that data when it was not already logged to Braintrust.",
-        "First, you select a provider under Settings, then Integrations, then Loop connectors, and you authorize access. Loop uses the provider's MCP tools to read the data. MCP is a protocol that lets an application expose tools to an AI client. Next, you enable Use as a pattern source so Patterns can include that source in recurring investigations. Then you describe the application and the behavior you want to study. For a support agent, you can ask Patterns to look for tool failures followed by answers that ignore them. Patterns runs continuously and works even when the Braintrust project has no new logs. When a finding appears, you review its summary, examples, and metrics such as request counts and latency. You can then build an eval and compare fixes before you ship."
-      ],
-      "format": "full",
-      "takeaway": "Engineers who store agent traces in Langfuse, LangSmith, or Datadog should connect those sources in Loop before they migrate any history.",
-      "image": "/edition-images/2026-12-03/braintrust-patterns.webp",
-      "image_width": 1280,
-      "image_height": 720,
-      "image_provenance": {
-        "kind": "generated-editorial",
-        "generator": "built-in-imagegen",
-        "prompt": "Use case: infographic-diagram. Asset type: newspaper story infographic, a standalone PNG. Primary request: explain that Braintrust Patterns can now investigate traces and logs that already live in other tools, without migrating history. Source-supported facts: Braintrust is an observability platform; Patterns finds recurring issues in production; Loop connectors can connect Langfuse, LangSmith, and Datadog; Loop uses the provider's MCP tools; enable Use as a pattern source for recurring investigations; you can keep existing instrumentation; review findings with summary, examples, and metrics. Style: warm newsprint, dark ink, restrained rust and gold accent, generous spacing, like a printed newspaper diagram. Composition: landscape, about 16:9; a clear title and 4 labelled connected steps; large readable sans-serif text at article width. Text (verbatim): Title: Investigate traces where they already live. Labels: 1. Connect Langfuse, LangSmith, or Datadog. 2. Enable as a pattern source. 3. Patterns finds recurring issues. 4. Review evidence, then build an eval. Constraints: no invented metrics, no unsupported product architecture, no fake screenshots, no unrelated logos, no AI-generated label or watermark text, no footer caption, no dates, no version numbers; preserve source and editorial distinction.",
-        "based_on": [
-          "https://www.braintrust.dev/blog/patterns-external-sources"
-        ],
-        "reviewed": true,
-        "sha256": "d68f3988c3de5351327fde9e1f63ac356371fd6e6fb01533afd3d7ad8ac9b3b5",
-        "optimization": {
-          "format": "webp",
-          "quality": 82,
-          "max_width": 1440,
-          "source_sha256": "5d15dfd75636defbea34a039110bc9964cd37f647433c25c9cfe46bf4349754d"
-        }
-      },
-      "source": "news",
-      "interest_score": 8,
-      "dedupe_key": "article:www.braintrust.dev/blog/patterns-external-sources",
-      "score_reason": "Official implementation post that lets Patterns and Loop investigate traces already stored in Langfuse, LangSmith, and Datadog, without a history migration.",
-      "source_evidence": {
-        "url": "https://www.braintrust.dev/blog/patterns-external-sources",
-        "publication_date": "2026-12-02",
-        "raw_date": "2026-12-02",
-        "method": "Official article page displays the date label 2 December 2026 under the title. The article:published_time and JSON-LD datePublished properties also have the value 2 December 2026. No ISO timestamp was present in page metadata."
-      }
-    },
-    {
-      "title": "Train a docs agent on tasks built from its production traces",
-      "url": "https://www.langchain.com/blog/fine-tuning-an-open-model-on-our-docs-agents-traces",
+      "title": "Give LangSmith Engine a Goal so it studies the traces that matter",
+      "url": "https://www.langchain.com/blog/goal-oriented-agent-improvement-langsmith-engine",
       "publisher": "LangChain",
-      "published": "2026-12-02",
-      "category_key": "evals",
-      "summary": "LangChain built a benchmark from Chat LangChain production traces and trained an open model on those tasks. It then scored the fine-tune in production with LangSmith online evals.",
+      "published": "2026-12-03",
+      "category_key": "agents",
+      "summary": "LangSmith Engine can now take a Goal in plain language. It uses that outcome to choose which production traces to study and which changes to recommend.",
       "body": [
-        "Chat LangChain is an agent that answers questions about the LangChain stack from documentation and a public support knowledge base. LangSmith is the LangChain platform that records traces and runs evaluations. A trace is a record of the steps in one agent run.",
-        "Frontier models answered the docs questions well, but they cost too much to run on every question. A cheaper open model scored behind a stronger comparison model.",
-        "First, an internal agent built tasks from production traces. Automated graders scored each answer. The team held out 128 questions for a benchmark and used a mocked environment that mirrors production. Training on a larger teacher model's full trajectories raised the score by 0.052, but the student became too slow for chat. Direct preference optimization on the final answer only, which they call answer-only DPO, gave the largest gain of 0.056. That is the version they deployed.",
-        "They then split production traffic among the fine-tune, the base open model, and the previous production model. They scored every response with online evals in LangSmith. The fine-tune led on groundedness. Follow-up questions fell to 36 percent of threads, against 41 percent for the previous model. A concise-answer instruction cut runs over 30 seconds from 18.7 percent to 5.9 percent. The team will keep feeding new traces and online eval results into training."
+        "LangSmith is the LangChain platform for observing and improving AI agents. Engine is a persistent agent inside LangSmith. It studies production traces, finds gaps, and recommends changes to your agent. A trace is a record of one agent run.",
+        "Improving an agent for a business outcome is hard when traces do not record that outcome. Engineers then sort findings that do not show whether a change helped the result they care about.",
+        "First, you describe the outcome you want in natural language. You can create a Goal in LangSmith, or you can send Engine a message in Slack. Engine then helps you choose a metric to track that outcome. Next, it checks whether the metric already exists in trace data or feedback, or whether an evaluator can measure it. If the signal is missing, Engine can help you add it, including a pull request that records the outcome as feedback on traces. For Content Studio, an internal LangChain design agent, the Goal was that generated content gets used in marketing campaigns. Engine found no trace-level signal for posted content and opened a pull request to attach that feedback. It found that revision requests often regenerated the whole video, and it recommended scene-only edits. Engine still looks for important findings outside your Goals, but less often."
       ],
       "format": "full",
-      "takeaway": "Engineers who post-train a model for a production agent should build a benchmark from that agent's traces, then confirm the fine-tune with online evals.",
-      "image": "/edition-images/2026-12-03/langchain-traces.webp",
+      "takeaway": "Teams who use Engine should define a Goal for the production outcome they care about, then confirm that this outcome is recorded on traces before they judge the recommendations.",
+      "image": "/edition-images/2026-12-04/langsmith-engine-goals.webp",
       "image_width": 1280,
       "image_height": 720,
       "image_provenance": {
         "kind": "generated-editorial",
         "generator": "built-in-imagegen",
-        "prompt": "Use case: infographic-diagram. Asset type: newspaper story infographic, a standalone PNG. Primary request: explain that LangChain built a benchmark from a docs agent's production traces, trained an open model on those tasks, and confirmed the fine-tune with online evals. Source-supported facts: Chat LangChain answers questions from docs and a support knowledge base; tasks came from production traces; a held-out benchmark used a mocked production environment; answer-only DPO gave the largest score gain and was deployed; online evals in LangSmith compared the fine-tune with the base model and the previous production model. Style: warm newsprint, dark ink, restrained rust and gold accent, generous spacing, like a printed newspaper diagram. Composition: landscape, about 16:9; a clear title and 4 labelled connected steps; large readable sans-serif text at article width. Text (verbatim): Title: From production traces to a live fine-tune. Labels: 1. Build tasks from production traces. 2. Train on a held-out benchmark. 3. Deploy the best training method. 4. Confirm with online evals. Constraints: no invented metrics, no volume numbers, no issue numbers, no masthead such as The LangChain Dispatch, no unsupported product architecture, no fake screenshots, no unrelated logos, no AI-generated label or watermark text, no footer caption, no dates, no years, no version numbers, no model names with numbers; preserve source and editorial distinction.",
+        "prompt": "Use case: infographic-diagram. Asset type: newspaper story infographic, a standalone PNG. Primary request: explain that LangSmith Engine can take a Goal in plain language, then use that outcome to choose which production traces to study and which changes to recommend. Source-supported facts: LangSmith is a platform for observing and improving AI agents; Engine is a persistent agent in LangSmith that studies traces and recommends changes; a Goal is a desired outcome described in natural language; Engine helps choose a metric, can open a pull request to record the outcome as feedback on traces if the signal is missing, then investigates traces toward that Goal; in a Content Studio example, Engine recommended scene-only video edits after revision requests regenerated the whole video. Style: warm newsprint, dark ink, restrained rust and gold accent, generous spacing, like a printed newspaper diagram. Composition: landscape, about 16:9; a clear title and 4 labelled connected steps; large readable sans-serif text at article width. Text (verbatim): Title: Aim Engine at the outcome you care about. Labels: 1. Describe a Goal in plain language. 2. Choose a metric and record it on traces. 3. Engine investigates matching traces. 4. Review a recommended change. Constraints: no invented metrics, no unsupported product architecture, no fake screenshots, no unrelated logos, no AI-generated label or watermark text, no footer caption, no dates, no version numbers; preserve source and editorial distinction.",
         "based_on": [
-          "https://www.langchain.com/blog/fine-tuning-an-open-model-on-our-docs-agents-traces"
+          "https://www.langchain.com/blog/goal-oriented-agent-improvement-langsmith-engine"
         ],
         "reviewed": true,
-        "sha256": "d75e5a3c8d40c0ca4e64372d05fc42c149d04c66031f904c0fc85cbac062a5fc",
+        "sha256": "57287edfd325180e78323c52e09416415a042e3680c48459d1715e59b770a74a",
         "optimization": {
           "format": "webp",
           "quality": 82,
           "max_width": 1440,
-          "source_sha256": "7265dc65092754e0177284ab04064aa8a2d733065b8b53461aff65745107c317"
-        }
-      },
-      "source": "news",
-      "interest_score": 9,
-      "dedupe_key": "article:www.langchain.com/blog/fine-tuning-an-open-model-on-our-docs-agents-traces",
-      "score_reason": "Official post with a measured trace-to-benchmark-to-production-eval workflow for a live docs agent, including offline scores and online eval results.",
-      "source_evidence": {
-        "url": "https://www.langchain.com/blog/fine-tuning-an-open-model-on-our-docs-agents-traces",
-        "publication_date": "2026-12-02",
-        "raw_date": "2026-12-02T18:14:45.000Z",
-        "method": "Official article datePublished is 2026-12-02T18:14:45.000Z. The article page also displays the date label December 2, 2026."
-      }
-    },
-    {
-      "title": "Stop silent MCP failures when agents query observability data",
-      "url": "https://signoz.io/blog/signoz-mcp-server-v1/",
-      "publisher": "SigNoz",
-      "published": "2026-12-02",
-      "category_key": "observability",
-      "summary": "A new SigNoz MCP server release raises correct answers and cuts failed tool calls. It aligns filter names, rejects invalid filters, accepts plain timestamps, and returns structured errors.",
-      "body": [
-        "SigNoz is an observability platform that stores traces, metrics, and logs. An MCP server exposes SigNoz tools to AI clients. MCP is a protocol that lets an application expose tools to an agent.",
-        "A tool call can succeed and still return the wrong data. The agent may then keep investigating without realizing the results are off.",
-        "First, five query tools read the same filter parameter. An agent used to learn one name from the aggregate-logs tool and pass it to the search-logs tool. The search tool ignored it, ran with an empty filter, and returned the latest logs from every service. Passing the old name now returns an error that tells the agent to use filter. Invalid filters now return an error instead of being ignored, so a bad error value no longer returns all traces. Twelve tools now accept RFC 3339 timestamps instead of only Unix milliseconds, and each result reports the window it queried. Every tool error also carries a stable code, and common errors include a next step.",
-        "On the Observability MCP benchmark, agents answered 19 to 24 percent more questions correctly than with the previous server. The failed tool call rate dropped by 58 to 66 percent. Median session time fell from 30.9 seconds to 20.3 seconds on a tested model. The benchmark is open source."
-      ],
-      "format": "full",
-      "takeaway": "Engineers who let agents query SigNoz through MCP should upgrade the server, then confirm that filter names and error codes match what their agents send.",
-      "image": "/edition-images/2026-12-03/signoz-mcp.webp",
-      "image_width": 1280,
-      "image_height": 720,
-      "image_provenance": {
-        "kind": "generated-editorial",
-        "generator": "built-in-imagegen",
-        "prompt": "Use case: infographic-diagram. Asset type: newspaper story infographic, a standalone PNG. Primary request: explain that the SigNoz MCP server stops silent failures when agents query observability data. Source-supported facts: five query tools share one filter parameter; a mismatched filter name used to return unfiltered logs; invalid filters now return an error; tools accept RFC 3339 timestamps and report the queried window; errors have stable codes and a next step. Style: warm newsprint, dark ink, restrained rust and gold accent, generous spacing, like a printed newspaper diagram. Composition: landscape, about 16:9; one clear title and exactly four large labelled steps with simple icons; no extra footer paragraph; no newspaper nameplate. Text (verbatim): Title: Stop silent failures in observability tool calls. Labels: 1. Shared filter parameter. 2. Invalid filters return an error. 3. Plain timestamps, reported windows. 4. Structured errors with a next step. Under each label, one short phrase only: Tools share one filter name. Bad filters are no longer ignored. Each result reports its time window. Errors include a stable code. Constraints: spell SigNoz correctly as SigNoz; no SIG Noz; no double numbering such as 1. 1.; no invented metrics, timestamps, dates, years, error codes, or code samples; no fake screenshots; no unrelated logos; no AI-generated label or watermark; no footer caption; no version numbers; no tiny dense paragraph at the bottom.",
-        "based_on": [
-          "https://signoz.io/blog/signoz-mcp-server-v1/"
-        ],
-        "reviewed": true,
-        "sha256": "9dac32f5c5a7a1f94ac35af3c54ac8b76a920f620defef4a311036c84514ad47",
-        "optimization": {
-          "format": "webp",
-          "quality": 82,
-          "max_width": 1440,
-          "source_sha256": "fd1c444d24739e57991d1e0636dca5867bcab186318a9102feb4efbe3ff18b19"
+          "source_sha256": "770ddaeb5284fc56e83214ee2d9c95be35aac6a5d53d6c4e213782d0b4feddde"
         }
       },
       "source": "news",
       "interest_score": 8,
-      "dedupe_key": "article:signoz.io/blog/signoz-mcp-server-v1",
-      "score_reason": "Official post with concrete MCP reliability fixes and an open benchmark, including vendor-measured gains in correct answers and failed tool calls.",
+      "dedupe_key": "article:www.langchain.com/blog/goal-oriented-agent-improvement-langsmith-engine",
+      "score_reason": "A concrete LangSmith feature that ties production traces and recommendations to a measured business outcome, with a worked internal example.",
       "source_evidence": {
-        "url": "https://signoz.io/blog/signoz-mcp-server-v1/",
-        "publication_date": "2026-12-02",
-        "raw_date": "2026-12-02T00:00:00.000Z",
-        "method": "Official article article:published_time is 2026-12-02T00:00:00.000Z. JSON-LD datePublished is 2026-12-02. The article page also displays the date label December 02, 2026. The SigNoz RSS pubDate is Wed, 02 Dec 2026 00:00:00 GMT."
+        "url": "https://www.langchain.com/blog/goal-oriented-agent-improvement-langsmith-engine",
+        "publication_date": "2026-12-03",
+        "raw_date": "2026-12-03T18:15:00.000Z",
+        "method": "JSON-LD datePublished on the official article is 2026-12-03T18:15:00.000Z. The article page and the LangChain blog index both display the date label December 3, 2026. dateModified is 2026-12-03T19:11:41.370Z and was not used as publication proof."
       }
     },
     {
-      "title": "Render live Langfuse charts inside an AI chat",
-      "url": "https://langfuse.com/changelog/2026-12-02-mcp-apps-widgets",
+      "title": "See whether an agent loaded your skill, then test a change before you ship it",
+      "url": "https://langfuse.com/blog/2026-12-03-engineering-the-langfuse-skill",
       "publisher": "Langfuse",
-      "published": "2026-12-02",
+      "published": "2026-12-03",
       "category_key": "observability",
-      "summary": "Langfuse can now plot a project metric or a saved dashboard widget as an interactive chart inside an AI client that supports MCP Apps.",
+      "summary": "Langfuse shows how it traces the Langfuse skill inside its own Halo agent, and how it tests candidate skill versions in isolated sandboxes before it ships them.",
       "body": [
-        "Langfuse is an observability platform that records traces from large language model applications. Its MCP server exposes Langfuse tools to AI clients. MCP is a protocol that lets an application expose tools to an agent.",
-        "Engineers who asked an AI client about Langfuse metrics previously received text only, even when they wanted a chart of model usage or spend.",
-        "You can now ask a compatible client for a metric or a saved dashboard widget. The Langfuse MCP server then plots live project data next to the response. You can inspect model usage and spend, for example a stacked bar chart of daily model distribution or a line chart of cost per model. Where the host supports it, you can change the time range from the chart toolbar and then ask follow-up questions about the updated chart. You can also reuse a saved dashboard widget or build an ad-hoc chart across observations, scores, and billable units. Clients that do not support MCP Apps still receive a structured text summary. To use the feature, connect a project API key to the public MCP endpoint in a compatible host. Then ask for a chart in a new conversation."
+        "Langfuse is an open-source platform that records and evaluates the steps of large language model applications. The Langfuse skill is a package of instructions that helps a coding agent use Langfuse. Langfuse uses the skill in Halo, its in-app agent, and also ships it for external coding agents.",
+        "A distributed skill is one that other people install into their own agents. After a user clones that skill, the builder no longer controls the agent setup and cannot see how the agent runs.",
+        "First, Langfuse keeps one source of truth for the skill in a GitHub repository. A merge syncs an immutable skill bundle into Langfuse Skill Management under a production label. Halo fetches that labeled skill at runtime, so the team can roll a change forward or back without a redeploy. Next, every Halo run records skill use in traces through tool observations such as skill and skill_read. Each generation shows whether a skill was available to the model and whether the model requested it. If a task fails, you can see whether the skill was never offered, the model ignored it, or the file load failed. Then, before a change ships, Langfuse runs candidate and baseline jobs with Harbor in isolated Modal sandboxes. A Langfuse plugin turns each job into an experiment so the team can compare versions."
       ],
       "format": "full",
-      "takeaway": "Engineers who inspect Langfuse metrics in chat should connect a project API key to the MCP server in a host that supports MCP Apps.",
-      "image": "/edition-images/2026-12-03/langfuse-charts.webp",
+      "takeaway": "Engineers who ship a skill for other teams should link skill versions to traces, and they should test a candidate in isolated sandboxes before they publish it.",
+      "image": "/edition-images/2026-12-04/langfuse-skill-loop.webp",
       "image_width": 1280,
       "image_height": 720,
       "image_provenance": {
         "kind": "generated-editorial",
         "generator": "built-in-imagegen",
-        "prompt": "Use case: infographic-diagram. Asset type: newspaper story infographic, a standalone PNG. Primary request: explain that Langfuse can render a live project metric or saved dashboard widget as an interactive chart inside an AI chat that supports MCP Apps. Source-supported facts: the Langfuse MCP server plots live project data next to the response; you can inspect model usage and spend; you can change the time range from the chart toolbar where the host supports it; you can reuse a saved dashboard widget or build an ad-hoc chart; clients without MCP Apps still receive a structured text summary; connect a project API key to the public MCP endpoint. Style: warm newsprint, dark ink, restrained rust and gold accent, generous spacing, like a printed newspaper diagram. Composition: landscape, about 16:9; a clear title and 4 labelled connected steps; large readable sans-serif text at article width. Text (verbatim): Title: Live Langfuse charts inside chat. Labels: 1. Connect a project API key. 2. Ask for a metric or saved widget. 3. Interactive chart appears in chat. 4. Adjust the range, or get a text summary. Constraints: no invented metrics, no unsupported product architecture, no fake screenshots, no product UI mockups, no unrelated logos, no AI-generated label or watermark text, no footer caption, no dates, no version numbers; preserve source and editorial distinction.",
+        "prompt": "Use case: infographic-diagram. Asset type: newspaper story infographic, a standalone PNG. Primary request: explain how Langfuse observes its own skill in the Halo agent and tests a candidate skill version in isolated sandboxes before it ships. Source-supported facts: Langfuse is an open-source platform that records and evaluates large language model application steps; the Langfuse skill helps a coding agent use Langfuse; a GitHub merge syncs an immutable skill bundle into Skill Management under a production label; Halo fetches that labeled skill at runtime; traces show whether a skill was available, requested, or loaded; Harbor runs candidate and baseline jobs in isolated Modal sandboxes; a Langfuse plugin turns each job into an experiment so versions can be compared. Style: warm newsprint, dark ink, restrained rust and gold accent, generous spacing, like a printed newspaper diagram. Composition: landscape, about 16:9; a clear title and 4 labelled connected steps; large readable sans-serif text at article width. Text (verbatim): Title: Trace the skill, then test before you ship. Labels: 1. Sync the skill to Skill Management. 2. Halo traces available, requested, and loaded. 3. Test a candidate in Harbor sandboxes. 4. Compare versions in an experiment. Footer: The Langfuse skill helps a coding agent use Langfuse. Halo fetches that labeled skill at runtime. Constraints: no invented metrics, no unsupported product architecture, no fake screenshots, no third-party logos including GitHub, no unrelated logos, no AI-generated label or watermark text, no footer caption saying the graphic is AI generated, no dates, no version numbers, do not mention instrumentation, Braintrust, Patterns, or Loop; preserve source and editorial distinction.",
         "based_on": [
-          "https://langfuse.com/changelog/2026-12-02-mcp-apps-widgets"
+          "https://langfuse.com/blog/2026-12-03-engineering-the-langfuse-skill"
         ],
         "reviewed": true,
-        "sha256": "6269e6d84dfe1d3db1cfa08a7f5e94aaf98dc546ee1895da788ffbea9e989d08",
+        "sha256": "9e9950005c9e32d257f1a3c54596f2d18eea70fd78bbd5bfbe4baee2bd4982be",
         "optimization": {
           "format": "webp",
           "quality": 82,
           "max_width": 1440,
-          "source_sha256": "79030591f9d7db87273a444fef9d3e924eb850cc6142a08893061a10cd53c778"
+          "source_sha256": "1a93387ae850f59aa1c2a66875d801e218080e1c15571e2a9a2b3838f1a1942c"
         }
       },
       "source": "news",
-      "interest_score": 7,
-      "dedupe_key": "article:langfuse.com/changelog/2026-12-02-mcp-apps-widgets",
-      "score_reason": "Official changelog with a concrete MCP Apps chart workflow for live Langfuse metrics in chat. Eligible but narrower than a full implementation post.",
+      "interest_score": 8,
+      "dedupe_key": "article:langfuse.com/blog/2026-12-03-engineering-the-langfuse-skill",
+      "score_reason": "A primary-source implementation of skill tracing, versioned rollout, and sandbox experiments for an agent skill that other teams also install.",
       "source_evidence": {
-        "url": "https://langfuse.com/changelog/2026-12-02-mcp-apps-widgets",
-        "publication_date": "2026-12-02",
-        "raw_date": "2026-12-02",
-        "method": "Official changelog page displays the date label December 2, 2026 under the title. The entry URL path contains 2026-12-02. No ISO timestamp was present in page metadata."
+        "url": "https://langfuse.com/blog/2026-12-03-engineering-the-langfuse-skill",
+        "publication_date": "2026-12-03",
+        "raw_date": "2026-12-03",
+        "method": "The official article Markdown frontmatter has date 2026/12/03. The URL path contains 2026-12-03. The article page displays the date label December 3, 2026, and the Langfuse blog index lists the post as Dec 3, 2026. No time-of-day timestamp was present in page metadata."
       }
     }
   ],
@@ -191,118 +101,80 @@
     ],
     "checked_urls": [
       "https://arize.com/blog/",
+      "https://arize.com/blog/post-training-on-your-own-traces/",
+      "https://arize.com/blog/decision-models-cut-llm-evaluation-costs/",
       "https://langfuse.com/blog",
       "https://langfuse.com/changelog",
+      "https://langfuse.com/blog/2026-12-03-engineering-the-langfuse-skill",
+      "https://langfuse.com/changelog/2026-12-03-ai-gateway-group-budgets-and-guardrails",
       "https://www.langchain.com/blog",
+      "https://www.langchain.com/blog/goal-oriented-agent-improvement-langsmith-engine",
       "https://www.braintrust.dev/blog",
       "https://opentelemetry.io/blog/",
       "https://www.elastic.co/observability-labs/blog",
+      "https://www.elastic.co/observability-labs/blog/opentelemetry-collector-monitoring-fleet-opamp",
       "https://www.datadoghq.com/blog/",
       "https://www.datadoghq.com/blog/index.xml",
+      "https://www.datadoghq.com/blog/coding-agents-luna-and-opus-play-rollercoaster-tycoon/",
       "https://www.honeycomb.io/blog/",
       "https://docs.honeycomb.io/changelog/",
+      "https://changelog.honeycomb.io/",
       "https://www.digitalocean.com/blog",
       "https://www.splunk.com/en_us/blog/observability.html",
       "https://www.dynatrace.com/news/",
       "https://telemetry.dev/blog",
-      "https://signoz.io/blog/signoz-mcp-server-v1/",
-      "https://www.braintrust.dev/blog/patterns-external-sources",
-      "https://langfuse.com/changelog/2026-12-02-mcp-apps-widgets",
-      "https://langfuse.com/changelog/2026-12-02-scim-groups",
-      "https://www.langchain.com/blog/fine-tuning-an-open-model-on-our-docs-agents-traces",
-      "https://www.honeycomb.io/blog/agents-findings-goal-agents-keep-honeycomb-healthy",
-      "https://www.elastic.co/observability-labs/blog/error-spike-root-cause-kibana-logs",
-      "https://www.datadoghq.com/blog/how-american-family-insurance-untangled-service-detection-for-hundreds-of-java-apps-with-datadog-apm/",
-      "https://github.com/langfuse/langfuse/releases/tag/v4.92.0",
-      "https://github.com/langwatch/langwatch/releases/tag/typescript-sdk@v2.5.0"
+      "https://signoz.io/feed.xml",
+      "https://www.scopedb.io/blog/raft-agent-observability",
+      "https://github.com/langfuse/langfuse/releases/tag/v4.93.0",
+      "https://github.com/Arize-ai/openinference/releases/tag/%40arizeai/openinference-core%402.9.2"
     ],
     "excluded": [
       {
-        "url": "https://langfuse.com/changelog/2026-12-02-scim-groups",
-        "reason": "Identity provider group sync and access roles. This is account administration, not observability of AI systems."
+        "url": "https://langfuse.com/changelog/2026-12-03-ai-gateway-group-budgets-and-guardrails",
+        "reason": "Official changelog dated 2026-12-03, but it is a short product note about group spend caps and group guardrail targets. There is not enough implementation detail for a standalone story. The same change also appears in the mixed Langfuse GitHub release."
       },
       {
-        "url": "https://github.com/langfuse/langfuse/releases/tag/v4.92.0",
-        "reason": "Mixed incremental GitHub release. The notable product change is covered as News from the MCP Apps changelog. The remaining items are administration, billing, or incremental evals and UI fixes."
+        "url": "https://github.com/langfuse/langfuse/releases/tag/v4.93.0",
+        "reason": "Stable mixed incremental GitHub release published at 2026-12-03T16:40:46Z. The AI Gateway group budgets change is already recorded from the official changelog. The remaining items are UI, evals, dashboards, and administration fixes without a primary product note that can stand as a story."
       },
       {
-        "url": "https://github.com/langwatch/langwatch/releases/tag/typescript-sdk@v2.5.0",
-        "reason": "Stable TypeScript SDK release whose main change is account suspension, with a session-naming fix. Not a substantive observability implementation story."
+        "url": "https://github.com/Arize-ai/openinference/releases/tag/%40arizeai/openinference-core%402.9.2",
+        "reason": "One of 57 stable OpenInference package releases published on 2026-12-03. The openinference-core notes only record a dependency bump on semantic conventions. These are incremental package bumps, not a substantive observability implementation story."
       },
       {
-        "url": "https://www.honeycomb.io/blog/agents-findings-goal-agents-keep-honeycomb-healthy",
-        "reason": "AI SRE and operations on traditional service health, such as triggers, latency, and telemetry quality. Not observability of AI systems. Same editorial exclusion as the previous day's Goals Are SLOs post."
+        "url": "https://www.scopedb.io/blog/raft-agent-observability",
+        "reason": "HN candidate about agent log analytics. The official article time element is 2026-10-28T00:00:00.000Z, with the visible label Oct 28, 2026. Outside the 2026-12-03 window. HN submission time is not publication proof."
       },
       {
-        "url": "https://www.elastic.co/observability-labs/blog/error-spike-root-cause-kibana-logs",
-        "reason": "Traditional Kibana log analysis of a checkout payment-gateway timeout. No concrete relevance to operating AI systems."
+        "url": "https://www.elastic.co/observability-labs/blog/opentelemetry-collector-monitoring-fleet-opamp",
+        "reason": "Official Elastic article with time element 2026-12-03T15:30:00.000Z. It covers OpenTelemetry collector health and configuration in Fleet with OpAMP. Traditional collector monitoring, with no concrete relevance to operating AI systems."
       },
       {
-        "url": "https://www.datadoghq.com/blog/how-american-family-insurance-untangled-service-detection-for-hundreds-of-java-apps-with-datadog-apm/",
-        "reason": "Traditional Java APM service detection. datePublished 2026-12-02T00:00:00.000Z confirmed on the article page. Off the AI observability beat."
+        "url": "https://www.datadoghq.com/blog/coding-agents-luna-and-opus-play-rollercoaster-tycoon/",
+        "reason": "Official Datadog article with meta date 2026-12-03. It is an experiment about coding agents playing a game. Generic agent behavior, not AI observability tooling."
       },
       {
-        "url": "https://www.digitalocean.com/blog/amd-ideogram-flagship-model-deep-di",
-        "reason": "DigitalOcean and AMD Ideogram model post dated December 2, 2026 on the blog index. Not AI observability."
+        "url": "https://arize.com/blog/post-training-on-your-own-traces/",
+        "reason": "Official Arize article. article:published_time is 2026-12-02T16:12:10+00:00 and JSON-LD datePublished is 2026-12-02T08:12:10-08:00. Outside the 2026-12-03 window."
       },
       {
-        "url": "https://vegardstikbakke.com/llm-evolution-2026/",
-        "reason": "HN candidate about frontier LLM behavior. Generic AI news, not AI observability."
+        "url": "https://arize.com/blog/decision-models-cut-llm-evaluation-costs/",
+        "reason": "Official Arize article. article:published_time is 2026-12-01T17:03:14+00:00 and JSON-LD datePublished is 2026-12-01T09:03:14-08:00. Outside the 2026-12-03 window."
       },
       {
-        "url": "https://ninefold.club",
-        "reason": "HN Show HN game. Off the beat."
+        "url": "https://www.digitalocean.com/blog",
+        "reason": "The DigitalOcean blog index lists How DigitalOcean is Preparing for Post-Quantum Cryptography with the date label December 3, 2026. Not AI observability."
       },
       {
-        "url": "https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip",
-        "reason": "HN candidate about AWS chips. Off the beat."
+        "url": "https://www.dynatrace.com/news/",
+        "reason": "The Dynatrace news index lists Five predictions for the agentic enterprise in 2027 and Turn signals into compliance insights under APRA CPS 230, both with the date label December 3, 2026. Thought leadership and compliance, not a concrete AI observability implementation."
       },
       {
-        "url": "https://pumpup.com",
-        "reason": "HN Show HN for agentic startup workflows. Not AI observability."
-      },
-      {
-        "url": "https://news.ycombinator.com/item?id=50729939",
-        "reason": "HN post about Claude Desktop feedback. Not AI observability."
-      },
-      {
-        "url": "https://news.ycombinator.com/item?id=50729298",
-        "reason": "HN essay. Off the beat."
-      },
-      {
-        "url": "https://skillfrog.io/go/defunct-company-data-partnership",
-        "reason": "HN candidate about training data. Off the beat."
-      },
-      {
-        "url": "https://drawdy.io",
-        "reason": "HN Show HN whiteboard. Off the beat."
-      },
-      {
-        "url": "https://news.ycombinator.com/item?id=50727850",
-        "reason": "Ask HN. Off the beat."
-      },
-      {
-        "url": "https://vertexfrontier.com/rdma-vs-tcp-vs-homa-vs-ultra-ethernet/",
-        "reason": "HN networking comparison for AI training traffic. Not observability of AI systems."
-      },
-      {
-        "url": "https://www.bbc.com/news/articles/c6pw47q19kngo",
-        "reason": "HN candidate about tutors and AI. Off the beat."
-      },
-      {
-        "url": "https://modernstunts.com/",
-        "reason": "HN Show HN game remake. Off the beat."
-      },
-      {
-        "url": "https://news.ycombinator.com/item?id=50723971",
-        "reason": "Ask HN. Off the beat."
-      },
-      {
-        "url": "https://github.com/novadeck-org/novadeck",
-        "reason": "HN Show HN desktop app for coding agents. Not AI observability."
+        "url": "https://docs.honeycomb.io/changelog/",
+        "reason": "Honeycomb docs changelog URL returned HTTP 404, same as the previous run. The changelog.honeycomb.io index was checked instead; the latest entry datetime is 2026-12-01T13:27:26Z. No 2026-12-03 item."
       }
     ],
-    "note": "Scoped sweep of configured news_sources, the SigNoz feed, HN and GitHub watchlist candidates for 2026-12-02, plus focused search. Honeycomb changelog URL returned HTTP 404. Splunk observability blog index had no dated article list. Arize, OpenTelemetry, and telemetry.dev indexes had no 2026-12-02 item. Dynatrace news index had no 2026-12-02 item. No claim of exhaustive coverage."
+    "note": "Scoped sweep; no claim of exhaustive coverage. The SigNoz feed had 291 unique /blog/ links and no new URLs versus seen.json. The newest SigNoz blog item remains the 2026-12-02 MCP server post. The Braintrust, OpenTelemetry, Honeycomb blog, telemetry.dev, and Splunk observability indexes had no 2026-12-03 item. Splunk's observability index had no dated article list. All 19 HN candidates were off the beat or, in the Raft case, outside the window. Besides Langfuse v4.93.0, the GitHub watchlist had 57 OpenInference package releases on 2026-12-03."
   },
   "name": "Tidy Traces — AI Observability Daily",
   "canonical_url": "https://tidytraces.com/"
