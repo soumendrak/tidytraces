@@ -1,94 +1,98 @@
 {
-  "date": "2026-12-04",
-  "story_window": "2026-12-03",
-  "dek": "LangSmith Engine can take a Goal in plain language and study traces toward that outcome. Langfuse traces its skill in Halo and tests a candidate in sandboxes before it ships.",
+  "date": "2026-12-05",
+  "story_window": "2026-12-04",
+  "dek": "Experiential Labs acquires Helicone and records every gateway call, including cost and sessions. A Braintrust eval finds that a code-mode harness spent less to answer questions about traces.",
   "stories": [
     {
-      "title": "Give LangSmith Engine a Goal so it studies the traces that matter",
-      "url": "https://www.langchain.com/blog/goal-oriented-agent-improvement-langsmith-engine",
-      "publisher": "LangChain",
-      "published": "2026-12-03",
-      "category_key": "agents",
-      "summary": "LangSmith Engine can now take a Goal in plain language. It uses that outcome to choose which production traces to study and which changes to recommend.",
+      "title": "Record every gateway call as Experiential takes over Helicone",
+      "url": "https://www.experientiallabs.ai/blog/observability-and-helicone",
+      "publisher": "Experiential Labs",
+      "published": "2026-12-04",
+      "category_key": "observability",
+      "summary": "Experiential Labs has acquired Helicone, an open-source LLM observability platform. Observability on Experiential now records every call through its gateway, including cost, failures, and agent sessions.",
       "body": [
-        "LangSmith is the LangChain platform for observing and improving AI agents. Engine is a persistent agent inside LangSmith. It studies production traces, finds gaps, and recommends changes to your agent. A trace is a record of one agent run.",
-        "Improving an agent for a business outcome is hard when traces do not record that outcome. Engineers then sort findings that do not show whether a change helped the result they care about.",
-        "First, you describe the outcome you want in natural language. You can create a Goal in LangSmith, or you can send Engine a message in Slack. Engine then helps you choose a metric to track that outcome. Next, it checks whether the metric already exists in trace data or feedback, or whether an evaluator can measure it. If the signal is missing, Engine can help you add it, including a pull request that records the outcome as feedback on traces. For Content Studio, an internal LangChain design agent, the Goal was that generated content gets used in marketing campaigns. Engine found no trace-level signal for posted content and opened a pull request to attach that feedback. It found that revision requests often regenerated the whole video, and it recommended scene-only edits. Engine still looks for important findings outside your Goals, but less often."
+        "Helicone is an open-source AI gateway and LLM observability platform. Teams use it to route, debug, and analyze their AI applications. Experiential Labs builds an open-source gateway that uses agent traffic to fine-tune models that customers own.",
+        "Teams that send traffic through a gateway often cannot see the cost of each call. They may also miss failover attempts or the steps of an agent run.",
+        "First, Experiential launched Observability on every plan. If a call goes through the gateway and trace retention is on, the platform records it without an SDK. Each record can include the model, tokens, cost, latency, status, and every provider attempt. Optional headers group calls into a session. Next, the Requests view lists every call, including refused calls and failovers. A response cache can return an identical stored answer in milliseconds at no cost, without calling a model. Then, Observability groups an agent run into a session with a timeline. It builds that session from request headers and from tool calls it infers from stored traffic. You can also send spans with an OpenTelemetry exporter or a Langfuse SDK pointed at the Experiential API.",
+        "Experiential will move Helicone onto its infrastructure over the next couple of months. Existing base URLs, keys, SDKs, and headers keep working, and EU traffic stays on the Helicone EU stack."
       ],
       "format": "full",
-      "takeaway": "Teams who use Engine should define a Goal for the production outcome they care about, then confirm that this outcome is recorded on traces before they judge the recommendations.",
-      "image": "/edition-images/2026-12-04/langsmith-engine-goals.webp",
+      "takeaway": "Helicone customers should confirm that their base URLs and keys still work, and they should read the move guide before a hostname switches. Teams on Experiential should turn on trace retention and add session headers if they want agent runs grouped.",
+      "image": "/edition-images/2026-12-05/experiential-helicone.webp",
       "image_width": 1280,
       "image_height": 720,
       "image_provenance": {
         "kind": "generated-editorial",
         "generator": "built-in-imagegen",
-        "prompt": "Use case: infographic-diagram. Asset type: newspaper story infographic, a standalone PNG. Primary request: explain that LangSmith Engine can take a Goal in plain language, then use that outcome to choose which production traces to study and which changes to recommend. Source-supported facts: LangSmith is a platform for observing and improving AI agents; Engine is a persistent agent in LangSmith that studies traces and recommends changes; a Goal is a desired outcome described in natural language; Engine helps choose a metric, can open a pull request to record the outcome as feedback on traces if the signal is missing, then investigates traces toward that Goal; in a Content Studio example, Engine recommended scene-only video edits after revision requests regenerated the whole video. Style: warm newsprint, dark ink, restrained rust and gold accent, generous spacing, like a printed newspaper diagram. Composition: landscape, about 16:9; a clear title and 4 labelled connected steps; large readable sans-serif text at article width. Text (verbatim): Title: Aim Engine at the outcome you care about. Labels: 1. Describe a Goal in plain language. 2. Choose a metric and record it on traces. 3. Engine investigates matching traces. 4. Review a recommended change. Constraints: no invented metrics, no unsupported product architecture, no fake screenshots, no unrelated logos, no AI-generated label or watermark text, no footer caption, no dates, no version numbers; preserve source and editorial distinction.",
+        "prompt": "Use case: infographic-diagram. Asset type: newspaper story infographic, a standalone PNG. Primary request: explain that Experiential Labs acquired Helicone and launched Observability that records every call through its gateway, including cost, failures, and sessions, while Helicone users keep their existing URLs, keys, SDKs, and headers. Source-supported facts: Helicone is an open-source AI gateway and LLM observability platform; Observability is included on every Experiential plan; calls through the gateway are recorded when trace retention is enabled, with no SDK required; each record can include model, tokens, cost, latency, status, and every provider attempt; optional headers group calls into a session; a response cache can return an identical stored answer without calling a model; sessions can also include inferred tool calls and OpenTelemetry or Langfuse SDK spans; Helicone base URLs, keys, SDKs, and headers keep working during the migration; EU traffic stays on the Helicone EU stack. Style: warm newsprint, dark ink, restrained rust and gold accent, generous spacing, like a printed newspaper diagram. Composition: landscape, about 16:9; a clear title and 4 labelled connected steps; large readable sans-serif text at article width. Text (verbatim): Title: Record every call through the gateway. Labels: 1. Gateway calls are recorded with no SDK. 2. See cost, failures, and provider attempts. 3. Group an agent run into a session. 4. Helicone URLs and keys keep working. Constraints: no invented metrics, no unsupported product architecture, no fake screenshots, no unrelated logos, no AI-generated label or watermark text, no footer caption, no dates, no version numbers; preserve source and editorial distinction.",
         "based_on": [
-          "https://www.langchain.com/blog/goal-oriented-agent-improvement-langsmith-engine"
+          "https://www.experientiallabs.ai/blog/observability-and-helicone"
         ],
         "reviewed": true,
-        "sha256": "57287edfd325180e78323c52e09416415a042e3680c48459d1715e59b770a74a",
+        "sha256": "d85c28270b76891432d64586c440f7d7a37b101c741a04cb71002cc1a8af1817",
         "optimization": {
           "format": "webp",
           "quality": 82,
           "max_width": 1440,
-          "source_sha256": "770ddaeb5284fc56e83214ee2d9c95be35aac6a5d53d6c4e213782d0b4feddde"
+          "source_sha256": "4c6fcd40fafb31ae666de42bbdb1ec283f0bdff743d6f036c0b0cbe11a369644"
         }
       },
-      "source": "news",
+      "source": "hn",
       "interest_score": 8,
-      "dedupe_key": "article:www.langchain.com/blog/goal-oriented-agent-improvement-langsmith-engine",
-      "score_reason": "A concrete LangSmith feature that ties production traces and recommendations to a measured business outcome, with a worked internal example.",
+      "hn_id": "50763428",
+      "comments": "https://news.ycombinator.com/item?id=50763428",
+      "dedupe_key": "article:www.experientiallabs.ai/blog/observability-and-helicone",
+      "score_reason": "A primary-source acquisition and gateway observability launch, with concrete recording, session, cache, and migration details for Helicone users.",
       "source_evidence": {
-        "url": "https://www.langchain.com/blog/goal-oriented-agent-improvement-langsmith-engine",
-        "publication_date": "2026-12-03",
-        "raw_date": "2026-12-03T18:15:00.000Z",
-        "method": "JSON-LD datePublished on the official article is 2026-12-03T18:15:00.000Z. The article page and the LangChain blog index both display the date label December 3, 2026. dateModified is 2026-12-03T19:11:41.370Z and was not used as publication proof."
+        "url": "https://www.experientiallabs.ai/blog/observability-and-helicone",
+        "publication_date": "2026-12-04",
+        "raw_date": "2026-12-04T08:15:40.000Z",
+        "method": "JSON-LD datePublished on the official article is 2026-12-04T08:15:40.000Z, and article:published_time is the same timestamp. The visible page label is only December 2026; the structured publication metadata was used as proof. dateModified is 2026-12-04T15:48:36Z and was not used as publication proof. HN submission time was not used as publication proof."
       }
     },
     {
-      "title": "See whether an agent loaded your skill, then test a change before you ship it",
-      "url": "https://langfuse.com/blog/2026-12-03-engineering-the-langfuse-skill",
-      "publisher": "Langfuse",
-      "published": "2026-12-03",
-      "category_key": "observability",
-      "summary": "Langfuse shows how it traces the Langfuse skill inside its own Halo agent, and how it tests candidate skill versions in isolated sandboxes before it ships them.",
+      "title": "A code-mode harness spent less to answer questions about traces",
+      "url": "https://www.braintrust.dev/evals/gemini-4-neon-trace-investigations",
+      "publisher": "Braintrust",
+      "published": "2026-12-04",
+      "category_key": "evals",
+      "summary": "Braintrust ran the same twenty questions about 4,000 traces with the Gemini 4 Neon model in two harnesses. With Code Mode in Pi, estimated model spend was 45% lower than direct tool calls in Antigravity, and both setups answered every question correctly.",
       "body": [
-        "Langfuse is an open-source platform that records and evaluates the steps of large language model applications. The Langfuse skill is a package of instructions that helps a coding agent use Langfuse. Langfuse uses the skill in Halo, its in-app agent, and also ships it for external coding agents.",
-        "A distributed skill is one that other people install into their own agents. After a user clones that skill, the builder no longer controls the agent setup and cannot see how the agent runs.",
-        "First, Langfuse keeps one source of truth for the skill in a GitHub repository. A merge syncs an immutable skill bundle into Langfuse Skill Management under a production label. Halo fetches that labeled skill at runtime, so the team can roll a change forward or back without a redeploy. Next, every Halo run records skill use in traces through tool observations such as skill and skill_read. Each generation shows whether a skill was available to the model and whether the model requested it. If a task fails, you can see whether the skill was never offered, the model ignored it, or the file load failed. Then, before a change ships, Langfuse runs candidate and baseline jobs with Harbor in isolated Modal sandboxes. A Langfuse plugin turns each job into an experiment so the team can compare versions."
+        "Braintrust is an observability platform that stores traces from AI applications. The Braintrust MCP lets an agent query those traces. An MCP is a standard way for a model to call tools.",
+        "Investigating traces with a language model can cost a lot. The cost depends on the tool-calling harness and on how much of each result the model reads.",
+        "Braintrust held the model fixed and compared two harnesses on twenty questions about 4,000 recorded support conversations. In Antigravity, Gemini 4 Neon called MCP tools directly. In Pi, the model used Code Mode: it wrote JavaScript that could call several tools, combine their results, and choose what to return. Both setups used the Braintrust MCP and answered all twenty questions correctly.",
+        "Estimated model spend was $19.44 in Pi and $35.57 in Antigravity. Pi used 16.64 million tokens and made 1,249 MCP calls. Antigravity used 55.92 million tokens and made 783 MCP calls. Tokens fell by 70% and spend fell by 45%, mostly because Pi avoided cache-read tokens. Pi still pulled more tool data: 41.69 MB compared with 8.10 MB. The authors warn that the 45% cut cannot be attributed to Code Mode alone, because the two harnesses also differ. They report one result per question and did not repeat the full benchmark to measure variation."
       ],
       "format": "full",
-      "takeaway": "Engineers who ship a skill for other teams should link skill versions to traces, and they should test a candidate in isolated sandboxes before they publish it.",
-      "image": "/edition-images/2026-12-04/langfuse-skill-loop.webp",
+      "takeaway": "Teams who let an agent investigate traces should measure cost per correct answer under their own harness. They should not treat a cross-harness comparison as proof of one tool-calling style.",
+      "image": "/edition-images/2026-12-05/braintrust-code-mode-traces.webp",
       "image_width": 1280,
       "image_height": 720,
       "image_provenance": {
         "kind": "generated-editorial",
         "generator": "built-in-imagegen",
-        "prompt": "Use case: infographic-diagram. Asset type: newspaper story infographic, a standalone PNG. Primary request: explain how Langfuse observes its own skill in the Halo agent and tests a candidate skill version in isolated sandboxes before it ships. Source-supported facts: Langfuse is an open-source platform that records and evaluates large language model application steps; the Langfuse skill helps a coding agent use Langfuse; a GitHub merge syncs an immutable skill bundle into Skill Management under a production label; Halo fetches that labeled skill at runtime; traces show whether a skill was available, requested, or loaded; Harbor runs candidate and baseline jobs in isolated Modal sandboxes; a Langfuse plugin turns each job into an experiment so versions can be compared. Style: warm newsprint, dark ink, restrained rust and gold accent, generous spacing, like a printed newspaper diagram. Composition: landscape, about 16:9; a clear title and 4 labelled connected steps; large readable sans-serif text at article width. Text (verbatim): Title: Trace the skill, then test before you ship. Labels: 1. Sync the skill to Skill Management. 2. Halo traces available, requested, and loaded. 3. Test a candidate in Harbor sandboxes. 4. Compare versions in an experiment. Footer: The Langfuse skill helps a coding agent use Langfuse. Halo fetches that labeled skill at runtime. Constraints: no invented metrics, no unsupported product architecture, no fake screenshots, no third-party logos including GitHub, no unrelated logos, no AI-generated label or watermark text, no footer caption saying the graphic is AI generated, no dates, no version numbers, do not mention instrumentation, Braintrust, Patterns, or Loop; preserve source and editorial distinction.",
+        "prompt": "Use case: infographic-diagram. Asset type: newspaper story infographic, a standalone PNG. Primary request: explain that Braintrust compared two harnesses asking the same twenty questions about 4,000 traces with the Gemini 4 Neon model, and that Code Mode in Pi used 45% less estimated model spend than direct MCP calls in Antigravity with the same 20 correct answers. Source-supported facts: both setups used the Braintrust MCP for the comparison; Antigravity called MCP tools directly; Pi used Code Mode, in which the model wrote JavaScript that could call several tools and reduce what the model reads; estimated spend was $19.44 in Pi and $35.57 in Antigravity; Pi used 70% fewer tokens while making more MCP calls; most of the token reduction was cache-read tokens; the authors warn that the 45% cannot be attributed to Code Mode alone because the harnesses also differ. Style: warm newsprint, dark ink, restrained rust and gold accent, generous spacing, like a printed newspaper diagram. Composition: landscape, about 16:9; a clear title and 4 labelled connected steps; large readable sans-serif text at article width. Text (verbatim): Title: Code Mode spent less on trace questions. Labels: 1. Ask 20 questions about 4,000 traces. 2. Direct MCP calls in Antigravity. 3. Code Mode in Pi reduces tool results. 4. Same accuracy, 45% lower model spend. Constraints: no invented metrics, no unsupported product architecture, no fake screenshots, no unrelated logos, no AI-generated label or watermark text, no footer caption, no dates, no version numbers; preserve source and editorial distinction.",
         "based_on": [
-          "https://langfuse.com/blog/2026-12-03-engineering-the-langfuse-skill"
+          "https://www.braintrust.dev/evals/gemini-4-neon-trace-investigations"
         ],
         "reviewed": true,
-        "sha256": "9e9950005c9e32d257f1a3c54596f2d18eea70fd78bbd5bfbe4baee2bd4982be",
+        "sha256": "df5055eb67ccded47d326d6ae469aa482d4e19ab7b5d4bb5621e594a8fc75ab3",
         "optimization": {
           "format": "webp",
           "quality": 82,
           "max_width": 1440,
-          "source_sha256": "1a93387ae850f59aa1c2a66875d801e218080e1c15571e2a9a2b3838f1a1942c"
+          "source_sha256": "89a590c91239c44657c91e83fec4648221668a009a44633c668cc7cb1b40dae5"
         }
       },
       "source": "news",
       "interest_score": 8,
-      "dedupe_key": "article:langfuse.com/blog/2026-12-03-engineering-the-langfuse-skill",
-      "score_reason": "A primary-source implementation of skill tracing, versioned rollout, and sandbox experiments for an agent skill that other teams also install.",
+      "dedupe_key": "article:www.braintrust.dev/evals/gemini-4-neon-trace-investigations",
+      "score_reason": "A primary-source eval with measured cost and accuracy for investigating traces through an observability MCP, including methodology and stated limits.",
       "source_evidence": {
-        "url": "https://langfuse.com/blog/2026-12-03-engineering-the-langfuse-skill",
-        "publication_date": "2026-12-03",
-        "raw_date": "2026-12-03",
-        "method": "The official article Markdown frontmatter has date 2026/12/03. The URL path contains 2026-12-03. The article page displays the date label December 3, 2026, and the Langfuse blog index lists the post as Dec 3, 2026. No time-of-day timestamp was present in page metadata."
+        "url": "https://www.braintrust.dev/evals/gemini-4-neon-trace-investigations",
+        "publication_date": "2026-12-04",
+        "raw_date": "2026-12-04",
+        "method": "JSON-LD datePublished and article:published_time on the official eval page are both 4 December 2026. The page and the Braintrust evals index display the same date label. No time-of-day timestamp was present in page metadata."
       }
     }
   ],
@@ -101,80 +105,65 @@
     ],
     "checked_urls": [
       "https://arize.com/blog/",
-      "https://arize.com/blog/post-training-on-your-own-traces/",
-      "https://arize.com/blog/decision-models-cut-llm-evaluation-costs/",
+      "https://arize.com/docs/phoenix/release-notes",
       "https://langfuse.com/blog",
       "https://langfuse.com/changelog",
-      "https://langfuse.com/blog/2026-12-03-engineering-the-langfuse-skill",
-      "https://langfuse.com/changelog/2026-12-03-ai-gateway-group-budgets-and-guardrails",
+      "https://langfuse.com/changelog/2026-12-04-ai-gateway-model-access-policies",
+      "https://langfuse.com/changelog/2026-12-04-ai-gateway-model-access-policies.md",
       "https://www.langchain.com/blog",
-      "https://www.langchain.com/blog/goal-oriented-agent-improvement-langsmith-engine",
       "https://www.braintrust.dev/blog",
+      "https://www.braintrust.dev/evals",
+      "https://www.braintrust.dev/evals/gemini-4-neon-trace-investigations",
       "https://opentelemetry.io/blog/",
+      "https://opentelemetry.io/blog/2026/openchoreo-tracing-and-k8s-events/",
       "https://www.elastic.co/observability-labs/blog",
-      "https://www.elastic.co/observability-labs/blog/opentelemetry-collector-monitoring-fleet-opamp",
+      "https://www.elastic.co/observability-labs/blog/opentelemetry-java-auto-instrumentation",
       "https://www.datadoghq.com/blog/",
       "https://www.datadoghq.com/blog/index.xml",
-      "https://www.datadoghq.com/blog/coding-agents-luna-and-opus-play-rollercoaster-tycoon/",
+      "https://www.datadoghq.com/blog/ai/datadog-at-neurips-2026/",
       "https://www.honeycomb.io/blog/",
-      "https://docs.honeycomb.io/changelog/",
+      "https://docs.honeycomb.io/changelog",
       "https://changelog.honeycomb.io/",
       "https://www.digitalocean.com/blog",
       "https://www.splunk.com/en_us/blog/observability.html",
       "https://www.dynatrace.com/news/",
       "https://telemetry.dev/blog",
       "https://signoz.io/feed.xml",
-      "https://www.scopedb.io/blog/raft-agent-observability",
-      "https://github.com/langfuse/langfuse/releases/tag/v4.93.0",
-      "https://github.com/Arize-ai/openinference/releases/tag/%40arizeai/openinference-core%402.9.2"
+      "https://www.experientiallabs.ai/blog",
+      "https://www.experientiallabs.ai/blog/observability-and-helicone",
+      "https://github.com/langfuse/langfuse/releases/tag/v4.94.0"
     ],
     "excluded": [
       {
-        "url": "https://langfuse.com/changelog/2026-12-03-ai-gateway-group-budgets-and-guardrails",
-        "reason": "Official changelog dated 2026-12-03, but it is a short product note about group spend caps and group guardrail targets. There is not enough implementation detail for a standalone story. The same change also appears in the mixed Langfuse GitHub release."
+        "url": "https://langfuse.com/changelog/2026-12-04-ai-gateway-model-access-policies",
+        "reason": "Official changelog dated 2026-12-04 in Markdown frontmatter, URL path, and page label December 4, 2026. It is a short product note about AI Gateway model access policies for teams, users, and API keys. There is not enough implementation detail for a standalone story. The same change also appears in the mixed Langfuse GitHub release."
       },
       {
-        "url": "https://github.com/langfuse/langfuse/releases/tag/v4.93.0",
-        "reason": "Stable mixed incremental GitHub release published at 2026-12-03T16:40:46Z. The AI Gateway group budgets change is already recorded from the official changelog. The remaining items are UI, evals, dashboards, and administration fixes without a primary product note that can stand as a story."
+        "url": "https://github.com/langfuse/langfuse/releases/tag/v4.94.0",
+        "reason": "Stable mixed incremental GitHub release published at 2026-12-04T10:53:21Z, not a draft or prerelease. The AI Gateway model access policies change is already recorded from the official changelog. The remaining items are Topics timing, tracing table columns, public-share confirmation, S3 encryption, and many fixes, without a primary product note that can stand as a story."
       },
       {
-        "url": "https://github.com/Arize-ai/openinference/releases/tag/%40arizeai/openinference-core%402.9.2",
-        "reason": "One of 57 stable OpenInference package releases published on 2026-12-03. The openinference-core notes only record a dependency bump on semantic conventions. These are incremental package bumps, not a substantive observability implementation story."
+        "url": "https://www.elastic.co/observability-labs/blog/opentelemetry-java-auto-instrumentation",
+        "reason": "Official Elastic article with time element 2026-12-04T11:16:28.000Z and visible label December 04, 2026. It covers four zero-code ways to add OpenTelemetry to Java services. Traditional Java observability, with no concrete relevance to operating AI systems."
       },
       {
-        "url": "https://www.scopedb.io/blog/raft-agent-observability",
-        "reason": "HN candidate about agent log analytics. The official article time element is 2026-10-28T00:00:00.000Z, with the visible label Oct 28, 2026. Outside the 2026-12-03 window. HN submission time is not publication proof."
+        "url": "https://opentelemetry.io/blog/2026/openchoreo-tracing-and-k8s-events/",
+        "reason": "Official OpenTelemetry article dated Friday, December 04, 2026. It describes distributed tracing and Kubernetes events in the OpenChoreo internal developer platform. Traditional platform observability, with no concrete AI observability implementation."
       },
       {
-        "url": "https://www.elastic.co/observability-labs/blog/opentelemetry-collector-monitoring-fleet-opamp",
-        "reason": "Official Elastic article with time element 2026-12-03T15:30:00.000Z. It covers OpenTelemetry collector health and configuration in Fleet with OpAMP. Traditional collector monitoring, with no concrete relevance to operating AI systems."
+        "url": "https://www.datadoghq.com/blog/ai/datadog-at-neurips-2026/",
+        "reason": "Official Datadog article with RSS pubDate Fri, 04 Dec 2026 00:00:00 GMT and page label Dec 4, 2026. It is a conference booth, workshop, and hiring notice for NeurIPS, not an observability implementation."
       },
       {
-        "url": "https://www.datadoghq.com/blog/coding-agents-luna-and-opus-play-rollercoaster-tycoon/",
-        "reason": "Official Datadog article with meta date 2026-12-03. It is an experiment about coding agents playing a game. Generic agent behavior, not AI observability tooling."
+        "url": "https://www.digitalocean.com/blog/secrets-manager-now-generally-available",
+        "reason": "The DigitalOcean blog index lists DigitalOcean Secrets Manager is now generally available, with the date label December 4, 2026. Credential management for agents and applications, not AI observability."
       },
       {
-        "url": "https://arize.com/blog/post-training-on-your-own-traces/",
-        "reason": "Official Arize article. article:published_time is 2026-12-02T16:12:10+00:00 and JSON-LD datePublished is 2026-12-02T08:12:10-08:00. Outside the 2026-12-03 window."
-      },
-      {
-        "url": "https://arize.com/blog/decision-models-cut-llm-evaluation-costs/",
-        "reason": "Official Arize article. article:published_time is 2026-12-01T17:03:14+00:00 and JSON-LD datePublished is 2026-12-01T09:03:14-08:00. Outside the 2026-12-03 window."
-      },
-      {
-        "url": "https://www.digitalocean.com/blog",
-        "reason": "The DigitalOcean blog index lists How DigitalOcean is Preparing for Post-Quantum Cryptography with the date label December 3, 2026. Not AI observability."
-      },
-      {
-        "url": "https://www.dynatrace.com/news/",
-        "reason": "The Dynatrace news index lists Five predictions for the agentic enterprise in 2027 and Turn signals into compliance insights under APRA CPS 230, both with the date label December 3, 2026. Thought leadership and compliance, not a concrete AI observability implementation."
-      },
-      {
-        "url": "https://docs.honeycomb.io/changelog/",
-        "reason": "Honeycomb docs changelog URL returned HTTP 404, same as the previous run. The changelog.honeycomb.io index was checked instead; the latest entry datetime is 2026-12-01T13:27:26Z. No 2026-12-03 item."
+        "url": "https://docs.honeycomb.io/changelog",
+        "reason": "Honeycomb docs changelog URL returned HTTP 404, same as the previous run. The changelog.honeycomb.io index was checked instead. Changelog entries have no dated 2026-12-04 item that can be used as publication proof."
       }
     ],
-    "note": "Scoped sweep; no claim of exhaustive coverage. The SigNoz feed had 291 unique /blog/ links and no new URLs versus seen.json. The newest SigNoz blog item remains the 2026-12-02 MCP server post. The Braintrust, OpenTelemetry, Honeycomb blog, telemetry.dev, and Splunk observability indexes had no 2026-12-03 item. Splunk's observability index had no dated article list. All 19 HN candidates were off the beat or, in the Raft case, outside the window. Besides Langfuse v4.93.0, the GitHub watchlist had 57 OpenInference package releases on 2026-12-03."
+    "note": "Scoped sweep; no claim of exhaustive coverage. The SigNoz feed had 291 unique /blog/ links and no new URLs versus seen.json. The newest SigNoz blog item remains the 2026-12-02 MCP server post. FAQ items dated 2026-12-04 are not /blog/ links. The Arize blog, Phoenix release notes, Langfuse blog, LangChain blog, Braintrust blog, Honeycomb blog, telemetry.dev, Splunk observability, and Dynatrace news indexes had no 2026-12-04 AI observability item. Splunk's observability index had no dated article list. Phoenix release notes latest dated item remains 11.25.2026. Besides Langfuse v4.94.0, the GitHub watchlist had no other stable release on 2026-12-04. Of 17 HN candidates, the Helicone acquisition was retained; the rest were off the beat or lacked a dated primary article."
   },
   "name": "Tidy Traces — AI Observability Daily",
   "canonical_url": "https://tidytraces.com/"

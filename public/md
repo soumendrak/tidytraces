@@ -1,41 +1,45 @@
-# AI Observability Daily — 2026-12-04
+# AI Observability Daily — 2026-12-05
 
 By Soumendra Kumar Sahoo
 
 Canonical: https://tidytraces.com/
-Coverage window: 2026-12-03
+Coverage window: 2026-12-04
 
-## Give LangSmith Engine a Goal so it studies the traces that matter
+## Record every gateway call as Experiential takes over Helicone
 
-Source: LangChain — https://www.langchain.com/blog/goal-oriented-agent-improvement-langsmith-engine
-Published: 2026-12-03
+Source: Experiential Labs — https://www.experientiallabs.ai/blog/observability-and-helicone
+Published: 2026-12-04
+Channel: hn
+
+Helicone is an open-source AI gateway and LLM observability platform. Teams use it to route, debug, and analyze their AI applications. Experiential Labs builds an open-source gateway that uses agent traffic to fine-tune models that customers own.
+
+Teams that send traffic through a gateway often cannot see the cost of each call. They may also miss failover attempts or the steps of an agent run.
+
+First, Experiential launched Observability on every plan. If a call goes through the gateway and trace retention is on, the platform records it without an SDK. Each record can include the model, tokens, cost, latency, status, and every provider attempt. Optional headers group calls into a session. Next, the Requests view lists every call, including refused calls and failovers. A response cache can return an identical stored answer in milliseconds at no cost, without calling a model. Then, Observability groups an agent run into a session with a timeline. It builds that session from request headers and from tool calls it infers from stored traffic. You can also send spans with an OpenTelemetry exporter or a Langfuse SDK pointed at the Experiential API.
+
+Experiential will move Helicone onto its infrastructure over the next couple of months. Existing base URLs, keys, SDKs, and headers keep working, and EU traffic stays on the Helicone EU stack.
+
+Why it matters: Helicone customers should confirm that their base URLs and keys still work, and they should read the move guide before a hostname switches. Teams on Experiential should turn on trace retention and add session headers if they want agent runs grouped.
+
+![Record every gateway call as Experiential takes over Helicone](/edition-images/2026-12-05/experiential-helicone.webp)
+
+## A code-mode harness spent less to answer questions about traces
+
+Source: Braintrust — https://www.braintrust.dev/evals/gemini-4-neon-trace-investigations
+Published: 2026-12-04
 Channel: news
 
-LangSmith is the LangChain platform for observing and improving AI agents. Engine is a persistent agent inside LangSmith. It studies production traces, finds gaps, and recommends changes to your agent. A trace is a record of one agent run.
+Braintrust is an observability platform that stores traces from AI applications. The Braintrust MCP lets an agent query those traces. An MCP is a standard way for a model to call tools.
 
-Improving an agent for a business outcome is hard when traces do not record that outcome. Engineers then sort findings that do not show whether a change helped the result they care about.
+Investigating traces with a language model can cost a lot. The cost depends on the tool-calling harness and on how much of each result the model reads.
 
-First, you describe the outcome you want in natural language. You can create a Goal in LangSmith, or you can send Engine a message in Slack. Engine then helps you choose a metric to track that outcome. Next, it checks whether the metric already exists in trace data or feedback, or whether an evaluator can measure it. If the signal is missing, Engine can help you add it, including a pull request that records the outcome as feedback on traces. For Content Studio, an internal LangChain design agent, the Goal was that generated content gets used in marketing campaigns. Engine found no trace-level signal for posted content and opened a pull request to attach that feedback. It found that revision requests often regenerated the whole video, and it recommended scene-only edits. Engine still looks for important findings outside your Goals, but less often.
+Braintrust held the model fixed and compared two harnesses on twenty questions about 4,000 recorded support conversations. In Antigravity, Gemini 4 Neon called MCP tools directly. In Pi, the model used Code Mode: it wrote JavaScript that could call several tools, combine their results, and choose what to return. Both setups used the Braintrust MCP and answered all twenty questions correctly.
 
-Why it matters: Teams who use Engine should define a Goal for the production outcome they care about, then confirm that this outcome is recorded on traces before they judge the recommendations.
+Estimated model spend was $19.44 in Pi and $35.57 in Antigravity. Pi used 16.64 million tokens and made 1,249 MCP calls. Antigravity used 55.92 million tokens and made 783 MCP calls. Tokens fell by 70% and spend fell by 45%, mostly because Pi avoided cache-read tokens. Pi still pulled more tool data: 41.69 MB compared with 8.10 MB. The authors warn that the 45% cut cannot be attributed to Code Mode alone, because the two harnesses also differ. They report one result per question and did not repeat the full benchmark to measure variation.
 
-![Give LangSmith Engine a Goal so it studies the traces that matter](/edition-images/2026-12-04/langsmith-engine-goals.webp)
+Why it matters: Teams who let an agent investigate traces should measure cost per correct answer under their own harness. They should not treat a cross-harness comparison as proof of one tool-calling style.
 
-## See whether an agent loaded your skill, then test a change before you ship it
-
-Source: Langfuse — https://langfuse.com/blog/2026-12-03-engineering-the-langfuse-skill
-Published: 2026-12-03
-Channel: news
-
-Langfuse is an open-source platform that records and evaluates the steps of large language model applications. The Langfuse skill is a package of instructions that helps a coding agent use Langfuse. Langfuse uses the skill in Halo, its in-app agent, and also ships it for external coding agents.
-
-A distributed skill is one that other people install into their own agents. After a user clones that skill, the builder no longer controls the agent setup and cannot see how the agent runs.
-
-First, Langfuse keeps one source of truth for the skill in a GitHub repository. A merge syncs an immutable skill bundle into Langfuse Skill Management under a production label. Halo fetches that labeled skill at runtime, so the team can roll a change forward or back without a redeploy. Next, every Halo run records skill use in traces through tool observations such as skill and skill_read. Each generation shows whether a skill was available to the model and whether the model requested it. If a task fails, you can see whether the skill was never offered, the model ignored it, or the file load failed. Then, before a change ships, Langfuse runs candidate and baseline jobs with Harbor in isolated Modal sandboxes. A Langfuse plugin turns each job into an experiment so the team can compare versions.
-
-Why it matters: Engineers who ship a skill for other teams should link skill versions to traces, and they should test a candidate in isolated sandboxes before they publish it.
-
-![See whether an agent loaded your skill, then test a change before you ship it](/edition-images/2026-12-04/langfuse-skill-loop.webp)
+![A code-mode harness spent less to answer questions about traces](/edition-images/2026-12-05/braintrust-code-mode-traces.webp)
 
 ---
 
