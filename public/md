@@ -1,46 +1,8 @@
-# AI Observability Daily — 2026-12-05
+# AI Observability Daily — 2026-12-06
 
 By Soumendra Kumar Sahoo
 
 Canonical: https://tidytraces.com/
-Coverage window: 2026-12-04
+Coverage window: 2026-12-05
 
-## Record every gateway call as Experiential takes over Helicone
-
-Source: Experiential Labs — https://www.experientiallabs.ai/blog/observability-and-helicone
-Published: 2026-12-04
-Channel: hn
-
-Helicone is an open-source AI gateway and LLM observability platform. Teams use it to route, debug, and analyze their AI applications. Experiential Labs builds an open-source gateway that uses agent traffic to fine-tune models that customers own.
-
-Teams that send traffic through a gateway often cannot see the cost of each call. They may also miss failover attempts or the steps of an agent run.
-
-First, Experiential launched Observability on every plan. If a call goes through the gateway and trace retention is on, the platform records it without an SDK. Each record can include the model, tokens, cost, latency, status, and every provider attempt. Optional headers group calls into a session. Next, the Requests view lists every call, including refused calls and failovers. A response cache can return an identical stored answer in milliseconds at no cost, without calling a model. Then, Observability groups an agent run into a session with a timeline. It builds that session from request headers and from tool calls it infers from stored traffic. You can also send spans with an OpenTelemetry exporter or a Langfuse SDK pointed at the Experiential API.
-
-Experiential will move Helicone onto its infrastructure over the next couple of months. Existing base URLs, keys, SDKs, and headers keep working, and EU traffic stays on the Helicone EU stack.
-
-Why it matters: Helicone customers should confirm that their base URLs and keys still work, and they should read the move guide before a hostname switches. Teams on Experiential should turn on trace retention and add session headers if they want agent runs grouped.
-
-![Record every gateway call as Experiential takes over Helicone](/edition-images/2026-12-05/experiential-helicone.webp)
-
-## A code-mode harness spent less to answer questions about traces
-
-Source: Braintrust — https://www.braintrust.dev/evals/gemini-4-neon-trace-investigations
-Published: 2026-12-04
-Channel: news
-
-Braintrust is an observability platform that stores traces from AI applications. The Braintrust MCP lets an agent query those traces. An MCP is a standard way for a model to call tools.
-
-Investigating traces with a language model can cost a lot. The cost depends on the tool-calling harness and on how much of each result the model reads.
-
-Braintrust held the model fixed and compared two harnesses on twenty questions about 4,000 recorded support conversations. In Antigravity, Gemini 4 Neon called MCP tools directly. In Pi, the model used Code Mode: it wrote JavaScript that could call several tools, combine their results, and choose what to return. Both setups used the Braintrust MCP and answered all twenty questions correctly.
-
-Estimated model spend was $19.44 in Pi and $35.57 in Antigravity. Pi used 16.64 million tokens and made 1,249 MCP calls. Antigravity used 55.92 million tokens and made 783 MCP calls. Tokens fell by 70% and spend fell by 45%, mostly because Pi avoided cache-read tokens. Pi still pulled more tool data: 41.69 MB compared with 8.10 MB. The authors warn that the 45% cut cannot be attributed to Code Mode alone, because the two harnesses also differ. They report one result per question and did not repeat the full benchmark to measure variation.
-
-Why it matters: Teams who let an agent investigate traces should measure cost per correct answer under their own harness. They should not treat a cross-harness comparison as proof of one tool-calling style.
-
-![A code-mode harness spent less to answer questions about traces](/edition-images/2026-12-05/braintrust-code-mode-traces.webp)
-
----
-
-Story infographics in this edition are AI-generated editorial illustrations based on the linked sources.
+No qualifying stories in this publication window.

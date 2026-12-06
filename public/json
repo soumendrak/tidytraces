@@ -1,101 +1,8 @@
 {
-  "date": "2026-12-05",
-  "story_window": "2026-12-04",
-  "dek": "Experiential Labs acquires Helicone and records every gateway call, including cost and sessions. A Braintrust eval finds that a code-mode harness spent less to answer questions about traces.",
-  "stories": [
-    {
-      "title": "Record every gateway call as Experiential takes over Helicone",
-      "url": "https://www.experientiallabs.ai/blog/observability-and-helicone",
-      "publisher": "Experiential Labs",
-      "published": "2026-12-04",
-      "category_key": "observability",
-      "summary": "Experiential Labs has acquired Helicone, an open-source LLM observability platform. Observability on Experiential now records every call through its gateway, including cost, failures, and agent sessions.",
-      "body": [
-        "Helicone is an open-source AI gateway and LLM observability platform. Teams use it to route, debug, and analyze their AI applications. Experiential Labs builds an open-source gateway that uses agent traffic to fine-tune models that customers own.",
-        "Teams that send traffic through a gateway often cannot see the cost of each call. They may also miss failover attempts or the steps of an agent run.",
-        "First, Experiential launched Observability on every plan. If a call goes through the gateway and trace retention is on, the platform records it without an SDK. Each record can include the model, tokens, cost, latency, status, and every provider attempt. Optional headers group calls into a session. Next, the Requests view lists every call, including refused calls and failovers. A response cache can return an identical stored answer in milliseconds at no cost, without calling a model. Then, Observability groups an agent run into a session with a timeline. It builds that session from request headers and from tool calls it infers from stored traffic. You can also send spans with an OpenTelemetry exporter or a Langfuse SDK pointed at the Experiential API.",
-        "Experiential will move Helicone onto its infrastructure over the next couple of months. Existing base URLs, keys, SDKs, and headers keep working, and EU traffic stays on the Helicone EU stack."
-      ],
-      "format": "full",
-      "takeaway": "Helicone customers should confirm that their base URLs and keys still work, and they should read the move guide before a hostname switches. Teams on Experiential should turn on trace retention and add session headers if they want agent runs grouped.",
-      "image": "/edition-images/2026-12-05/experiential-helicone.webp",
-      "image_width": 1280,
-      "image_height": 720,
-      "image_provenance": {
-        "kind": "generated-editorial",
-        "generator": "built-in-imagegen",
-        "prompt": "Use case: infographic-diagram. Asset type: newspaper story infographic, a standalone PNG. Primary request: explain that Experiential Labs acquired Helicone and launched Observability that records every call through its gateway, including cost, failures, and sessions, while Helicone users keep their existing URLs, keys, SDKs, and headers. Source-supported facts: Helicone is an open-source AI gateway and LLM observability platform; Observability is included on every Experiential plan; calls through the gateway are recorded when trace retention is enabled, with no SDK required; each record can include model, tokens, cost, latency, status, and every provider attempt; optional headers group calls into a session; a response cache can return an identical stored answer without calling a model; sessions can also include inferred tool calls and OpenTelemetry or Langfuse SDK spans; Helicone base URLs, keys, SDKs, and headers keep working during the migration; EU traffic stays on the Helicone EU stack. Style: warm newsprint, dark ink, restrained rust and gold accent, generous spacing, like a printed newspaper diagram. Composition: landscape, about 16:9; a clear title and 4 labelled connected steps; large readable sans-serif text at article width. Text (verbatim): Title: Record every call through the gateway. Labels: 1. Gateway calls are recorded with no SDK. 2. See cost, failures, and provider attempts. 3. Group an agent run into a session. 4. Helicone URLs and keys keep working. Constraints: no invented metrics, no unsupported product architecture, no fake screenshots, no unrelated logos, no AI-generated label or watermark text, no footer caption, no dates, no version numbers; preserve source and editorial distinction.",
-        "based_on": [
-          "https://www.experientiallabs.ai/blog/observability-and-helicone"
-        ],
-        "reviewed": true,
-        "sha256": "d85c28270b76891432d64586c440f7d7a37b101c741a04cb71002cc1a8af1817",
-        "optimization": {
-          "format": "webp",
-          "quality": 82,
-          "max_width": 1440,
-          "source_sha256": "4c6fcd40fafb31ae666de42bbdb1ec283f0bdff743d6f036c0b0cbe11a369644"
-        }
-      },
-      "source": "hn",
-      "interest_score": 8,
-      "hn_id": "50763428",
-      "comments": "https://news.ycombinator.com/item?id=50763428",
-      "dedupe_key": "article:www.experientiallabs.ai/blog/observability-and-helicone",
-      "score_reason": "A primary-source acquisition and gateway observability launch, with concrete recording, session, cache, and migration details for Helicone users.",
-      "source_evidence": {
-        "url": "https://www.experientiallabs.ai/blog/observability-and-helicone",
-        "publication_date": "2026-12-04",
-        "raw_date": "2026-12-04T08:15:40.000Z",
-        "method": "JSON-LD datePublished on the official article is 2026-12-04T08:15:40.000Z, and article:published_time is the same timestamp. The visible page label is only December 2026; the structured publication metadata was used as proof. dateModified is 2026-12-04T15:48:36Z and was not used as publication proof. HN submission time was not used as publication proof."
-      }
-    },
-    {
-      "title": "A code-mode harness spent less to answer questions about traces",
-      "url": "https://www.braintrust.dev/evals/gemini-4-neon-trace-investigations",
-      "publisher": "Braintrust",
-      "published": "2026-12-04",
-      "category_key": "evals",
-      "summary": "Braintrust ran the same twenty questions about 4,000 traces with the Gemini 4 Neon model in two harnesses. With Code Mode in Pi, estimated model spend was 45% lower than direct tool calls in Antigravity, and both setups answered every question correctly.",
-      "body": [
-        "Braintrust is an observability platform that stores traces from AI applications. The Braintrust MCP lets an agent query those traces. An MCP is a standard way for a model to call tools.",
-        "Investigating traces with a language model can cost a lot. The cost depends on the tool-calling harness and on how much of each result the model reads.",
-        "Braintrust held the model fixed and compared two harnesses on twenty questions about 4,000 recorded support conversations. In Antigravity, Gemini 4 Neon called MCP tools directly. In Pi, the model used Code Mode: it wrote JavaScript that could call several tools, combine their results, and choose what to return. Both setups used the Braintrust MCP and answered all twenty questions correctly.",
-        "Estimated model spend was $19.44 in Pi and $35.57 in Antigravity. Pi used 16.64 million tokens and made 1,249 MCP calls. Antigravity used 55.92 million tokens and made 783 MCP calls. Tokens fell by 70% and spend fell by 45%, mostly because Pi avoided cache-read tokens. Pi still pulled more tool data: 41.69 MB compared with 8.10 MB. The authors warn that the 45% cut cannot be attributed to Code Mode alone, because the two harnesses also differ. They report one result per question and did not repeat the full benchmark to measure variation."
-      ],
-      "format": "full",
-      "takeaway": "Teams who let an agent investigate traces should measure cost per correct answer under their own harness. They should not treat a cross-harness comparison as proof of one tool-calling style.",
-      "image": "/edition-images/2026-12-05/braintrust-code-mode-traces.webp",
-      "image_width": 1280,
-      "image_height": 720,
-      "image_provenance": {
-        "kind": "generated-editorial",
-        "generator": "built-in-imagegen",
-        "prompt": "Use case: infographic-diagram. Asset type: newspaper story infographic, a standalone PNG. Primary request: explain that Braintrust compared two harnesses asking the same twenty questions about 4,000 traces with the Gemini 4 Neon model, and that Code Mode in Pi used 45% less estimated model spend than direct MCP calls in Antigravity with the same 20 correct answers. Source-supported facts: both setups used the Braintrust MCP for the comparison; Antigravity called MCP tools directly; Pi used Code Mode, in which the model wrote JavaScript that could call several tools and reduce what the model reads; estimated spend was $19.44 in Pi and $35.57 in Antigravity; Pi used 70% fewer tokens while making more MCP calls; most of the token reduction was cache-read tokens; the authors warn that the 45% cannot be attributed to Code Mode alone because the harnesses also differ. Style: warm newsprint, dark ink, restrained rust and gold accent, generous spacing, like a printed newspaper diagram. Composition: landscape, about 16:9; a clear title and 4 labelled connected steps; large readable sans-serif text at article width. Text (verbatim): Title: Code Mode spent less on trace questions. Labels: 1. Ask 20 questions about 4,000 traces. 2. Direct MCP calls in Antigravity. 3. Code Mode in Pi reduces tool results. 4. Same accuracy, 45% lower model spend. Constraints: no invented metrics, no unsupported product architecture, no fake screenshots, no unrelated logos, no AI-generated label or watermark text, no footer caption, no dates, no version numbers; preserve source and editorial distinction.",
-        "based_on": [
-          "https://www.braintrust.dev/evals/gemini-4-neon-trace-investigations"
-        ],
-        "reviewed": true,
-        "sha256": "df5055eb67ccded47d326d6ae469aa482d4e19ab7b5d4bb5621e594a8fc75ab3",
-        "optimization": {
-          "format": "webp",
-          "quality": 82,
-          "max_width": 1440,
-          "source_sha256": "89a590c91239c44657c91e83fec4648221668a009a44633c668cc7cb1b40dae5"
-        }
-      },
-      "source": "news",
-      "interest_score": 8,
-      "dedupe_key": "article:www.braintrust.dev/evals/gemini-4-neon-trace-investigations",
-      "score_reason": "A primary-source eval with measured cost and accuracy for investigating traces through an observability MCP, including methodology and stated limits.",
-      "source_evidence": {
-        "url": "https://www.braintrust.dev/evals/gemini-4-neon-trace-investigations",
-        "publication_date": "2026-12-04",
-        "raw_date": "2026-12-04",
-        "method": "JSON-LD datePublished and article:published_time on the official eval page are both 4 December 2026. The page and the Braintrust evals index display the same date label. No time-of-day timestamp was present in page metadata."
-      }
-    }
-  ],
+  "date": "2026-12-06",
+  "story_window": "2026-12-05",
+  "dek": "Completed HN, official news, and GitHub watchlist checks found no verified AI observability story in this publication window.",
+  "stories": [],
   "research": {
     "status": "complete",
     "completed_sources": [
@@ -105,65 +12,103 @@
     ],
     "checked_urls": [
       "https://arize.com/blog/",
+      "https://arize.com/blog/all/",
       "https://arize.com/docs/phoenix/release-notes",
       "https://langfuse.com/blog",
       "https://langfuse.com/changelog",
-      "https://langfuse.com/changelog/2026-12-04-ai-gateway-model-access-policies",
-      "https://langfuse.com/changelog/2026-12-04-ai-gateway-model-access-policies.md",
       "https://www.langchain.com/blog",
       "https://www.braintrust.dev/blog",
       "https://www.braintrust.dev/evals",
-      "https://www.braintrust.dev/evals/gemini-4-neon-trace-investigations",
       "https://opentelemetry.io/blog/",
-      "https://opentelemetry.io/blog/2026/openchoreo-tracing-and-k8s-events/",
       "https://www.elastic.co/observability-labs/blog",
-      "https://www.elastic.co/observability-labs/blog/opentelemetry-java-auto-instrumentation",
       "https://www.datadoghq.com/blog/",
       "https://www.datadoghq.com/blog/index.xml",
-      "https://www.datadoghq.com/blog/ai/datadog-at-neurips-2026/",
       "https://www.honeycomb.io/blog/",
       "https://docs.honeycomb.io/changelog",
       "https://changelog.honeycomb.io/",
       "https://www.digitalocean.com/blog",
       "https://www.splunk.com/en_us/blog/observability.html",
+      "https://www.splunk.com/en_us/blog",
       "https://www.dynatrace.com/news/",
       "https://telemetry.dev/blog",
       "https://signoz.io/feed.xml",
-      "https://www.experientiallabs.ai/blog",
-      "https://www.experientiallabs.ai/blog/observability-and-helicone",
-      "https://github.com/langfuse/langfuse/releases/tag/v4.94.0"
+      "https://hacker-news.firebaseio.com/v0/item/50776299.json",
+      "https://hacker-news.firebaseio.com/v0/item/50776066.json",
+      "https://hacker-news.firebaseio.com/v0/item/50775620.json",
+      "https://hacker-news.firebaseio.com/v0/item/50773995.json",
+      "https://hacker-news.firebaseio.com/v0/item/50773852.json",
+      "https://hacker-news.firebaseio.com/v0/item/50772430.json",
+      "https://hacker-news.firebaseio.com/v0/item/50771681.json",
+      "https://hacker-news.firebaseio.com/v0/item/50771372.json",
+      "https://hacker-news.firebaseio.com/v0/item/50770886.json",
+      "https://hacker-news.firebaseio.com/v0/item/50769794.json",
+      "https://hacker-news.firebaseio.com/v0/item/50769177.json",
+      "https://hacker-news.firebaseio.com/v0/item/50769040.json",
+      "https://hacker-news.firebaseio.com/v0/item/50768864.json"
     ],
     "excluded": [
       {
-        "url": "https://langfuse.com/changelog/2026-12-04-ai-gateway-model-access-policies",
-        "reason": "Official changelog dated 2026-12-04 in Markdown frontmatter, URL path, and page label December 4, 2026. It is a short product note about AI Gateway model access policies for teams, users, and API keys. There is not enough implementation detail for a standalone story. The same change also appears in the mixed Langfuse GitHub release."
+        "url": "https://news.ycombinator.com/item?id=50776299",
+        "reason": "Official HN API item 50776299 returned HTTP 200. Ask HN career question. Off the AI observability beat."
       },
       {
-        "url": "https://github.com/langfuse/langfuse/releases/tag/v4.94.0",
-        "reason": "Stable mixed incremental GitHub release published at 2026-12-04T10:53:21Z, not a draft or prerelease. The AI Gateway model access policies change is already recorded from the official changelog. The remaining items are Topics timing, tracing table columns, public-share confirmation, S3 encryption, and many fixes, without a primary product note that can stand as a story."
+        "url": "https://github.com/allenjoseph05/pithio",
+        "reason": "Official HN API item 50776066 (Show HN) returned HTTP 200. First-party announcement of a local context-compression tool for coding-agent tokens. Not AI observability."
       },
       {
-        "url": "https://www.elastic.co/observability-labs/blog/opentelemetry-java-auto-instrumentation",
-        "reason": "Official Elastic article with time element 2026-12-04T11:16:28.000Z and visible label December 04, 2026. It covers four zero-code ways to add OpenTelemetry to Java services. Traditional Java observability, with no concrete relevance to operating AI systems."
+        "url": "https://www.youtube.com/watch?v=NadOCVWr05Y",
+        "reason": "Official HN API item 50775620 returned HTTP 200. Video about training a model on game chat. Off the beat."
       },
       {
-        "url": "https://opentelemetry.io/blog/2026/openchoreo-tracing-and-k8s-events/",
-        "reason": "Official OpenTelemetry article dated Friday, December 04, 2026. It describes distributed tracing and Kubernetes events in the OpenChoreo internal developer platform. Traditional platform observability, with no concrete AI observability implementation."
+        "url": "https://www.theverge.com/tech/1050757/chamberlain-garage-door-smart-home-camera-tos-terms-service-train-ai-license",
+        "reason": "Official HN API items 50773995 and 50769794 returned HTTP 200. Consumer terms-of-service story about training rights. Off the beat."
       },
       {
-        "url": "https://www.datadoghq.com/blog/ai/datadog-at-neurips-2026/",
-        "reason": "Official Datadog article with RSS pubDate Fri, 04 Dec 2026 00:00:00 GMT and page label Dec 4, 2026. It is a conference booth, workshop, and hiring notice for NeurIPS, not an observability implementation."
+        "url": "https://news.ycombinator.com/item?id=50773852",
+        "reason": "Official HN API item 50773852 returned HTTP 200. Ask HN about Microsoft support access. Off the beat."
       },
       {
-        "url": "https://www.digitalocean.com/blog/secrets-manager-now-generally-available",
-        "reason": "The DigitalOcean blog index lists DigitalOcean Secrets Manager is now generally available, with the date label December 4, 2026. Credential management for agents and applications, not AI observability."
+        "url": "https://www.fastcompany.com/91652528/duolingo-ai-push-made-app-worse-tanked-stock-lawsuit-says",
+        "reason": "Official HN API item 50772430 returned HTTP 200. Investor lawsuit about a consumer app. Off the beat."
+      },
+      {
+        "url": "https://news.ycombinator.com/item?id=50771681",
+        "reason": "Official HN API item 50771681 returned HTTP 200. Ask HN about national AI policy. Off the beat."
+      },
+      {
+        "url": "https://news.ycombinator.com/item?id=50771372",
+        "reason": "Official HN API item 50771372 returned HTTP 200. First-party Show HN of an AI tutor. Off the beat."
+      },
+      {
+        "url": "https://www.classaction.org/news/kalibrate-lawsuit-major-gas-retailers-facing-class-action-over-alleged-ai-based-price-fixing-scheme",
+        "reason": "Official HN API item 50770886 returned HTTP 200. Class-action pricing story. Off the beat."
+      },
+      {
+        "url": "https://www.cnbc.com/2026/12/03/nvidia-china-iran-satellite-attack.html",
+        "reason": "Official HN API item 50769177 returned HTTP 200. The primary article URL is dated 2026/12/03, outside the 2026-12-05 window, and the subject is not AI observability."
+      },
+      {
+        "url": "https://www.wired.com/story/ai-generated-math-problems-humans-fix-it/",
+        "reason": "Official HN API item 50769040 returned HTTP 200. General AI and mathematics story. Off the beat."
+      },
+      {
+        "url": "https://learn-git.jrsjackson26.workers.dev/",
+        "reason": "Official HN API item 50768864 returned HTTP 200. Show HN of a Git tutorial site. Off the beat."
       },
       {
         "url": "https://docs.honeycomb.io/changelog",
-        "reason": "Honeycomb docs changelog URL returned HTTP 404, same as the previous run. The changelog.honeycomb.io index was checked instead. Changelog entries have no dated 2026-12-04 item that can be used as publication proof."
+        "reason": "Honeycomb docs changelog URL returned HTTP 404, same as earlier runs. The changelog.honeycomb.io index was checked instead. The newest datePublished entry is 2026-12-01T13:27:26Z. There is no dated 2026-12-05 item. Page dateModified values were not used as publication proof."
+      },
+      {
+        "url": "https://theairankings.com/best-llm-observability-tools/",
+        "reason": "Third-party comparison page labelled Updated 5 December 2026. An update or modification label is not original publication evidence, and the page is not an official publisher announcement."
+      },
+      {
+        "url": "https://discuss.elastic.co/t/dec-5th-2026-en-dear-santa-heres-how-to-know-if-the-kids-are-still-awake/390989",
+        "reason": "Elastic community Advent Calendar post dated December 5, 2026. It is not an Elastic Observability Labs article, and it is not about operating AI systems."
       }
     ],
-    "note": "Scoped sweep; no claim of exhaustive coverage. The SigNoz feed had 291 unique /blog/ links and no new URLs versus seen.json. The newest SigNoz blog item remains the 2026-12-02 MCP server post. FAQ items dated 2026-12-04 are not /blog/ links. The Arize blog, Phoenix release notes, Langfuse blog, LangChain blog, Braintrust blog, Honeycomb blog, telemetry.dev, Splunk observability, and Dynatrace news indexes had no 2026-12-04 AI observability item. Splunk's observability index had no dated article list. Phoenix release notes latest dated item remains 11.25.2026. Besides Langfuse v4.94.0, the GitHub watchlist had no other stable release on 2026-12-04. Of 17 HN candidates, the Helicone acquisition was retained; the rest were off the beat or lacked a dated primary article."
+    "note": "Scoped sweep; no claim of exhaustive coverage. Official HN API confirmed all 13 discovery candidates (HTTP 200). None were eligible AI observability stories. The GitHub watchlist had no stable, non-draft, non-prerelease published_at on 2026-12-05. Langfuse v4.94.0 remains published at 2026-12-04T10:53:21Z. Arize blog latest dated items are December 2 and December 1, 2026. Langfuse changelog newest path is /changelog/2026-12-04-ai-gateway-model-access-policies; Langfuse blog newest path is /blog/2026-12-03-engineering-the-langfuse-skill. LangChain blog newest visible date is December 3, 2026. Braintrust blog newest visible date is 2 December 2026; the evals index still leads with the 4 December 2026 Pi vs Antigravity trace investigation already in the previous edition. OpenTelemetry blog newest item is Friday, December 04, 2026. Elastic Observability Labs newest time element is 2026-12-04T11:16:28.000Z. Datadog RSS has 100 items and no pubDate on 2026-12-05; the newest item is Fri, 04 Dec 2026 00:00:00 GMT. Honeycomb blog newest visible dates are December 2 and December 1, 2026. DigitalOcean blog index has December 4, 3, 2, and 1 labels, and no December 5, 2026 label. Dynatrace news has December 3 timestamps and no December 5 item. telemetry.dev blog newest time element is 2026-12-01T10:02:58.690Z. Phoenix release notes latest dated item remains 11.25.2026. The SigNoz feed returned HTTP 200 after a redirect to /rss, with 291 unique /blog/ links and 0 new URLs versus seen.json. The newest SigNoz blog item remains the 2026-12-02 MCP server post. Splunk's observability index returned HTTP 200 but has no dated article list. The main Splunk blog index and a date-specific search also found no 2026-12-05 item. Focused web searches for the frozen date and AI observability terms found no verified eligible primary source."
   },
   "name": "Tidy Traces — AI Observability Daily",
   "canonical_url": "https://tidytraces.com/"
