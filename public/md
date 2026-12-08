@@ -1,8 +1,42 @@
-# AI Observability Daily — 2026-12-07
+# AI Observability Daily — 2026-12-08
 
 By Soumendra Kumar Sahoo
 
 Canonical: https://tidytraces.com/
-Coverage window: 2026-12-06
+Coverage window: 2026-12-07
 
-No qualifying stories in this publication window.
+## A shared vocabulary makes AI traces easier to interpret across tools
+
+Source: Dynatrace — https://www.dynatrace.com/news/blog/opentelemetry-genai-semantic-conventions/
+Published: 2026-12-07
+Channel: news
+
+OpenTelemetry is a vendor-neutral framework for collecting traces, metrics and logs. Its generative AI semantic conventions define common names and meanings for information about model and agent operations. Dynatrace's guide explains why those names matter: model calls produce prompts, token counts and other details that ordinary web-request telemetry does not describe well.
+
+The guide starts with spans, records of individual operations within a trace. Attributes on those spans describe details such as the provider, model and token use. Standard metrics also describe token usage and operation duration, so teams can group measurements by model or provider. The article says content capture is opt-in because prompts and completions can contain sensitive information.
+
+The conventions are still evolving. Older instrumentation may use different field names. The author suggests that teams query both the old and new names during a transition. Teams can also rename fields as the data enters a collector. Dynatrace describes receiving this telemetry over the OpenTelemetry Protocol and reading the AI attributes in its observability application. It notes that agent and tool conventions remain under development, making a check of the current specification useful before building dashboards around them.
+
+Why it matters: Engineers joining AI traces across instrumentation libraries should check field names and maturity before relying on shared dashboards.
+
+![A shared vocabulary makes AI traces easier to interpret across tools](/edition-images/2026-12-08/semantics.webp)
+
+## LangWatch TypeScript tracing upgrade changes OpenTelemetry compatibility
+
+Source: LangWatch — https://github.com/langwatch/langwatch/releases/tag/typescript-sdk%40v3.0.0
+Published: 2026-12-07
+Channel: github
+
+LangWatch is an AI observability and evaluation platform, and its TypeScript SDK connects applications to its tracing tools. The SDK release changes its OpenTelemetry JavaScript dependencies, so teams need to check compatibility before upgrading instrumentation. OpenTelemetry is the framework used to collect telemetry such as traces; a span processor handles records of individual operations within a trace.
+
+The release notes say the new SDK requires the newer major generation of OpenTelemetry JavaScript. They specify updated peer dependencies for the OpenTelemetry API and metrics package, as well as minimum versions for instrumentation and the gRPC trace exporter. Span processors now receive an options object containing the exporter instead of receiving the exporter directly. The release also removes two optional peers for web tracing and context.
+
+For applications still using the previous OpenTelemetry JavaScript major, the release notes instruct teams to remain on the earlier LangWatch SDK major. They specifically include setups using Vercel's OpenTelemetry package or Traceloop in that group. The notes provide compatibility boundaries and configuration changes; they do not report a benchmark or migration outcome.
+
+Why it matters: Teams maintaining LangWatch TypeScript instrumentation should check their existing OpenTelemetry dependencies and processor configuration before upgrading.
+
+![LangWatch TypeScript tracing upgrade changes OpenTelemetry compatibility](/edition-images/2026-12-08/sdk-compatibility.webp)
+
+---
+
+Story infographics in this edition are AI-generated editorial illustrations based on the linked sources.

@@ -1,8 +1,98 @@
 {
-  "date": "2026-12-07",
-  "story_window": "2026-12-06",
-  "dek": "Completed HN, official news, and GitHub watchlist checks found no verified AI observability story in this publication window.",
-  "stories": [],
+  "date": "2026-12-08",
+  "story_window": "2026-12-07",
+  "dek": "A guide to shared AI telemetry fields and a compatibility change for LangWatch tracing.",
+  "stories": [
+    {
+      "title": "A shared vocabulary makes AI traces easier to interpret across tools",
+      "url": "https://www.dynatrace.com/news/blog/opentelemetry-genai-semantic-conventions/",
+      "publisher": "Dynatrace",
+      "published": "2026-12-07",
+      "category_key": "observability",
+      "summary": "Dynatrace explains how OpenTelemetry conventions describe model calls, token use and agent activity, and where teams should expect naming changes.",
+      "body": [
+        "OpenTelemetry is a vendor-neutral framework for collecting traces, metrics and logs. Its generative AI semantic conventions define common names and meanings for information about model and agent operations. Dynatrace's guide explains why those names matter: model calls produce prompts, token counts and other details that ordinary web-request telemetry does not describe well.",
+        "The guide starts with spans, records of individual operations within a trace. Attributes on those spans describe details such as the provider, model and token use. Standard metrics also describe token usage and operation duration, so teams can group measurements by model or provider. The article says content capture is opt-in because prompts and completions can contain sensitive information.",
+        "The conventions are still evolving. Older instrumentation may use different field names. The author suggests that teams query both the old and new names during a transition. Teams can also rename fields as the data enters a collector. Dynatrace describes receiving this telemetry over the OpenTelemetry Protocol and reading the AI attributes in its observability application. It notes that agent and tool conventions remain under development, making a check of the current specification useful before building dashboards around them."
+      ],
+      "format": "full",
+      "takeaway": "Engineers joining AI traces across instrumentation libraries should check field names and maturity before relying on shared dashboards.",
+      "image": "/edition-images/2026-12-08/semantics.webp",
+      "image_width": 1440,
+      "image_height": 720,
+      "image_provenance": {
+        "kind": "generated-editorial",
+        "generator": "built-in-imagegen",
+        "prompt": "Create a landscape newspaper editorial infographic explaining OpenTelemetry generative AI semantic conventions, warm newsprint and dark ink with restrained blue. Three labeled boxes connected left to right: ‘AI application’, ‘Shared telemetry fields’, ‘Observability tool’. Under shared fields list ‘model’, ‘tokens’, ‘latency’. Show concept only, no unsupported claims, no logos, footer or watermark.",
+        "based_on": [
+          "https://www.dynatrace.com/news/blog/opentelemetry-genai-semantic-conventions/"
+        ],
+        "reviewed": true,
+        "sha256": "2bc188bdc54b1e81ff8984c3eecfa77729b1dfe6cb1d11b86a65cef0e9b48bd1",
+        "optimization": {
+          "format": "webp",
+          "quality": 82,
+          "max_width": 1440,
+          "source_sha256": "72eae50d7fb7fb9a020058deb4e7ca625e1288a01142e4fc030d5ffcd0298521"
+        }
+      },
+      "source": "news",
+      "interest_score": 8,
+      "dedupe_key": "article:dynatrace.com/news/blog/opentelemetry-genai-semantic-conventions",
+      "score_reason": "Practical primary-source guidance on AI telemetry field consistency, privacy and changing conventions.",
+      "source_evidence": {
+        "url": "https://www.dynatrace.com/news/blog/opentelemetry-genai-semantic-conventions/",
+        "publication_date": "2026-12-07",
+        "raw_date": "2026-12-07T14:58:54+00:00",
+        "method": "Original article published time element and datePublished metadata."
+      }
+    },
+    {
+      "title": "LangWatch TypeScript tracing upgrade changes OpenTelemetry compatibility",
+      "url": "https://github.com/langwatch/langwatch/releases/tag/typescript-sdk%40v3.0.0",
+      "publisher": "LangWatch",
+      "published": "2026-12-07",
+      "category_key": "observability",
+      "summary": "The new TypeScript SDK requires the newer OpenTelemetry JavaScript generation and changes span processor setup.",
+      "body": [
+        "LangWatch is an AI observability and evaluation platform, and its TypeScript SDK connects applications to its tracing tools. The SDK release changes its OpenTelemetry JavaScript dependencies, so teams need to check compatibility before upgrading instrumentation. OpenTelemetry is the framework used to collect telemetry such as traces; a span processor handles records of individual operations within a trace.",
+        "The release notes say the new SDK requires the newer major generation of OpenTelemetry JavaScript. They specify updated peer dependencies for the OpenTelemetry API and metrics package, as well as minimum versions for instrumentation and the gRPC trace exporter. Span processors now receive an options object containing the exporter instead of receiving the exporter directly. The release also removes two optional peers for web tracing and context.",
+        "For applications still using the previous OpenTelemetry JavaScript major, the release notes instruct teams to remain on the earlier LangWatch SDK major. They specifically include setups using Vercel's OpenTelemetry package or Traceloop in that group. The notes provide compatibility boundaries and configuration changes; they do not report a benchmark or migration outcome."
+      ],
+      "format": "full",
+      "takeaway": "Teams maintaining LangWatch TypeScript instrumentation should check their existing OpenTelemetry dependencies and processor configuration before upgrading.",
+      "image": "/edition-images/2026-12-08/sdk-compatibility.webp",
+      "image_width": 1440,
+      "image_height": 737,
+      "image_provenance": {
+        "kind": "generated-editorial",
+        "generator": "built-in-imagegen",
+        "prompt": "Create a landscape editorial newspaper infographic explaining LangWatch TypeScript SDK compatibility. Warm paper, dark ink, restrained blue; show two distinct paths: ‘OpenTelemetry JS 3’ to ‘New LangWatch SDK’, and ‘OpenTelemetry JS 2’ to ‘Earlier LangWatch SDK’. Include ‘Check peer dependencies before upgrading’. Conceptual compatibility diagram, no other claims, logos, footer or watermark.",
+        "based_on": [
+          "https://github.com/langwatch/langwatch/releases/tag/typescript-sdk%40v3.0.0"
+        ],
+        "reviewed": true,
+        "sha256": "53c34659dead5e17c5a652960e05b4e812fe19116b6beef988e7f825588db8fe",
+        "optimization": {
+          "format": "webp",
+          "quality": 78,
+          "max_width": 1440,
+          "source_sha256": "66c41835a92858415c4fc2b71a281720c6c2aeb4d87d19a49d1a89d50ad0200f"
+        }
+      },
+      "source": "github",
+      "interest_score": 8,
+      "dedupe_key": "release:langwatch/langwatch:typescript-sdk@v3.0.0",
+      "score_reason": "A breaking tracing dependency change with explicit migration and compatibility implications.",
+      "source_evidence": {
+        "url": "https://github.com/langwatch/langwatch/releases/tag/typescript-sdk%40v3.0.0",
+        "publication_date": "2026-12-07",
+        "raw_date": "2026-12-07T16:41:04Z",
+        "method": "GitHub release API published_at; release is neither draft nor prerelease.",
+        "api_url": "https://api.github.com/repos/langwatch/langwatch/releases/tags/typescript-sdk%40v3.0.0"
+      }
+    }
+  ],
   "research": {
     "status": "complete",
     "completed_sources": [
@@ -12,128 +102,72 @@
     ],
     "checked_urls": [
       "https://arize.com/blog/",
-      "https://arize.com/blog/all/",
-      "https://arize.com/blog/feed/",
-      "https://arize.com/docs/phoenix/release-notes",
-      "https://github.com/Arize-ai/phoenix/releases",
       "https://langfuse.com/blog",
-      "https://langfuse.com/changelog",
       "https://www.langchain.com/blog",
-      "https://www.langchain.com/blog/rss.xml",
-      "https://www.langchain.com/blog/unreasonable-effectiveness-of-ticketing-systems-for-agents",
       "https://www.braintrust.dev/blog",
-      "https://www.braintrust.dev/blog/atom",
-      "https://www.braintrust.dev/evals",
-      "https://docs.braintrust.dev/changelog",
       "https://opentelemetry.io/blog/",
-      "https://opentelemetry.io/blog/index.xml",
       "https://www.elastic.co/observability-labs/blog",
       "https://www.datadoghq.com/blog/",
-      "https://www.datadoghq.com/blog/index.xml",
       "https://www.honeycomb.io/blog/",
-      "https://docs.honeycomb.io/changelog",
-      "https://changelog.honeycomb.io/",
       "https://www.digitalocean.com/blog",
-      "https://www.digitalocean.com/rss/blog.atom",
       "https://www.splunk.com/en_us/blog/observability.html",
-      "https://www.splunk.com/en_us/blog",
       "https://www.dynatrace.com/news/",
-      "https://www.dynatrace.com/news/blog/",
-      "https://telemetry.dev/",
-      "https://telemetry.dev/blog",
+      "https://www.dynatrace.com/news/?post_type=post",
+      "https://www.dynatrace.com/news/blog/opentelemetry-genai-semantic-conventions/",
+      "https://langfuse.com/changelog",
+      "https://langfuse.com/changelog/rss.xml",
+      "https://www.honeycomb.io/rss/blog.xml",
+      "https://www.datadoghq.com/blog/index.xml",
+      "https://www.langchain.com/blog/rss.xml",
+      "https://opentelemetry.io/blog/index.xml",
+      "https://arize.com/blog/feed/",
+      "https://www.braintrust.dev/blog/atom",
       "https://signoz.io/feed.xml",
-      "https://hacker-news.firebaseio.com/v0/item/50787183.json",
-      "https://hacker-news.firebaseio.com/v0/item/50786545.json",
-      "https://hacker-news.firebaseio.com/v0/item/50786092.json",
-      "https://hacker-news.firebaseio.com/v0/item/50785957.json",
-      "https://hacker-news.firebaseio.com/v0/item/50784431.json",
-      "https://hacker-news.firebaseio.com/v0/item/50784022.json",
-      "https://hacker-news.firebaseio.com/v0/item/50783483.json",
-      "https://hacker-news.firebaseio.com/v0/item/50781750.json"
+      "https://telemetry.dev/blog/rss.xml"
     ],
     "excluded": [
       {
-        "url": "https://arxiv.org/abs/2612.03914",
-        "reason": "Official HN API item 50787183 returned HTTP 200. The arXiv page lists Submitted on 2 Dec 2026, and citation_date is 2026/12/02. That date is outside the 2026-12-06 window."
+        "url": "https://engineering.mallow.fr/blog/posts/safety-beyond-vibes/",
+        "reason": "Original article displays November 26, outside the window; HN resurfaced it."
       },
       {
-        "url": "https://hubspot.engineering/blog/evaluating-llms-in-a-live-crm/",
-        "reason": "Official HN API item 50786545 returned HTTP 200. JSON-LD datePublished and article:published_time are 2026-12-01T00:00:00.000Z, outside the window. HN submission time was not used as the publication date."
+        "url": "https://langfuse.com/blog/2026-11-20-design-system",
+        "reason": "Original date is outside the window; HN resurfaced it."
       },
       {
-        "url": "https://www.youtube.com/watch?v=B7B0FaxazeI",
-        "reason": "Official HN API item 50786092 returned HTTP 200. The item is a video about AI and biological weapons. It is off the AI observability beat."
+        "url": "https://github.com/langwatch/langwatch/releases/tag/langwatch%40v3.34.0",
+        "reason": "The same TypeScript SDK compatibility change is covered by the SDK release."
       },
       {
-        "url": "https://news.ycombinator.com/item?id=50785957",
-        "reason": "Official HN API item 50785957 returned HTTP 200. This is a text post about LLM consistency and harness design. It is not a dated official AI observability publication."
+        "url": "https://www.dynatrace.com/news/blog/analyze-dependencies-and-impact-directly-in-smartscape/",
+        "reason": "Broader infrastructure topology update; the shared telemetry guidance was prioritized for this edition."
       },
       {
-        "url": "https://news.ycombinator.com/item?id=50784431",
-        "reason": "Official HN API item 50784431 returned HTTP 200. Ask HN about open-sourcing a workout app. Off the beat."
+        "url": "https://langfuse.com/changelog/2026-12-07-ai-gateway-policy-request-options",
+        "reason": "Official changelog labelled December 7, 2026. It is a one-sentence note about reasoning-effort caps and fast-mode limits in gateway policies. There is not enough detail for a standalone story."
       },
       {
-        "url": "https://www.theverge.com/tech/1050757/chamberlain-garage-door-smart-home-camera-tos-terms-service-train-ai-license",
-        "reason": "Official HN API item 50784022 returned HTTP 200. JSON-LD datePublished and article:published_time are 2026-12-04T23:32:35+00:00, outside the window. The subject is consumer terms of service, not AI observability."
+        "url": "https://langfuse.com/changelog/2026-12-07-scim-entra-id",
+        "reason": "Official changelog labelled December 7, 2026. It covers identity provisioning and account administration, not observability of AI systems."
       },
       {
-        "url": "https://www.draftchess.net/",
-        "reason": "Official HN API item 50783483 returned HTTP 200. First-party Show HN of a chess variant site. Off the beat."
-      },
-      {
-        "url": "https://news.ycombinator.com/item?id=50781750",
-        "reason": "Official HN API item 50781750 returned HTTP 200. The post asks for a computer-science discussion group. Off the beat."
+        "url": "https://www.honeycomb.io/blog/incident-report-ingestion-outage",
+        "reason": "Official report with datePublished 2026-12-07T14:00:00Z. It describes an ingestion outage of a general observability service, with no concrete AI-system angle."
       },
       {
         "url": "https://www.langchain.com/blog/unreasonable-effectiveness-of-ticketing-systems-for-agents",
-        "reason": "LangChain published this essay on 2026-12-06. JSON-LD datePublished is 2026-12-06T22:21:00.000Z, and the page label is December 6, 2026. It discusses ticketing systems for agent work, not tracing, evaluation, or telemetry for AI systems. Off the AI observability beat."
+        "reason": "JSON-LD datePublished is 2026-12-06T22:21:00.000Z, outside the window. The RSS pubDate of 7 December is not publication proof."
       },
       {
-        "url": "https://github.com/langwatch/langwatch/releases/tag/typescript-sdk%40v2.6.0",
-        "reason": "Stable GitHub release published_at 2026-12-06T10:13:46Z. The notes mix product features, security bumps, and package changes. Excluded as a mixed incremental monorepo release."
+        "url": "https://www.datadoghq.com/blog/log-search-engine-benchmark/",
+        "reason": "Official Datadog post dated 7 December about cold log search on S3. Traditional log storage, with no concrete AI-system angle."
       },
       {
-        "url": "https://github.com/langwatch/langwatch/releases/tag/skills%40v1.6.0",
-        "reason": "Stable GitHub release published_at 2026-12-06T10:30:54Z. Excluded as part of the same mixed incremental LangWatch monorepo release train."
-      },
-      {
-        "url": "https://github.com/langwatch/langwatch/releases/tag/sdks/go/v1.1.0",
-        "reason": "Stable GitHub release published_at 2026-12-06T09:55:57Z. Excluded as part of the same mixed incremental LangWatch monorepo release train."
-      },
-      {
-        "url": "https://github.com/langwatch/langwatch/releases/tag/python-sdk%40v2.1.0",
-        "reason": "Stable GitHub release published_at 2026-12-06T10:28:08Z. Excluded as part of the same mixed incremental LangWatch monorepo release train."
-      },
-      {
-        "url": "https://github.com/langwatch/langwatch/releases/tag/mcp-server%40v3.3.0",
-        "reason": "Stable GitHub release published_at 2026-12-06T10:42:42Z. Excluded as part of the same mixed incremental LangWatch monorepo release train."
-      },
-      {
-        "url": "https://github.com/langwatch/langwatch/releases/tag/langevals%40v3.1.1",
-        "reason": "Stable GitHub release published_at 2026-12-06T10:59:17Z. Excluded as part of the same mixed incremental LangWatch monorepo release train."
-      },
-      {
-        "url": "https://github.com/langwatch/langwatch/releases/tag/ksuid-python%40v1.0.2",
-        "reason": "Stable GitHub release published_at 2026-12-06T10:38:13Z. The compare notes are dated 2026-12-01. Excluded as a mixed incremental package release."
-      },
-      {
-        "url": "https://github.com/langwatch/langwatch/releases/tag/clickhouse-serverless%40v0.5.1",
-        "reason": "Stable GitHub release published_at 2026-12-06T11:06:07Z. Excluded as a narrow incremental chart-rendering fix in the LangWatch monorepo train."
-      },
-      {
-        "url": "https://github.com/langwatch/langwatch/releases/tag/clickhouse-serverless-image%40v0.5.1",
-        "reason": "Stable GitHub release published_at 2026-12-06T10:53:34Z. Excluded as part of the same mixed incremental LangWatch monorepo release train."
-      },
-      {
-        "url": "https://github.com/langwatch/langwatch/releases/tag/agent-plugin%40v1.2.1",
-        "reason": "Stable GitHub release published_at 2026-12-06T10:55:41Z. Excluded as part of the same mixed incremental LangWatch monorepo release train."
-      },
-      {
-        "url": "https://docs.honeycomb.io/changelog",
-        "reason": "Honeycomb docs changelog URL returned HTTP 404, same as earlier runs. The changelog.honeycomb.io index was checked instead. The newest time element is 2026-12-01T13:27:26Z. There is no dated 2026-12-06 item. Page dateModified values were not used as publication proof."
+        "url": "https://www.datadoghq.com/blog/how-watermark-pod-autoscaler-cut-kubernetes-costs-by-45/",
+        "reason": "Official Datadog post dated 7 December about Kubernetes autoscaling cost. Off the AI observability beat."
       }
     ],
-    "note": "Scoped sweep; no claim of exhaustive coverage. Official HN API confirmed all 8 discovery candidates (HTTP 200). None were eligible AI observability stories in the window. The GitHub watchlist had no stable, non-draft, non-prerelease published_at on 2026-12-06 except ten LangWatch monorepo package tags, which were excluded as mixed incremental releases. Langfuse v4.94.0 remains published at 2026-12-04T10:53:21Z. Phoenix latest stable release is arize-phoenix-v22.1.0 at 2026-11-26T07:57:33Z. Arize blog feed newest items are dated 2026-12-02 and 2026-12-01. Langfuse changelog newest path is /changelog/2026-12-04-ai-gateway-model-access-policies; Langfuse blog newest path is /blog/2026-12-03-engineering-the-langfuse-skill. LangChain blog and RSS include one 2026-12-06 essay on ticketing systems for agents; it is off the AI observability beat. Braintrust blog atom newest item is Wed, 02 Dec 2026 00:00:00 GMT. The Braintrust changelog page lastModified is 2026-12-05T05:50:00.127Z; the December 7, 2026 credit date is an effective billing date, not a publication date. OpenTelemetry blog newest item is Friday, December 04, 2026. Elastic Observability Labs newest time element is 2026-12-04T11:16:28.000Z. Datadog RSS has 100 items and no pubDate on 2026-12-06; the newest item is Fri, 04 Dec 2026 00:00:00 GMT. Honeycomb blog newest visible dates are December 2 and December 1, 2026. DigitalOcean atom newest item is 2026-12-04T16:11:04.242Z. Dynatrace news and blog newest timestamps are December 3, 2026. telemetry.dev/blog newest time element is 2026-12-01T10:02:58.690Z. Phoenix release notes lastModified is 2026-12-02T14:15:56.084Z. The SigNoz feed returned HTTP 200 after a redirect to /rss, with 291 unique /blog/ links and 0 new URLs versus seen.json. The newest SigNoz blog item remains the 2026-12-02 MCP server post. Splunk's observability index returned HTTP 200 but has no dated article list. The main Splunk blog index also had no 2026-12-06 item. Focused web searches for the frozen date and AI observability terms found no other verified eligible primary source."
+    "note": "Scoped search of the supplied HN and watchlist candidates and configured official news surfaces, supplemented by focused searches. The Splunk listing returned no results; targeted search provided an alternate check. The HN candidates outside the AI observability beat were excluded. Multiple LangWatch package notes repeat the same changes; packaging-only and unrelated entries were not selected. This is not an exhaustive web sweep."
   },
   "name": "Tidy Traces — AI Observability Daily",
   "canonical_url": "https://tidytraces.com/"

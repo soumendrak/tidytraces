@@ -1,0 +1,172 @@
+{
+  "date": "2026-12-08",
+  "story_window": "2026-12-07",
+  "dek": "A guide to shared AI telemetry fields and a compatibility change for LangWatch tracing.",
+  "research": {
+    "status": "complete",
+    "completed_sources": [
+      "hn",
+      "news",
+      "github"
+    ],
+    "checked_urls": [
+      "https://arize.com/blog/",
+      "https://langfuse.com/blog",
+      "https://www.langchain.com/blog",
+      "https://www.braintrust.dev/blog",
+      "https://opentelemetry.io/blog/",
+      "https://www.elastic.co/observability-labs/blog",
+      "https://www.datadoghq.com/blog/",
+      "https://www.honeycomb.io/blog/",
+      "https://www.digitalocean.com/blog",
+      "https://www.splunk.com/en_us/blog/observability.html",
+      "https://www.dynatrace.com/news/",
+      "https://www.dynatrace.com/news/?post_type=post",
+      "https://www.dynatrace.com/news/blog/opentelemetry-genai-semantic-conventions/",
+      "https://langfuse.com/changelog",
+      "https://langfuse.com/changelog/rss.xml",
+      "https://www.honeycomb.io/rss/blog.xml",
+      "https://www.datadoghq.com/blog/index.xml",
+      "https://www.langchain.com/blog/rss.xml",
+      "https://opentelemetry.io/blog/index.xml",
+      "https://arize.com/blog/feed/",
+      "https://www.braintrust.dev/blog/atom",
+      "https://signoz.io/feed.xml",
+      "https://telemetry.dev/blog/rss.xml"
+    ],
+    "excluded": [
+      {
+        "url": "https://engineering.mallow.fr/blog/posts/safety-beyond-vibes/",
+        "reason": "Original article displays November 26, outside the window; HN resurfaced it."
+      },
+      {
+        "url": "https://langfuse.com/blog/2026-11-20-design-system",
+        "reason": "Original date is outside the window; HN resurfaced it."
+      },
+      {
+        "url": "https://github.com/langwatch/langwatch/releases/tag/langwatch%40v3.34.0",
+        "reason": "The same TypeScript SDK compatibility change is covered by the SDK release."
+      },
+      {
+        "url": "https://www.dynatrace.com/news/blog/analyze-dependencies-and-impact-directly-in-smartscape/",
+        "reason": "Broader infrastructure topology update; the shared telemetry guidance was prioritized for this edition."
+      },
+      {
+        "url": "https://langfuse.com/changelog/2026-12-07-ai-gateway-policy-request-options",
+        "reason": "Official changelog labelled December 7, 2026. It is a one-sentence note about reasoning-effort caps and fast-mode limits in gateway policies. There is not enough detail for a standalone story."
+      },
+      {
+        "url": "https://langfuse.com/changelog/2026-12-07-scim-entra-id",
+        "reason": "Official changelog labelled December 7, 2026. It covers identity provisioning and account administration, not observability of AI systems."
+      },
+      {
+        "url": "https://www.honeycomb.io/blog/incident-report-ingestion-outage",
+        "reason": "Official report with datePublished 2026-12-07T14:00:00Z. It describes an ingestion outage of a general observability service, with no concrete AI-system angle."
+      },
+      {
+        "url": "https://www.langchain.com/blog/unreasonable-effectiveness-of-ticketing-systems-for-agents",
+        "reason": "JSON-LD datePublished is 2026-12-06T22:21:00.000Z, outside the window. The RSS pubDate of 7 December is not publication proof."
+      },
+      {
+        "url": "https://www.datadoghq.com/blog/log-search-engine-benchmark/",
+        "reason": "Official Datadog post dated 7 December about cold log search on S3. Traditional log storage, with no concrete AI-system angle."
+      },
+      {
+        "url": "https://www.datadoghq.com/blog/how-watermark-pod-autoscaler-cut-kubernetes-costs-by-45/",
+        "reason": "Official Datadog post dated 7 December about Kubernetes autoscaling cost. Off the AI observability beat."
+      }
+    ],
+    "note": "Scoped search of the supplied HN and watchlist candidates and configured official news surfaces, supplemented by focused searches. The Splunk listing returned no results; targeted search provided an alternate check. The HN candidates outside the AI observability beat were excluded. Multiple LangWatch package notes repeat the same changes; packaging-only and unrelated entries were not selected. This is not an exhaustive web sweep."
+  },
+  "stories": [
+    {
+      "title": "A shared vocabulary makes AI traces easier to interpret across tools",
+      "publisher": "Dynatrace",
+      "url": "https://www.dynatrace.com/news/blog/opentelemetry-genai-semantic-conventions/",
+      "published": "2026-12-07",
+      "source": "news",
+      "category_key": "observability",
+      "summary": "Dynatrace explains how OpenTelemetry conventions describe model calls, token use and agent activity, and where teams should expect naming changes.",
+      "body": [
+        "OpenTelemetry is a vendor-neutral framework for collecting traces, metrics and logs. Its generative AI semantic conventions define common names and meanings for information about model and agent operations. Dynatrace's guide explains why those names matter: model calls produce prompts, token counts and other details that ordinary web-request telemetry does not describe well.",
+        "The guide starts with spans, records of individual operations within a trace. Attributes on those spans describe details such as the provider, model and token use. Standard metrics also describe token usage and operation duration, so teams can group measurements by model or provider. The article says content capture is opt-in because prompts and completions can contain sensitive information.",
+        "The conventions are still evolving. Older instrumentation may use different field names. The author suggests that teams query both the old and new names during a transition. Teams can also rename fields as the data enters a collector. Dynatrace describes receiving this telemetry over the OpenTelemetry Protocol and reading the AI attributes in its observability application. It notes that agent and tool conventions remain under development, making a check of the current specification useful before building dashboards around them."
+      ],
+      "format": "full",
+      "image": "/edition-images/2026-12-08/semantics.webp",
+      "image_width": 1440,
+      "image_height": 720,
+      "image_provenance": {
+        "kind": "generated-editorial",
+        "generator": "built-in-imagegen",
+        "prompt": "Create a landscape newspaper editorial infographic explaining OpenTelemetry generative AI semantic conventions, warm newsprint and dark ink with restrained blue. Three labeled boxes connected left to right: ‘AI application’, ‘Shared telemetry fields’, ‘Observability tool’. Under shared fields list ‘model’, ‘tokens’, ‘latency’. Show concept only, no unsupported claims, no logos, footer or watermark.",
+        "based_on": [
+          "https://www.dynatrace.com/news/blog/opentelemetry-genai-semantic-conventions/"
+        ],
+        "reviewed": true,
+        "sha256": "2bc188bdc54b1e81ff8984c3eecfa77729b1dfe6cb1d11b86a65cef0e9b48bd1",
+        "optimization": {
+          "format": "webp",
+          "quality": 82,
+          "max_width": 1440,
+          "source_sha256": "72eae50d7fb7fb9a020058deb4e7ca625e1288a01142e4fc030d5ffcd0298521"
+        }
+      },
+      "takeaway": "Engineers joining AI traces across instrumentation libraries should check field names and maturity before relying on shared dashboards.",
+      "dedupe_key": "article:dynatrace.com/news/blog/opentelemetry-genai-semantic-conventions",
+      "interest_score": 8,
+      "score_reason": "Practical primary-source guidance on AI telemetry field consistency, privacy and changing conventions.",
+      "source_evidence": {
+        "url": "https://www.dynatrace.com/news/blog/opentelemetry-genai-semantic-conventions/",
+        "publication_date": "2026-12-07",
+        "raw_date": "2026-12-07T14:58:54+00:00",
+        "method": "Original article published time element and datePublished metadata."
+      }
+    },
+    {
+      "title": "LangWatch TypeScript tracing upgrade changes OpenTelemetry compatibility",
+      "publisher": "LangWatch",
+      "url": "https://github.com/langwatch/langwatch/releases/tag/typescript-sdk%40v3.0.0",
+      "published": "2026-12-07",
+      "source": "github",
+      "category_key": "observability",
+      "summary": "The new TypeScript SDK requires the newer OpenTelemetry JavaScript generation and changes span processor setup.",
+      "body": [
+        "LangWatch is an AI observability and evaluation platform, and its TypeScript SDK connects applications to its tracing tools. The SDK release changes its OpenTelemetry JavaScript dependencies, so teams need to check compatibility before upgrading instrumentation. OpenTelemetry is the framework used to collect telemetry such as traces; a span processor handles records of individual operations within a trace.",
+        "The release notes say the new SDK requires the newer major generation of OpenTelemetry JavaScript. They specify updated peer dependencies for the OpenTelemetry API and metrics package, as well as minimum versions for instrumentation and the gRPC trace exporter. Span processors now receive an options object containing the exporter instead of receiving the exporter directly. The release also removes two optional peers for web tracing and context.",
+        "For applications still using the previous OpenTelemetry JavaScript major, the release notes instruct teams to remain on the earlier LangWatch SDK major. They specifically include setups using Vercel's OpenTelemetry package or Traceloop in that group. The notes provide compatibility boundaries and configuration changes; they do not report a benchmark or migration outcome."
+      ],
+      "format": "full",
+      "image": "/edition-images/2026-12-08/sdk-compatibility.webp",
+      "image_width": 1440,
+      "image_height": 737,
+      "image_provenance": {
+        "kind": "generated-editorial",
+        "generator": "built-in-imagegen",
+        "prompt": "Create a landscape editorial newspaper infographic explaining LangWatch TypeScript SDK compatibility. Warm paper, dark ink, restrained blue; show two distinct paths: ‘OpenTelemetry JS 3’ to ‘New LangWatch SDK’, and ‘OpenTelemetry JS 2’ to ‘Earlier LangWatch SDK’. Include ‘Check peer dependencies before upgrading’. Conceptual compatibility diagram, no other claims, logos, footer or watermark.",
+        "based_on": [
+          "https://github.com/langwatch/langwatch/releases/tag/typescript-sdk%40v3.0.0"
+        ],
+        "reviewed": true,
+        "sha256": "53c34659dead5e17c5a652960e05b4e812fe19116b6beef988e7f825588db8fe",
+        "optimization": {
+          "format": "webp",
+          "quality": 78,
+          "max_width": 1440,
+          "source_sha256": "66c41835a92858415c4fc2b71a281720c6c2aeb4d87d19a49d1a89d50ad0200f"
+        }
+      },
+      "takeaway": "Teams maintaining LangWatch TypeScript instrumentation should check their existing OpenTelemetry dependencies and processor configuration before upgrading.",
+      "dedupe_key": "release:langwatch/langwatch:typescript-sdk@v3.0.0",
+      "interest_score": 8,
+      "score_reason": "A breaking tracing dependency change with explicit migration and compatibility implications.",
+      "source_evidence": {
+        "url": "https://github.com/langwatch/langwatch/releases/tag/typescript-sdk%40v3.0.0",
+        "publication_date": "2026-12-07",
+        "raw_date": "2026-12-07T16:41:04Z",
+        "method": "GitHub release API published_at; release is neither draft nor prerelease.",
+        "api_url": "https://api.github.com/repos/langwatch/langwatch/releases/tags/typescript-sdk%40v3.0.0"
+      }
+    }
+  ]
+}
