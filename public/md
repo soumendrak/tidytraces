@@ -1,41 +1,63 @@
-# AI Observability Daily — 2026-12-08
+# AI Observability Daily — 2026-12-10
 
 By Soumendra Kumar Sahoo
 
 Canonical: https://tidytraces.com/
-Coverage window: 2026-12-07
+Coverage window: 2026-12-09
 
-## A shared vocabulary makes AI traces easier to interpret across tools
+## Let experts review sampled agent conversations beside automated scores
 
-Source: Dynatrace — https://www.dynatrace.com/news/blog/opentelemetry-genai-semantic-conventions/
-Published: 2026-12-07
+Source: Grafana Labs — https://grafana.com/blog/human-review-in-agent-observability-new-functionality-for-when-a-judge-isn-t-enough/
+Published: 2026-12-09
 Channel: news
 
-OpenTelemetry is a vendor-neutral framework for collecting traces, metrics and logs. Its generative AI semantic conventions define common names and meanings for information about model and agent operations. Dynatrace's guide explains why those names matter: model calls produce prompts, token counts and other details that ordinary web-request telemetry does not describe well.
+Grafana Agent Observability is a Grafana Cloud product that shows what AI agents do in production, including their conversations, costs, and answer quality. Teams can evaluate live traffic with LLM judges, which are language models that grade answers, or with rules.
 
-The guide starts with spans, records of individual operations within a trace. Attributes on those spans describe details such as the provider, model and token use. Standard metrics also describe token usage and operation duration, so teams can group measurements by model or provider. The article says content capture is opt-in because prompts and completions can contain sensitive information.
+The post explains why automated evaluation is not always enough. It cannot always decide if the advice is correct for a specific context. A subject matter expert who knows the field must make that check. In fields such as healthcare or finance, regulation or company policy can also require this check.
 
-The conventions are still evolving. Older instrumentation may use different field names. The author suggests that teams query both the old and new names during a transition. Teams can also rename fields as the data enters a collector. Dynatrace describes receiving this telemetry over the OpenTelemetry Protocol and reading the AI attributes in its observability application. It notes that agent and tool conventions remain under development, making a check of the current specification useful before building dashboards around them.
+Human review, in public preview, gives those experts a place in the product. First, sampled conversations enter a review queue. Then a reviewer answers a few questions about each conversation. Finally, the saved answers sit next to the judge and code scores. They also appear in the Quality tab for each agent version.
 
-Why it matters: Engineers joining AI traces across instrumentation libraries should check field names and maturity before relying on shared dashboards.
+The post illustrates this with a made-up agronomy example. A helpfulness judge passed answers that an agronomist rejected, because the recommended product was not registered for the crop. The team grouped the reviewer notes into failure modes, the specific ways the agent fails. It then turned them into a code check and a new judge. The post states one limitation. Human review questions work only in review queues, not in experiments.
 
-![A shared vocabulary makes AI traces easier to interpret across tools](/edition-images/2026-12-08/semantics.webp)
+Why it matters: Teams that evaluate production agents can use human review when only an expert can judge correctness. They should compare a new judge with expert answers before they trust its scores.
 
-## LangWatch TypeScript tracing upgrade changes OpenTelemetry compatibility
+![Let experts review sampled agent conversations beside automated scores](/edition-images/2026-12-10/grafana-human-review.webp)
 
-Source: LangWatch — https://github.com/langwatch/langwatch/releases/tag/typescript-sdk%40v3.0.0
-Published: 2026-12-07
+## Find the agent trace behind customer feedback from Slack
+
+Source: Braintrust — https://www.braintrust.dev/blog/loop-in-slack
+Published: 2026-12-09
+Channel: news
+
+Braintrust is an AI observability and evaluation platform that records traces of agent work. A trace is a record of the steps in one request. A span is a record of one operation inside a trace.
+
+The post describes a common gap. A customer sends feedback, and the team discusses it in Slack. The team wants to know if the agent called the right tool, or where the bug is. The post asks how to connect that conversation to the traces and logs that can point to a fix.
+
+Loop is now available in Slack in public preview. First, a person mentions @Braintrust in a channel or sends Loop a direct message. Then the person gives the project name and other context, such as a time range or an order number. Loop returns a direct link to the trace, and it can link to the specific span. The person can also ask if the same problem appears in other traces.
+
+If the issue needs a code change, a person can ask Loop to draft and open a pull request. This requires a GitHub repository that is connected to Braintrust. To start, the team connects its Slack workspace in the integration settings.
+
+Why it matters: Teams that debug agents from Slack discussions can try Loop to reach the related trace. They should note that the Slack integration is in public preview.
+
+![Find the agent trace behind customer feedback from Slack](/edition-images/2026-12-10/braintrust-loop-slack.webp)
+
+## Export Phoenix experiment runs from the command line
+
+Source: Arize Phoenix — https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-v22.3.0
+Published: 2026-12-09
 Channel: github
 
-LangWatch is an AI observability and evaluation platform, and its TypeScript SDK connects applications to its tracing tools. The SDK release changes its OpenTelemetry JavaScript dependencies, so teams need to check compatibility before upgrading instrumentation. OpenTelemetry is the framework used to collect telemetry such as traces; a span processor handles records of individual operations within a trace.
+Phoenix is an open-source observability and evaluation platform for AI applications. It records traces, and it runs experiments that compare the outputs of an application on a dataset. An experiment run is one execution of the application on one example in that dataset.
 
-The release notes say the new SDK requires the newer major generation of OpenTelemetry JavaScript. They specify updated peer dependencies for the OpenTelemetry API and metrics package, as well as minimum versions for instrumentation and the gRPC trace exporter. Span processors now receive an options object containing the exporter instead of receiving the exporter directly. The release also removes two optional peers for web tracing and context.
+Before this release, the Phoenix command-line tool had commands to get, list, and delete experiments. The linked pull request resolves a request for a way to export experiment runs from the command line.
 
-For applications still using the previous OpenTelemetry JavaScript major, the release notes instruct teams to remain on the earlier LangWatch SDK major. They specifically include setups using Vercel's OpenTelemetry package or Traceloop in that group. The notes provide compatibility boundaries and configuration changes; they do not report a benchmark or migration outcome.
+The release adds the command px experiment export. First, the user gives the experiment ID. Then the user selects the format, JSON or CSV, and JSON is the default. The command reads the data from the existing JSON and CSV download endpoints of the Phoenix server. Finally, the command writes the runs to standard output by default, or to a file when the user sets the output option.
 
-Why it matters: Teams maintaining LangWatch TypeScript instrumentation should check their existing OpenTelemetry dependencies and processor configuration before upgrading.
+The pull request describes the error behavior. An unknown experiment ID, a malformed ID, and an experiment with no runs each return a clear error message. When the output goes into a pipe that closes early, the command exits without an error. The pull request also says that a redirect of standard output and the output option produce identical files.
 
-![LangWatch TypeScript tracing upgrade changes OpenTelemetry compatibility](/edition-images/2026-12-08/sdk-compatibility.webp)
+Why it matters: Engineers who analyze Phoenix experiment results in notebooks or spreadsheets can export the runs as JSON or CSV from the command line.
+
+![Export Phoenix experiment runs from the command line](/edition-images/2026-12-10/phoenix-export.webp)
 
 ---
 

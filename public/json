@@ -1,95 +1,142 @@
 {
-  "date": "2026-12-08",
-  "story_window": "2026-12-07",
-  "dek": "A guide to shared AI telemetry fields and a compatibility change for LangWatch tracing.",
+  "date": "2026-12-10",
+  "story_window": "2026-12-09",
+  "dek": "Expert review for agent answers in Grafana, trace lookups from Slack in Braintrust, and a Phoenix command that exports experiment runs.",
   "stories": [
     {
-      "title": "A shared vocabulary makes AI traces easier to interpret across tools",
-      "url": "https://www.dynatrace.com/news/blog/opentelemetry-genai-semantic-conventions/",
-      "publisher": "Dynatrace",
-      "published": "2026-12-07",
-      "category_key": "observability",
-      "summary": "Dynatrace explains how OpenTelemetry conventions describe model calls, token use and agent activity, and where teams should expect naming changes.",
+      "title": "Let experts review sampled agent conversations beside automated scores",
+      "url": "https://grafana.com/blog/human-review-in-agent-observability-new-functionality-for-when-a-judge-isn-t-enough/",
+      "publisher": "Grafana Labs",
+      "published": "2026-12-09",
+      "category_key": "evals",
+      "summary": "Grafana Cloud Agent Observability adds human review in public preview. Experts answer questions about sampled conversations, and their answers sit next to judge and code scores.",
       "body": [
-        "OpenTelemetry is a vendor-neutral framework for collecting traces, metrics and logs. Its generative AI semantic conventions define common names and meanings for information about model and agent operations. Dynatrace's guide explains why those names matter: model calls produce prompts, token counts and other details that ordinary web-request telemetry does not describe well.",
-        "The guide starts with spans, records of individual operations within a trace. Attributes on those spans describe details such as the provider, model and token use. Standard metrics also describe token usage and operation duration, so teams can group measurements by model or provider. The article says content capture is opt-in because prompts and completions can contain sensitive information.",
-        "The conventions are still evolving. Older instrumentation may use different field names. The author suggests that teams query both the old and new names during a transition. Teams can also rename fields as the data enters a collector. Dynatrace describes receiving this telemetry over the OpenTelemetry Protocol and reading the AI attributes in its observability application. It notes that agent and tool conventions remain under development, making a check of the current specification useful before building dashboards around them."
+        "Grafana Agent Observability is a Grafana Cloud product that shows what AI agents do in production, including their conversations, costs, and answer quality. Teams can evaluate live traffic with LLM judges, which are language models that grade answers, or with rules.",
+        "The post explains why automated evaluation is not always enough. It cannot always decide if the advice is correct for a specific context. A subject matter expert who knows the field must make that check. In fields such as healthcare or finance, regulation or company policy can also require this check.",
+        "Human review, in public preview, gives those experts a place in the product. First, sampled conversations enter a review queue. Then a reviewer answers a few questions about each conversation. Finally, the saved answers sit next to the judge and code scores. They also appear in the Quality tab for each agent version.",
+        "The post illustrates this with a made-up agronomy example. A helpfulness judge passed answers that an agronomist rejected, because the recommended product was not registered for the crop. The team grouped the reviewer notes into failure modes, the specific ways the agent fails. It then turned them into a code check and a new judge. The post states one limitation. Human review questions work only in review queues, not in experiments."
       ],
       "format": "full",
-      "takeaway": "Engineers joining AI traces across instrumentation libraries should check field names and maturity before relying on shared dashboards.",
-      "image": "/edition-images/2026-12-08/semantics.webp",
-      "image_width": 1440,
-      "image_height": 720,
+      "takeaway": "Teams that evaluate production agents can use human review when only an expert can judge correctness. They should compare a new judge with expert answers before they trust its scores.",
+      "image": "/edition-images/2026-12-10/grafana-human-review.webp",
+      "image_width": 1254,
+      "image_height": 1254,
       "image_provenance": {
         "kind": "generated-editorial",
         "generator": "built-in-imagegen",
-        "prompt": "Create a landscape newspaper editorial infographic explaining OpenTelemetry generative AI semantic conventions, warm newsprint and dark ink with restrained blue. Three labeled boxes connected left to right: ‘AI application’, ‘Shared telemetry fields’, ‘Observability tool’. Under shared fields list ‘model’, ‘tokens’, ‘latency’. Show concept only, no unsupported claims, no logos, footer or watermark.",
+        "prompt": "Square newspaper infographic in warm paper, dark ink and restrained blue. Explain Grafana Agent Observability human review in public preview: sampled conversations enter a review queue, a person answers review questions, and human answers can be compared with automated evaluator scores. Three connected boxes with exactly these labels: 'Sample conversations', 'Human review questions', 'Compare with automated scores'. Show a person and simple documents. Large readable text, generous whitespace; no unsupported claims, numbers, logos, footers, captions or watermark.",
         "based_on": [
-          "https://www.dynatrace.com/news/blog/opentelemetry-genai-semantic-conventions/"
+          "https://grafana.com/blog/human-review-in-agent-observability-new-functionality-for-when-a-judge-isn-t-enough/"
         ],
         "reviewed": true,
-        "sha256": "2bc188bdc54b1e81ff8984c3eecfa77729b1dfe6cb1d11b86a65cef0e9b48bd1",
+        "sha256": "b997cf825ef89034413771abb377d0857057dfbaddd20ce7bdde258c61f7a8d2",
         "optimization": {
           "format": "webp",
           "quality": 82,
           "max_width": 1440,
-          "source_sha256": "72eae50d7fb7fb9a020058deb4e7ca625e1288a01142e4fc030d5ffcd0298521"
+          "source_sha256": "f01ccb7aea2892afa8aafeadb3b0aa3e9f3615c395b58c3c711fe3029e05e665"
         }
       },
       "source": "news",
       "interest_score": 8,
-      "dedupe_key": "article:dynatrace.com/news/blog/opentelemetry-genai-semantic-conventions",
-      "score_reason": "Practical primary-source guidance on AI telemetry field consistency, privacy and changing conventions.",
+      "dedupe_key": "article:grafana.com/blog/human-review-in-agent-observability-new-functionality-for-when-a-judge-isn-t-enough",
+      "score_reason": "A primary-source product feature that connects expert review of sampled agent conversations with judge and code scores and regression test suites.",
       "source_evidence": {
-        "url": "https://www.dynatrace.com/news/blog/opentelemetry-genai-semantic-conventions/",
-        "publication_date": "2026-12-07",
-        "raw_date": "2026-12-07T14:58:54+00:00",
-        "method": "Original article published time element and datePublished metadata."
+        "url": "https://grafana.com/blog/human-review-in-agent-observability-new-functionality-for-when-a-judge-isn-t-enough/",
+        "publication_date": "2026-12-09",
+        "raw_date": "2026-12-09T19:12:32+00:00",
+        "method": "Original article byline shows 2026-12-09 and JSON-LD datePublished is 2026-12-09; Grafana blog feed pubDate is Wed, 09 Dec 2026 19:12:32 +0000."
       }
     },
     {
-      "title": "LangWatch TypeScript tracing upgrade changes OpenTelemetry compatibility",
-      "url": "https://github.com/langwatch/langwatch/releases/tag/typescript-sdk%40v3.0.0",
-      "publisher": "LangWatch",
-      "published": "2026-12-07",
+      "title": "Find the agent trace behind customer feedback from Slack",
+      "url": "https://www.braintrust.dev/blog/loop-in-slack",
+      "publisher": "Braintrust",
+      "published": "2026-12-09",
       "category_key": "observability",
-      "summary": "The new TypeScript SDK requires the newer OpenTelemetry JavaScript generation and changes span processor setup.",
+      "summary": "Braintrust makes Loop available in Slack in public preview. A team can ask Loop for the trace behind a piece of customer feedback and discuss it in the same conversation.",
       "body": [
-        "LangWatch is an AI observability and evaluation platform, and its TypeScript SDK connects applications to its tracing tools. The SDK release changes its OpenTelemetry JavaScript dependencies, so teams need to check compatibility before upgrading instrumentation. OpenTelemetry is the framework used to collect telemetry such as traces; a span processor handles records of individual operations within a trace.",
-        "The release notes say the new SDK requires the newer major generation of OpenTelemetry JavaScript. They specify updated peer dependencies for the OpenTelemetry API and metrics package, as well as minimum versions for instrumentation and the gRPC trace exporter. Span processors now receive an options object containing the exporter instead of receiving the exporter directly. The release also removes two optional peers for web tracing and context.",
-        "For applications still using the previous OpenTelemetry JavaScript major, the release notes instruct teams to remain on the earlier LangWatch SDK major. They specifically include setups using Vercel's OpenTelemetry package or Traceloop in that group. The notes provide compatibility boundaries and configuration changes; they do not report a benchmark or migration outcome."
+        "Braintrust is an AI observability and evaluation platform that records traces of agent work. A trace is a record of the steps in one request. A span is a record of one operation inside a trace.",
+        "The post describes a common gap. A customer sends feedback, and the team discusses it in Slack. The team wants to know if the agent called the right tool, or where the bug is. The post asks how to connect that conversation to the traces and logs that can point to a fix.",
+        "Loop is now available in Slack in public preview. First, a person mentions @Braintrust in a channel or sends Loop a direct message. Then the person gives the project name and other context, such as a time range or an order number. Loop returns a direct link to the trace, and it can link to the specific span. The person can also ask if the same problem appears in other traces.",
+        "If the issue needs a code change, a person can ask Loop to draft and open a pull request. This requires a GitHub repository that is connected to Braintrust. To start, the team connects its Slack workspace in the integration settings."
       ],
       "format": "full",
-      "takeaway": "Teams maintaining LangWatch TypeScript instrumentation should check their existing OpenTelemetry dependencies and processor configuration before upgrading.",
-      "image": "/edition-images/2026-12-08/sdk-compatibility.webp",
-      "image_width": 1440,
-      "image_height": 737,
+      "takeaway": "Teams that debug agents from Slack discussions can try Loop to reach the related trace. They should note that the Slack integration is in public preview.",
+      "image": "/edition-images/2026-12-10/braintrust-loop-slack.webp",
+      "image_width": 1254,
+      "image_height": 1254,
       "image_provenance": {
         "kind": "generated-editorial",
         "generator": "built-in-imagegen",
-        "prompt": "Create a landscape editorial newspaper infographic explaining LangWatch TypeScript SDK compatibility. Warm paper, dark ink, restrained blue; show two distinct paths: ‘OpenTelemetry JS 3’ to ‘New LangWatch SDK’, and ‘OpenTelemetry JS 2’ to ‘Earlier LangWatch SDK’. Include ‘Check peer dependencies before upgrading’. Conceptual compatibility diagram, no other claims, logos, footer or watermark.",
+        "prompt": "Create a square newspaper infographic, warm newsprint paper, dark ink, restrained blue accent, hand-drawn editorial style. Title: \"Find the agent trace from Slack\". Three boxes in left-to-right flow with arrows, labeled exactly: \"Team discusses feedback in Slack\", \"Ask Loop to find the trace\", \"Direct link to the trace\". Below, two smaller boxes labeled exactly \"Ask about a recurring pattern\" and \"Open a pull request with the fix\". Small label \"Public preview\". All text must be readable and spelled exactly. Use generic hand-drawn symbols only: absolutely no brand marks or logos, including the Slack logo or asterisk symbol. No invented metrics, no fake screenshots, no labels, no footer and no watermark.",
         "based_on": [
-          "https://github.com/langwatch/langwatch/releases/tag/typescript-sdk%40v3.0.0"
+          "https://www.braintrust.dev/blog/loop-in-slack"
         ],
         "reviewed": true,
-        "sha256": "53c34659dead5e17c5a652960e05b4e812fe19116b6beef988e7f825588db8fe",
+        "sha256": "4a086fe200383e88981c4942d3770eb8f00d60c062b325d5d18892034fd9ebe8",
         "optimization": {
           "format": "webp",
-          "quality": 78,
+          "quality": 74,
           "max_width": 1440,
-          "source_sha256": "66c41835a92858415c4fc2b71a281720c6c2aeb4d87d19a49d1a89d50ad0200f"
+          "source_sha256": "e1ae69f12531dfaeaef3043ca62504eb524cf3afbcd6971dfe48b63372fdd57d"
+        }
+      },
+      "source": "news",
+      "interest_score": 7,
+      "dedupe_key": "article:braintrust.dev/blog/loop-in-slack",
+      "score_reason": "A primary-source integration that links team conversations in Slack to specific traces and patterns, in public preview.",
+      "source_evidence": {
+        "url": "https://www.braintrust.dev/blog/loop-in-slack",
+        "publication_date": "2026-12-09",
+        "raw_date": "2026-12-09",
+        "method": "Original article meta article:published_time and JSON-LD datePublished both read 9 December 2026; Braintrust blog Atom feed lists 2026-12-09."
+      }
+    },
+    {
+      "title": "Export Phoenix experiment runs from the command line",
+      "url": "https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-v22.3.0",
+      "publisher": "Arize Phoenix",
+      "published": "2026-12-09",
+      "category_key": "evals",
+      "summary": "The Phoenix release adds a command-line command that exports the runs of an experiment as JSON or CSV, to the terminal or to a file.",
+      "body": [
+        "Phoenix is an open-source observability and evaluation platform for AI applications. It records traces, and it runs experiments that compare the outputs of an application on a dataset. An experiment run is one execution of the application on one example in that dataset.",
+        "Before this release, the Phoenix command-line tool had commands to get, list, and delete experiments. The linked pull request resolves a request for a way to export experiment runs from the command line.",
+        "The release adds the command px experiment export. First, the user gives the experiment ID. Then the user selects the format, JSON or CSV, and JSON is the default. The command reads the data from the existing JSON and CSV download endpoints of the Phoenix server. Finally, the command writes the runs to standard output by default, or to a file when the user sets the output option.",
+        "The pull request describes the error behavior. An unknown experiment ID, a malformed ID, and an experiment with no runs each return a clear error message. When the output goes into a pipe that closes early, the command exits without an error. The pull request also says that a redirect of standard output and the output option produce identical files."
+      ],
+      "format": "full",
+      "takeaway": "Engineers who analyze Phoenix experiment results in notebooks or spreadsheets can export the runs as JSON or CSV from the command line.",
+      "image": "/edition-images/2026-12-10/phoenix-export.webp",
+      "image_width": 1254,
+      "image_height": 1254,
+      "image_provenance": {
+        "kind": "generated-editorial",
+        "generator": "built-in-imagegen",
+        "prompt": "Create a square newspaper infographic, equal width and height, on warm paper with dark ink and restrained blue. Explain Phoenix experiment export: runs are exported as JSON or CSV to terminal output or file. Show a clean vertical flow with only the labels 'Experiment runs', 'Export', 'JSON or CSV', 'Terminal or file'. Large readable type, no additional text, metrics, logos, footer or watermark.",
+        "based_on": [
+          "https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-v22.3.0"
+        ],
+        "reviewed": true,
+        "sha256": "bf683df698263114d1d7cc7ae24e8c08f16d715bc52ffec24ec86521f317ec9f",
+        "optimization": {
+          "format": "webp",
+          "quality": 74,
+          "max_width": 1440,
+          "source_sha256": "3cea93188e9db5060c9e7a97b4c1c2b1085f204c653c8a0e6c751d487a91f0dc"
         }
       },
       "source": "github",
-      "interest_score": 8,
-      "dedupe_key": "release:langwatch/langwatch:typescript-sdk@v3.0.0",
-      "score_reason": "A breaking tracing dependency change with explicit migration and compatibility implications.",
+      "interest_score": 6,
+      "dedupe_key": "release:Arize-ai/phoenix:arize-phoenix-v22.3.0",
+      "score_reason": "A small but concrete command-line addition for exporting evaluation experiment results.",
       "source_evidence": {
-        "url": "https://github.com/langwatch/langwatch/releases/tag/typescript-sdk%40v3.0.0",
-        "publication_date": "2026-12-07",
-        "raw_date": "2026-12-07T16:41:04Z",
+        "url": "https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-v22.3.0",
+        "publication_date": "2026-12-09",
+        "raw_date": "2026-12-09T23:14:00Z",
         "method": "GitHub release API published_at; release is neither draft nor prerelease.",
-        "api_url": "https://api.github.com/repos/langwatch/langwatch/releases/tags/typescript-sdk%40v3.0.0"
+        "api_url": "https://api.github.com/repos/Arize-ai/phoenix/releases/tags/arize-phoenix-v22.3.0"
       }
     }
   ],
@@ -102,72 +149,83 @@
     ],
     "checked_urls": [
       "https://arize.com/blog/",
+      "https://arize.com/blog/feed/",
       "https://langfuse.com/blog",
+      "https://langfuse.com/changelog",
+      "https://langfuse.com/changelog/rss.xml",
       "https://www.langchain.com/blog",
+      "https://www.langchain.com/blog/rss.xml",
       "https://www.braintrust.dev/blog",
+      "https://www.braintrust.dev/blog/atom",
       "https://opentelemetry.io/blog/",
+      "https://opentelemetry.io/blog/index.xml",
       "https://www.elastic.co/observability-labs/blog",
       "https://www.datadoghq.com/blog/",
+      "https://www.datadoghq.com/blog/index.xml",
       "https://www.honeycomb.io/blog/",
+      "https://www.honeycomb.io/rss/blog.xml",
       "https://www.digitalocean.com/blog",
       "https://www.splunk.com/en_us/blog/observability.html",
       "https://www.dynatrace.com/news/",
-      "https://www.dynatrace.com/news/?post_type=post",
-      "https://www.dynatrace.com/news/blog/opentelemetry-genai-semantic-conventions/",
-      "https://langfuse.com/changelog",
-      "https://langfuse.com/changelog/rss.xml",
-      "https://www.honeycomb.io/rss/blog.xml",
-      "https://www.datadoghq.com/blog/index.xml",
-      "https://www.langchain.com/blog/rss.xml",
-      "https://opentelemetry.io/blog/index.xml",
-      "https://arize.com/blog/feed/",
-      "https://www.braintrust.dev/blog/atom",
+      "https://www.dynatrace.com/news/feed/",
+      "https://grafana.com/blog/index.xml",
       "https://signoz.io/feed.xml",
-      "https://telemetry.dev/blog/rss.xml"
+      "https://telemetry.dev/blog/rss.xml",
+      "https://grafana.com/blog/human-review-in-agent-observability-new-functionality-for-when-a-judge-isn-t-enough/",
+      "https://www.braintrust.dev/blog/loop-in-slack",
+      "https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-v22.3.0"
     ],
     "excluded": [
       {
-        "url": "https://engineering.mallow.fr/blog/posts/safety-beyond-vibes/",
-        "reason": "Original article displays November 26, outside the window; HN resurfaced it."
+        "url": "https://github.com/Arize-ai/openinference/releases/tag/%40arizeai/openinference-tanstack-ai%401.0.0",
+        "reason": "Stable release published_at 2026-12-09T18:45:42Z with concrete TanStack AI tracing fixes. Eligible, but the generated infographic exceeded the 300 KB budget at readable quality, and every story needs its own infographic. Not selected for this edition."
       },
       {
-        "url": "https://langfuse.com/blog/2026-11-20-design-system",
-        "reason": "Original date is outside the window; HN resurfaced it."
+        "url": "https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-evals-v4.0.0",
+        "reason": "Stable release published_at 2026-12-09T23:40:51Z. Adds multi-criterion evaluators and removes earlier classification APIs. Narrower evaluator-library change; the Phoenix experiment export was selected for the GitHub tab."
       },
       {
-        "url": "https://github.com/langwatch/langwatch/releases/tag/langwatch%40v3.34.0",
-        "reason": "The same TypeScript SDK compatibility change is covered by the SDK release."
+        "url": "https://github.com/braintrustdata/braintrust-sdk-javascript/releases/tag/braintrust%404.1.0",
+        "reason": "Stable release published_at 2026-12-09T14:44:50Z. Mostly support bumps for integrations, plus trace metric naming fixes. Incremental; the Braintrust Loop in Slack post was selected."
       },
       {
-        "url": "https://www.dynatrace.com/news/blog/analyze-dependencies-and-impact-directly-in-smartscape/",
-        "reason": "Broader infrastructure topology update; the shared telemetry guidance was prioritized for this edition."
+        "url": "https://langfuse.com/changelog/2026-12-09-organization-api-keys-across-projects",
+        "reason": "Official changelog labelled December 9, 2026. Organization API keys across projects is an access and key-management change, with limited tracing detail."
       },
       {
-        "url": "https://langfuse.com/changelog/2026-12-07-ai-gateway-policy-request-options",
-        "reason": "Official changelog labelled December 7, 2026. It is a one-sentence note about reasoning-effort caps and fast-mode limits in gateway policies. There is not enough detail for a standalone story."
+        "url": "https://www.datadoghq.com/blog/agentic-tracking-plans-product-analytics/",
+        "reason": "Official Datadog post dated 2026-12-09. It covers product-analytics tracking plans, not observability of AI systems."
       },
       {
-        "url": "https://langfuse.com/changelog/2026-12-07-scim-entra-id",
-        "reason": "Official changelog labelled December 7, 2026. It covers identity provisioning and account administration, not observability of AI systems."
+        "url": "https://www.dynatrace.com/news/blog/documentation-has-a-new-reader-how-we-rebuilt-docs-at-dynatrace/",
+        "reason": "Dynatrace feed item dated Wed, 09 Dec 2026 18:11:57 +0000 about rebuilding documentation. No AI observability angle."
       },
       {
-        "url": "https://www.honeycomb.io/blog/incident-report-ingestion-outage",
-        "reason": "Official report with datePublished 2026-12-07T14:00:00Z. It describes an ingestion outage of a general observability service, with no concrete AI-system angle."
+        "url": "https://www.langchain.com/blog/langsmith-managed-agents",
+        "reason": "RSS lists 2026-12-09T18:13:27+00:00, but the original page datePublished is 2026-12-10T04:45:00.000Z. Excluded because the primary publication date is outside the window."
       },
       {
-        "url": "https://www.langchain.com/blog/unreasonable-effectiveness-of-ticketing-systems-for-agents",
-        "reason": "JSON-LD datePublished is 2026-12-06T22:21:00.000Z, outside the window. The RSS pubDate of 7 December is not publication proof."
+        "url": "https://www.langchain.com/blog/citizen-evaluator-developer",
+        "reason": "datePublished 2026-12-04T16:00:00.000Z, outside the window."
       },
       {
-        "url": "https://www.datadoghq.com/blog/log-search-engine-benchmark/",
-        "reason": "Official Datadog post dated 7 December about cold log search on S3. Traditional log storage, with no concrete AI-system angle."
+        "url": "https://www.langchain.com/blog/building-persistent-agents",
+        "reason": "datePublished 2026-12-08T16:45:00.000Z, outside the window."
       },
       {
-        "url": "https://www.datadoghq.com/blog/how-watermark-pod-autoscaler-cut-kubernetes-costs-by-45/",
-        "reason": "Official Datadog post dated 7 December about Kubernetes autoscaling cost. Off the AI observability beat."
+        "url": "https://opentelemetry.io/blog/2026/packages-opentelemetry-io/",
+        "reason": "Feed date 2026-12-08T23:18:28+00:00, outside the window."
+      },
+      {
+        "url": "https://langfuse.com/blog/2026-12-08-how-to-evaluate-agent-traces",
+        "reason": "Blog slug date is 2026-12-08, outside the window."
+      },
+      {
+        "url": "https://www.splunk.com/en_us/blog/observability.html",
+        "reason": "Splunk observability blog index returned a shell with no dated article list, and its feeds returned HTTP 403. No dated Splunk item could be confirmed for the window."
       }
     ],
-    "note": "Scoped search of the supplied HN and watchlist candidates and configured official news surfaces, supplemented by focused searches. The Splunk listing returned no results; targeted search provided an alternate check. The HN candidates outside the AI observability beat were excluded. Multiple LangWatch package notes repeat the same changes; packaging-only and unrelated entries were not selected. This is not an exhaustive web sweep."
+    "note": "Scoped sweep of the supplied HN and GitHub watchlist candidates (15 HN, 18 GitHub) and the configured official news surfaces, plus the Grafana blog feed and the SigNoz feed. The HN candidates were general AI, career, or product posts without an AI observability angle. The SigNoz feed had 289 unique /blog/ links and 0 new URLs versus seen.json. This is not an exhaustive web sweep."
   },
   "name": "Tidy Traces — AI Observability Daily",
   "canonical_url": "https://tidytraces.com/"
