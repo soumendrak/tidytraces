@@ -1,63 +1,77 @@
-# AI Observability Daily — 2026-12-10
+# AI Observability Daily — 2026-12-11
 
 By Soumendra Kumar Sahoo
 
 Canonical: https://tidytraces.com/
-Coverage window: 2026-12-09
+Coverage window: 2026-12-10
 
-## Let experts review sampled agent conversations beside automated scores
+## Judge whether an AI agent did what the user asked
 
-Source: Grafana Labs — https://grafana.com/blog/human-review-in-agent-observability-new-functionality-for-when-a-judge-isn-t-enough/
-Published: 2026-12-09
+Source: Grafana Labs — https://grafana.com/press/2026/12/10/grafana-labs-introduces-specialized-open-weight-and-decision-models/
+Published: 2026-12-10
+Channel: hn
+
+Grafana Agent Observability is a Grafana Cloud product that tracks what AI agents do in production. It records conversations, tool calls, traces, token use, latency, and cost. A trace is a record of the steps in one request.
+
+The announcement describes a quiet failure. An AI agent can give a bad answer and still run without an error. No team can read every conversation. Before this release, Grafana used a third-party model behind an API to grade sessions. That path sends conversations to an outside provider, and some teams cannot do this.
+
+Gavel-1 is a family of decision models. First, the model reads an agent session and the question of whether the agent did what the user asked. Then it reports how likely each result is: fail, partial, or pass. Finally, the team can use those scores to choose which conversations go to a person. The largest model is in private preview in Grafana Cloud. The two smaller models have open weights, so a team can run them on its own infrastructure.
+
+Grafana says that Gavel-1 scores higher than the previous grading model on its internal benchmark, at a lower cost. These figures are claims by Grafana. The related Grafana blog post also says that the smallest model is not yet reliable as a pass or fail decision model.
+
+Why it matters: Teams that grade production agent conversations can test Gavel-1 Flash on sessions that they already labeled. They should check the smallest model carefully, because Grafana says that it is not yet reliable.
+
+![Judge whether an AI agent did what the user asked](/edition-images/2026-12-11/grafana-gavel-decision-model.webp)
+
+## See what people ask an AI agent to do
+
+Source: Arize AI — https://arize.com/blog/lens-see-how-people-interact-with-your-agent/
+Published: 2026-12-10
 Channel: news
 
-Grafana Agent Observability is a Grafana Cloud product that shows what AI agents do in production, including their conversations, costs, and answer quality. Teams can evaluate live traffic with LLM judges, which are language models that grade answers, or with rules.
+Arize AX is an AI engineering platform that traces and evaluates agent runs. Product teams often ask what people use an agent for, which uses are growing, and what people want that the agent does not do yet.
 
-The post explains why automated evaluation is not always enough. It cannot always decide if the advice is correct for a specific context. A subject matter expert who knows the field must make that check. In fields such as healthcare or finance, regulation or company policy can also require this check.
+The post says that those teams had to run a one-off script, build a spreadsheet, or combine separate tools. The answer went stale the next time the product shipped.
 
-Human review, in public preview, gives those experts a place in the product. First, sampled conversations enter a review queue. Then a reviewer answers a few questions about each conversation. Finally, the saved answers sit next to the judge and code scores. They also appear in the Quality tab for each agent version.
+Lens is a new managed agent in Arize AX. First, a team turns it on for a project. Then Lens reads the production sessions and finds categories in that traffic. An agent maintains the list of categories. By default, every three hours it reads a sample of recent sessions and updates the list. It can add a category when traffic does not fit, or widen an existing category when sessions almost fit. A small model labels every session with the category whose description fits, or marks it Unclassified. The unclassified sessions go back to the category agent, which decides whether they form a new category.
 
-The post illustrates this with a made-up agronomy example. A helpfulness judge passed answers that an agronomist rejected, because the recommended product was not registered for the crop. The team grouped the reviewer notes into failure modes, the specific ways the agent fails. It then turned them into a code check and a new judge. The post states one limitation. Human review questions work only in review queues, not in experiments.
+Each session carries its Lens category. A team can filter sessions and traces by that category together with other filters, such as a failed evaluation. A new kind of request gets its own category. Lens is available for accounts with managed agents. The first discovery run can take a few hours.
 
-Why it matters: Teams that evaluate production agents can use human review when only an expert can judge correctness. They should compare a new judge with expert answers before they trust its scores.
+Why it matters: Product and engineering teams that want to know how people use an agent can use Lens categories to compare usage with failed evaluations. They should note that the first discovery run can take a few hours.
 
-![Let experts review sampled agent conversations beside automated scores](/edition-images/2026-12-10/grafana-human-review.webp)
+![See what people ask an AI agent to do](/edition-images/2026-12-11/arize-lens-session-categories.webp)
 
-## Find the agent trace behind customer feedback from Slack
+## Control which sensitive values stay visible in traces and logs
 
-Source: Braintrust — https://www.braintrust.dev/blog/loop-in-slack
-Published: 2026-12-09
+Source: Braintrust — https://www.braintrust.dev/blog/pii-redaction-and-protected-fields
+Published: 2026-12-10
 Channel: news
 
-Braintrust is an AI observability and evaluation platform that records traces of agent work. A trace is a record of the steps in one request. A span is a record of one operation inside a trace.
+Braintrust is an AI observability and evaluation platform that records traces and logs of agent work. Production traces can contain customer messages, tool results, and account details in one request. Some of that data helps debugging and evaluation. Some of it is sensitive for security and compliance.
 
-The post describes a common gap. A customer sends feedback, and the team discusses it in Slack. The team wants to know if the agent called the right tool, or where the bug is. The post asks how to connect that conversation to the traces and logs that can point to a fix.
+PII redaction and protected fields are now in public preview. PII means personally identifiable information, such as a customer address.
 
-Loop is now available in Slack in public preview. First, a person mentions @Braintrust in a channel or sends Loop a direct message. Then the person gives the project name and other context, such as a time range or an order number. Loop returns a direct link to the trace, and it can link to the specific span. The person can also ask if the same problem appears in other traces.
+First, ingestion-time redaction replaces or hashes detected values before Braintrust stores new logs. The team chooses which fields to scan and which types of information to redact. A repeatable hash gives the same identifier for the same value, so the team can match it across traces. These rules apply to new project logs, including logs sent through the SDK. They do not alter existing logs, cover data written directly to datasets or experiments, or scan attachment contents.
 
-If the issue needs a code change, a person can ask Loop to draft and open a pull request. This requires a GitHub repository that is connected to Braintrust. To start, the team connects its Slack workspace in the integration settings.
+Then, read-time redaction can keep the original value in storage and hide it from members or groups who do not need to see it. Finally, protected fields can hide a top-level or nested field from specific members or groups. Braintrust still stores the field, but it blocks queries that could reveal it. Both redaction types are available on the Pro and Enterprise plans at no additional charge during public preview. Protected fields are available on Enterprise only.
 
-Why it matters: Teams that debug agents from Slack discussions can try Loop to reach the related trace. They should note that the Slack integration is in public preview.
+Why it matters: Teams that store customer data in agent traces can review the new redaction rules before they give more people access to logs. They should note that the rules apply to new project logs only, and that protected fields need the Enterprise plan.
 
-![Find the agent trace behind customer feedback from Slack](/edition-images/2026-12-10/braintrust-loop-slack.webp)
+![Control which sensitive values stay visible in traces and logs](/edition-images/2026-12-11/braintrust-pii-redaction.webp)
 
-## Export Phoenix experiment runs from the command line
+## Set up trace evaluation rules from code or a coding agent
 
-Source: Arize Phoenix — https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-v22.3.0
-Published: 2026-12-09
-Channel: github
+Source: Langfuse — https://langfuse.com/changelog/2026-12-10-trace-evaluations-api-mcp
+Published: 2026-12-10
+Channel: news
 
-Phoenix is an open-source observability and evaluation platform for AI applications. It records traces, and it runs experiments that compare the outputs of an application on a dataset. An experiment run is one execution of the application on one example in that dataset.
+Langfuse is an open-source platform for AI observability and evaluation. It records traces of LLM applications and agents. A trace is a record of the steps in one request. A trace evaluation judges a whole trace, including the messages of that trace.
 
-Before this release, the Phoenix command-line tool had commands to get, list, and delete experiments. The linked pull request resolves a request for a way to export experiment runs from the command line.
+The changelog says that teams can now create and manage trace evaluation rules from code or from a coding agent. First, a team creates an evaluation rule with the target set to trace. Then it maps the variables of the evaluator to the messages of the trace. The team can use the Public API or the Langfuse MCP server. MCP is a protocol that lets an agent call tools. The team can keep the rules in version control, create them from a deployment pipeline, and copy them across projects. Through MCP, a coding agent can create a trace rule and test the evaluator on a trace.
 
-The release adds the command px experiment export. First, the user gives the experiment ID. Then the user selects the format, JSON or CSV, and JSON is the default. The command reads the data from the existing JSON and CSV download endpoints of the Phoenix server. Finally, the command writes the runs to standard output by default, or to a file when the user sets the output option.
+Why it matters: Teams that manage evaluation rules in code can keep trace evaluation rules in version control and create them from a deployment pipeline.
 
-The pull request describes the error behavior. An unknown experiment ID, a malformed ID, and an experiment with no runs each return a clear error message. When the output goes into a pipe that closes early, the command exits without an error. The pull request also says that a redirect of standard output and the output option produce identical files.
-
-Why it matters: Engineers who analyze Phoenix experiment results in notebooks or spreadsheets can export the runs as JSON or CSV from the command line.
-
-![Export Phoenix experiment runs from the command line](/edition-images/2026-12-10/phoenix-export.webp)
+![Set up trace evaluation rules from code or a coding agent](/edition-images/2026-12-11/langfuse-trace-evaluations-api-mcp.webp)
 
 ---
 

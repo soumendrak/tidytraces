@@ -1,142 +1,188 @@
 {
-  "date": "2026-12-10",
-  "story_window": "2026-12-09",
-  "dek": "Expert review for agent answers in Grafana, trace lookups from Slack in Braintrust, and a Phoenix command that exports experiment runs.",
+  "date": "2026-12-11",
+  "story_window": "2026-12-10",
+  "dek": "A Grafana decision model that grades agent conversations, Arize Lens categories for agent sessions, Braintrust controls for sensitive trace data, and Langfuse trace evaluation rules through the API and MCP.",
   "stories": [
     {
-      "title": "Let experts review sampled agent conversations beside automated scores",
-      "url": "https://grafana.com/blog/human-review-in-agent-observability-new-functionality-for-when-a-judge-isn-t-enough/",
+      "title": "Judge whether an AI agent did what the user asked",
+      "url": "https://grafana.com/press/2026/12/10/grafana-labs-introduces-specialized-open-weight-and-decision-models/",
       "publisher": "Grafana Labs",
-      "published": "2026-12-09",
+      "published": "2026-12-10",
       "category_key": "evals",
-      "summary": "Grafana Cloud Agent Observability adds human review in public preview. Experts answer questions about sampled conversations, and their answers sit next to judge and code scores.",
+      "summary": "Grafana introduces Gavel-1, a family of decision models that read AI agent conversations and judge whether the agent did what the user asked. The largest model is in private preview in Grafana Cloud, and two smaller models have open weights.",
       "body": [
-        "Grafana Agent Observability is a Grafana Cloud product that shows what AI agents do in production, including their conversations, costs, and answer quality. Teams can evaluate live traffic with LLM judges, which are language models that grade answers, or with rules.",
-        "The post explains why automated evaluation is not always enough. It cannot always decide if the advice is correct for a specific context. A subject matter expert who knows the field must make that check. In fields such as healthcare or finance, regulation or company policy can also require this check.",
-        "Human review, in public preview, gives those experts a place in the product. First, sampled conversations enter a review queue. Then a reviewer answers a few questions about each conversation. Finally, the saved answers sit next to the judge and code scores. They also appear in the Quality tab for each agent version.",
-        "The post illustrates this with a made-up agronomy example. A helpfulness judge passed answers that an agronomist rejected, because the recommended product was not registered for the crop. The team grouped the reviewer notes into failure modes, the specific ways the agent fails. It then turned them into a code check and a new judge. The post states one limitation. Human review questions work only in review queues, not in experiments."
+        "Grafana Agent Observability is a Grafana Cloud product that tracks what AI agents do in production. It records conversations, tool calls, traces, token use, latency, and cost. A trace is a record of the steps in one request.",
+        "The announcement describes a quiet failure. An AI agent can give a bad answer and still run without an error. No team can read every conversation. Before this release, Grafana used a third-party model behind an API to grade sessions. That path sends conversations to an outside provider, and some teams cannot do this.",
+        "Gavel-1 is a family of decision models. First, the model reads an agent session and the question of whether the agent did what the user asked. Then it reports how likely each result is: fail, partial, or pass. Finally, the team can use those scores to choose which conversations go to a person. The largest model is in private preview in Grafana Cloud. The two smaller models have open weights, so a team can run them on its own infrastructure.",
+        "Grafana says that Gavel-1 scores higher than the previous grading model on its internal benchmark, at a lower cost. These figures are claims by Grafana. The related Grafana blog post also says that the smallest model is not yet reliable as a pass or fail decision model."
       ],
       "format": "full",
-      "takeaway": "Teams that evaluate production agents can use human review when only an expert can judge correctness. They should compare a new judge with expert answers before they trust its scores.",
-      "image": "/edition-images/2026-12-10/grafana-human-review.webp",
-      "image_width": 1254,
-      "image_height": 1254,
+      "takeaway": "Teams that grade production agent conversations can test Gavel-1 Flash on sessions that they already labeled. They should check the smallest model carefully, because Grafana says that it is not yet reliable.",
+      "image": "/edition-images/2026-12-11/grafana-gavel-decision-model.webp",
+      "image_width": 1152,
+      "image_height": 864,
       "image_provenance": {
         "kind": "generated-editorial",
         "generator": "built-in-imagegen",
-        "prompt": "Square newspaper infographic in warm paper, dark ink and restrained blue. Explain Grafana Agent Observability human review in public preview: sampled conversations enter a review queue, a person answers review questions, and human answers can be compared with automated evaluator scores. Three connected boxes with exactly these labels: 'Sample conversations', 'Human review questions', 'Compare with automated scores'. Show a person and simple documents. Large readable text, generous whitespace; no unsupported claims, numbers, logos, footers, captions or watermark.",
+        "prompt": "Newspaper infographic, landscape 4:3, warm cream newsprint background, dark ink, restrained red, blue and green accents, flat simple line art. Very little text, only the exact labels listed below, spelled exactly. Layout: a large title at the top. Below it, three elements in one horizontal row joined by plain arrows: on the left a chat panel; in the middle a balance scale icon in a box; on the right a vertical stack of three boxes. One arrow goes down from the stack to a box with a person icon at the bottom right. Exact text, verbatim: title 'Did the agent do what the user asked?'; left panel label 'Agent conversation'; middle label 'Decision model'; right boxes 'Fail', 'Partial', 'Pass'; bottom box label 'Human review'. Do not add any other words, sentences, captions, footer band, numbers, times, percentages, logos or watermark. Leave the chat bubbles as plain lines without words.",
         "based_on": [
-          "https://grafana.com/blog/human-review-in-agent-observability-new-functionality-for-when-a-judge-isn-t-enough/"
+          "https://grafana.com/press/2026/12/10/grafana-labs-introduces-specialized-open-weight-and-decision-models/",
+          "https://grafana.com/blog/introducing-gavel-1/"
         ],
         "reviewed": true,
-        "sha256": "b997cf825ef89034413771abb377d0857057dfbaddd20ce7bdde258c61f7a8d2",
+        "sha256": "9311a6bfbc0d5dcb5effbdf456b2cd2a650b64f6a14af1e7589947e3e9c0fae9",
         "optimization": {
           "format": "webp",
           "quality": 82,
           "max_width": 1440,
-          "source_sha256": "f01ccb7aea2892afa8aafeadb3b0aa3e9f3615c395b58c3c711fe3029e05e665"
+          "source_sha256": "a7190bc95e100fb31f66baf320c375a786f1f4f7b03ea7481033441d2b44ad7c"
+        }
+      },
+      "source": "hn",
+      "interest_score": 8,
+      "hn_id": "50843120",
+      "comments": "https://news.ycombinator.com/item?id=50843120",
+      "dedupe_key": "article:grafana.com/press/2026/12/10/grafana-labs-introduces-specialized-open-weight-and-decision-models",
+      "score_reason": "A primary-source release of decision models for grading agent conversations, with open weights for self-hosting and vendor benchmark claims.",
+      "source_evidence": {
+        "url": "https://grafana.com/press/2026/12/10/grafana-labs-introduces-specialized-open-weight-and-decision-models/",
+        "publication_date": "2026-12-10",
+        "raw_date": "2026-12-10",
+        "method": "The official press release URL path and its visible label both read December 10, 2026. The related Grafana blog post JSON-LD datePublished is 2026-12-10, and the Grafana blog feed lists Thu, 10 Dec 2026 16:54:05 +0000. The HN submission time (2026-12-10T19:37:37Z) was not used as publication proof."
+      }
+    },
+    {
+      "title": "See what people ask an AI agent to do",
+      "url": "https://arize.com/blog/lens-see-how-people-interact-with-your-agent/",
+      "publisher": "Arize AI",
+      "published": "2026-12-10",
+      "category_key": "observability",
+      "summary": "Arize AX adds Lens, a managed agent that groups production sessions into categories from real traffic. Product teams can see which uses grow and which new requests appear.",
+      "body": [
+        "Arize AX is an AI engineering platform that traces and evaluates agent runs. Product teams often ask what people use an agent for, which uses are growing, and what people want that the agent does not do yet.",
+        "The post says that those teams had to run a one-off script, build a spreadsheet, or combine separate tools. The answer went stale the next time the product shipped.",
+        "Lens is a new managed agent in Arize AX. First, a team turns it on for a project. Then Lens reads the production sessions and finds categories in that traffic. An agent maintains the list of categories. By default, every three hours it reads a sample of recent sessions and updates the list. It can add a category when traffic does not fit, or widen an existing category when sessions almost fit. A small model labels every session with the category whose description fits, or marks it Unclassified. The unclassified sessions go back to the category agent, which decides whether they form a new category.",
+        "Each session carries its Lens category. A team can filter sessions and traces by that category together with other filters, such as a failed evaluation. A new kind of request gets its own category. Lens is available for accounts with managed agents. The first discovery run can take a few hours."
+      ],
+      "format": "full",
+      "takeaway": "Product and engineering teams that want to know how people use an agent can use Lens categories to compare usage with failed evaluations. They should note that the first discovery run can take a few hours.",
+      "image": "/edition-images/2026-12-11/arize-lens-session-categories.webp",
+      "image_width": 1152,
+      "image_height": 864,
+      "image_provenance": {
+        "kind": "generated-editorial",
+        "generator": "built-in-imagegen",
+        "prompt": "Newspaper infographic, landscape 4:3, warm cream newsprint background, dark ink, restrained green and orange accents, flat simple line art. Very little text, only the exact labels listed below, spelled exactly. Layout: a large title at the top. Left: a stack of five plain cards. From the cards, a green arrow goes up to a box with a person icon, and an orange arrow goes down to a box with a small chip icon. From the chip box an arrow goes right to a box with a question mark, and a dashed arrow returns from that box up to the person box. On the far right, a simple horizontal bar chart with four plain bars and no bar names. Exact text, verbatim: title 'What do people ask your agent?'; cards label 'Production sessions'; person box label 'Category agent'; chip box label 'Small model labels every session'; question mark box label 'Unclassified'; chart label 'Category shares'. Do not add any other words, bar names, legends, captions, footer band, numbers, logos or watermark.",
+        "based_on": [
+          "https://arize.com/blog/lens-see-how-people-interact-with-your-agent/"
+        ],
+        "reviewed": true,
+        "sha256": "c27b16ffd30820a6ab6f94772d936316a8d7c4c8ba82c2c5a4412c84d22d1795",
+        "optimization": {
+          "format": "webp",
+          "quality": 82,
+          "max_width": 1440,
+          "source_sha256": "c54e7c281d106aff24356f0c71ca44ccad1fc65cf6daee24e5f6b8057c0fc967"
         }
       },
       "source": "news",
       "interest_score": 8,
-      "dedupe_key": "article:grafana.com/blog/human-review-in-agent-observability-new-functionality-for-when-a-judge-isn-t-enough",
-      "score_reason": "A primary-source product feature that connects expert review of sampled agent conversations with judge and code scores and regression test suites.",
+      "dedupe_key": "article:arize.com/blog/lens-see-how-people-interact-with-your-agent",
+      "score_reason": "A primary-source product launch that labels production agent sessions by use case and links those labels to traces and evaluations.",
       "source_evidence": {
-        "url": "https://grafana.com/blog/human-review-in-agent-observability-new-functionality-for-when-a-judge-isn-t-enough/",
-        "publication_date": "2026-12-09",
-        "raw_date": "2026-12-09T19:12:32+00:00",
-        "method": "Original article byline shows 2026-12-09 and JSON-LD datePublished is 2026-12-09; Grafana blog feed pubDate is Wed, 09 Dec 2026 19:12:32 +0000."
+        "url": "https://arize.com/blog/lens-see-how-people-interact-with-your-agent/",
+        "publication_date": "2026-12-10",
+        "raw_date": "2026-12-10T19:36:53+00:00",
+        "method": "Original article meta article:published_time is 2026-12-10T19:36:53+00:00, JSON-LD datePublished is 2026-12-10T11:36:53-08:00, and the Arize blog feed lists Thu, 10 Dec 2026 19:36:53 +0000."
       }
     },
     {
-      "title": "Find the agent trace behind customer feedback from Slack",
-      "url": "https://www.braintrust.dev/blog/loop-in-slack",
+      "title": "Control which sensitive values stay visible in traces and logs",
+      "url": "https://www.braintrust.dev/blog/pii-redaction-and-protected-fields",
       "publisher": "Braintrust",
-      "published": "2026-12-09",
+      "published": "2026-12-10",
       "category_key": "observability",
-      "summary": "Braintrust makes Loop available in Slack in public preview. A team can ask Loop for the trace behind a piece of customer feedback and discuss it in the same conversation.",
+      "summary": "Braintrust adds PII redaction and protected fields in public preview. Teams can remove sensitive values before storage, hide them from selected groups, or hide an entire field.",
       "body": [
-        "Braintrust is an AI observability and evaluation platform that records traces of agent work. A trace is a record of the steps in one request. A span is a record of one operation inside a trace.",
-        "The post describes a common gap. A customer sends feedback, and the team discusses it in Slack. The team wants to know if the agent called the right tool, or where the bug is. The post asks how to connect that conversation to the traces and logs that can point to a fix.",
-        "Loop is now available in Slack in public preview. First, a person mentions @Braintrust in a channel or sends Loop a direct message. Then the person gives the project name and other context, such as a time range or an order number. Loop returns a direct link to the trace, and it can link to the specific span. The person can also ask if the same problem appears in other traces.",
-        "If the issue needs a code change, a person can ask Loop to draft and open a pull request. This requires a GitHub repository that is connected to Braintrust. To start, the team connects its Slack workspace in the integration settings."
+        "Braintrust is an AI observability and evaluation platform that records traces and logs of agent work. Production traces can contain customer messages, tool results, and account details in one request. Some of that data helps debugging and evaluation. Some of it is sensitive for security and compliance.",
+        "PII redaction and protected fields are now in public preview. PII means personally identifiable information, such as a customer address.",
+        "First, ingestion-time redaction replaces or hashes detected values before Braintrust stores new logs. The team chooses which fields to scan and which types of information to redact. A repeatable hash gives the same identifier for the same value, so the team can match it across traces. These rules apply to new project logs, including logs sent through the SDK. They do not alter existing logs, cover data written directly to datasets or experiments, or scan attachment contents.",
+        "Then, read-time redaction can keep the original value in storage and hide it from members or groups who do not need to see it. Finally, protected fields can hide a top-level or nested field from specific members or groups. Braintrust still stores the field, but it blocks queries that could reveal it. Both redaction types are available on the Pro and Enterprise plans at no additional charge during public preview. Protected fields are available on Enterprise only."
       ],
       "format": "full",
-      "takeaway": "Teams that debug agents from Slack discussions can try Loop to reach the related trace. They should note that the Slack integration is in public preview.",
-      "image": "/edition-images/2026-12-10/braintrust-loop-slack.webp",
-      "image_width": 1254,
-      "image_height": 1254,
+      "takeaway": "Teams that store customer data in agent traces can review the new redaction rules before they give more people access to logs. They should note that the rules apply to new project logs only, and that protected fields need the Enterprise plan.",
+      "image": "/edition-images/2026-12-11/braintrust-pii-redaction.webp",
+      "image_width": 1152,
+      "image_height": 864,
       "image_provenance": {
         "kind": "generated-editorial",
         "generator": "built-in-imagegen",
-        "prompt": "Create a square newspaper infographic, warm newsprint paper, dark ink, restrained blue accent, hand-drawn editorial style. Title: \"Find the agent trace from Slack\". Three boxes in left-to-right flow with arrows, labeled exactly: \"Team discusses feedback in Slack\", \"Ask Loop to find the trace\", \"Direct link to the trace\". Below, two smaller boxes labeled exactly \"Ask about a recurring pattern\" and \"Open a pull request with the fix\". Small label \"Public preview\". All text must be readable and spelled exactly. Use generic hand-drawn symbols only: absolutely no brand marks or logos, including the Slack logo or asterisk symbol. No invented metrics, no fake screenshots, no labels, no footer and no watermark.",
+        "prompt": "Newspaper infographic, landscape 4:3, warm cream newsprint background, dark ink, restrained purple accents, flat simple line art. Very little text, only the exact labels listed below, spelled exactly, and each label appears only once. Layout: a large title at the top, and a small purple tag under the title at the right. Below, three separate panels side by side, with empty space between them and NO arrows connecting the panels. Panel one: a document with a masked value above a storage cylinder. Panel two: a storage cylinder and an eye icon with a slash, above three person icons. Panel three: a document with a padlock. Exact text, verbatim: title 'Control sensitive data in traces'; tag 'Public preview'; panel one label 'Redact before storage'; panel two label 'Redact for some groups'; panel three label 'Hide a whole field'. Do not add any other words, numbers, captions, footer band, logos or watermark.",
         "based_on": [
-          "https://www.braintrust.dev/blog/loop-in-slack"
+          "https://www.braintrust.dev/blog/pii-redaction-and-protected-fields"
         ],
         "reviewed": true,
-        "sha256": "4a086fe200383e88981c4942d3770eb8f00d60c062b325d5d18892034fd9ebe8",
+        "sha256": "15c6ee094c5d86462f53a316baaff265bd32607744b90a50a777bfab2971f80d",
         "optimization": {
           "format": "webp",
-          "quality": 74,
+          "quality": 82,
           "max_width": 1440,
-          "source_sha256": "e1ae69f12531dfaeaef3043ca62504eb524cf3afbcd6971dfe48b63372fdd57d"
+          "source_sha256": "94f6b2fd0025a44362610d466725abb2fa6db17a82d72971697e69b18f1a4611"
+        }
+      },
+      "source": "news",
+      "interest_score": 8,
+      "dedupe_key": "article:braintrust.dev/blog/pii-redaction-and-protected-fields",
+      "score_reason": "A primary-source privacy feature that controls sensitive values in traces and logs at ingestion and at read time.",
+      "source_evidence": {
+        "url": "https://www.braintrust.dev/blog/pii-redaction-and-protected-fields",
+        "publication_date": "2026-12-10",
+        "raw_date": "2026-12-10",
+        "method": "Original article meta article:published_time and JSON-LD datePublished both read 10 December 2026; the Braintrust blog Atom feed lists Thu, 10 Dec 2026."
+      }
+    },
+    {
+      "title": "Set up trace evaluation rules from code or a coding agent",
+      "url": "https://langfuse.com/changelog/2026-12-10-trace-evaluations-api-mcp",
+      "publisher": "Langfuse",
+      "published": "2026-12-10",
+      "category_key": "evals",
+      "summary": "Langfuse lets teams create and manage trace evaluation rules through the Public API and the Langfuse MCP server. A beta label marks this changelog entry.",
+      "body": [
+        "Langfuse is an open-source platform for AI observability and evaluation. It records traces of LLM applications and agents. A trace is a record of the steps in one request. A trace evaluation judges a whole trace, including the messages of that trace.",
+        "The changelog says that teams can now create and manage trace evaluation rules from code or from a coding agent. First, a team creates an evaluation rule with the target set to trace. Then it maps the variables of the evaluator to the messages of the trace. The team can use the Public API or the Langfuse MCP server. MCP is a protocol that lets an agent call tools. The team can keep the rules in version control, create them from a deployment pipeline, and copy them across projects. Through MCP, a coding agent can create a trace rule and test the evaluator on a trace."
+      ],
+      "format": "brief",
+      "brief_reason": "The dated changelog entry is a short product update. It describes API and MCP access to trace evaluation rules, without implementation results or measurements.",
+      "takeaway": "Teams that manage evaluation rules in code can keep trace evaluation rules in version control and create them from a deployment pipeline.",
+      "image": "/edition-images/2026-12-11/langfuse-trace-evaluations-api-mcp.webp",
+      "image_width": 1152,
+      "image_height": 864,
+      "image_provenance": {
+        "kind": "generated-editorial",
+        "generator": "built-in-imagegen",
+        "prompt": "Newspaper infographic, landscape 4:3, warm cream newsprint background, dark ink, restrained teal accents, flat simple line art. Very little text, only the exact labels listed below, spelled exactly. Layout in three columns, all arrows point to the RIGHT. Left column, two items stacked: top a code file icon with label 'Code or pipeline' beneath it; bottom a robot at a laptop with label 'Coding agent' beneath it. Middle column, two items stacked: top a cloud icon with label 'Public API' beneath it; bottom a server rack with label 'MCP server' beneath it. Right column: top a clipboard with a check mark, with label 'Trace evaluation rule' directly beneath the clipboard; bottom a panel of stacked horizontal bars, with label 'Whole agent trace' directly beneath the bars. Arrows: one arrow from the code file pointing right to the cloud icon; one arrow from the robot pointing right to the server rack; one arrow from the cloud icon pointing right to the clipboard; one arrow from the server rack pointing right to the clipboard; one arrow from the clipboard pointing down to the bars panel. Exact text, verbatim: title 'Set up trace evaluations from code'; labels 'Code or pipeline', 'Coding agent', 'Public API', 'MCP server', 'Trace evaluation rule', 'Whole agent trace'. Do not add any other words, captions, footer band, numbers, logos or watermark.",
+        "based_on": [
+          "https://langfuse.com/changelog/2026-12-10-trace-evaluations-api-mcp"
+        ],
+        "reviewed": true,
+        "sha256": "5c3f4be3385317e3532c2d037768d97f1dfb3a548936c77c9df5c86101febbb2",
+        "optimization": {
+          "format": "webp",
+          "quality": 82,
+          "max_width": 1440,
+          "source_sha256": "b254b99beb9008cc323649c359d2e82a0967946eee4410b7a86133a3ee9f191e"
         }
       },
       "source": "news",
       "interest_score": 7,
-      "dedupe_key": "article:braintrust.dev/blog/loop-in-slack",
-      "score_reason": "A primary-source integration that links team conversations in Slack to specific traces and patterns, in public preview.",
+      "dedupe_key": "article:langfuse.com/changelog/2026-12-10-trace-evaluations-api-mcp",
+      "score_reason": "A primary-source changelog entry that opens trace evaluation rules to the Public API and MCP, marked beta.",
       "source_evidence": {
-        "url": "https://www.braintrust.dev/blog/loop-in-slack",
-        "publication_date": "2026-12-09",
-        "raw_date": "2026-12-09",
-        "method": "Original article meta article:published_time and JSON-LD datePublished both read 9 December 2026; Braintrust blog Atom feed lists 2026-12-09."
-      }
-    },
-    {
-      "title": "Export Phoenix experiment runs from the command line",
-      "url": "https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-v22.3.0",
-      "publisher": "Arize Phoenix",
-      "published": "2026-12-09",
-      "category_key": "evals",
-      "summary": "The Phoenix release adds a command-line command that exports the runs of an experiment as JSON or CSV, to the terminal or to a file.",
-      "body": [
-        "Phoenix is an open-source observability and evaluation platform for AI applications. It records traces, and it runs experiments that compare the outputs of an application on a dataset. An experiment run is one execution of the application on one example in that dataset.",
-        "Before this release, the Phoenix command-line tool had commands to get, list, and delete experiments. The linked pull request resolves a request for a way to export experiment runs from the command line.",
-        "The release adds the command px experiment export. First, the user gives the experiment ID. Then the user selects the format, JSON or CSV, and JSON is the default. The command reads the data from the existing JSON and CSV download endpoints of the Phoenix server. Finally, the command writes the runs to standard output by default, or to a file when the user sets the output option.",
-        "The pull request describes the error behavior. An unknown experiment ID, a malformed ID, and an experiment with no runs each return a clear error message. When the output goes into a pipe that closes early, the command exits without an error. The pull request also says that a redirect of standard output and the output option produce identical files."
-      ],
-      "format": "full",
-      "takeaway": "Engineers who analyze Phoenix experiment results in notebooks or spreadsheets can export the runs as JSON or CSV from the command line.",
-      "image": "/edition-images/2026-12-10/phoenix-export.webp",
-      "image_width": 1254,
-      "image_height": 1254,
-      "image_provenance": {
-        "kind": "generated-editorial",
-        "generator": "built-in-imagegen",
-        "prompt": "Create a square newspaper infographic, equal width and height, on warm paper with dark ink and restrained blue. Explain Phoenix experiment export: runs are exported as JSON or CSV to terminal output or file. Show a clean vertical flow with only the labels 'Experiment runs', 'Export', 'JSON or CSV', 'Terminal or file'. Large readable type, no additional text, metrics, logos, footer or watermark.",
-        "based_on": [
-          "https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-v22.3.0"
-        ],
-        "reviewed": true,
-        "sha256": "bf683df698263114d1d7cc7ae24e8c08f16d715bc52ffec24ec86521f317ec9f",
-        "optimization": {
-          "format": "webp",
-          "quality": 74,
-          "max_width": 1440,
-          "source_sha256": "3cea93188e9db5060c9e7a97b4c1c2b1085f204c653c8a0e6c751d487a91f0dc"
-        }
-      },
-      "source": "github",
-      "interest_score": 6,
-      "dedupe_key": "release:Arize-ai/phoenix:arize-phoenix-v22.3.0",
-      "score_reason": "A small but concrete command-line addition for exporting evaluation experiment results.",
-      "source_evidence": {
-        "url": "https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-v22.3.0",
-        "publication_date": "2026-12-09",
-        "raw_date": "2026-12-09T23:14:00Z",
-        "method": "GitHub release API published_at; release is neither draft nor prerelease.",
-        "api_url": "https://api.github.com/repos/Arize-ai/phoenix/releases/tags/arize-phoenix-v22.3.0"
+        "url": "https://langfuse.com/changelog/2026-12-10-trace-evaluations-api-mcp",
+        "publication_date": "2026-12-10",
+        "raw_date": "2026-12-10",
+        "method": "The original changelog page shows the visible label December 10, 2026, and the URL slug carries 2026-12-10. The Langfuse changelog RSS lists Thu, 10 Dec 2026 12:00:00 GMT."
       }
     }
   ],
@@ -171,61 +217,85 @@
       "https://grafana.com/blog/index.xml",
       "https://signoz.io/feed.xml",
       "https://telemetry.dev/blog/rss.xml",
-      "https://grafana.com/blog/human-review-in-agent-observability-new-functionality-for-when-a-judge-isn-t-enough/",
-      "https://www.braintrust.dev/blog/loop-in-slack",
-      "https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-v22.3.0"
+      "https://grafana.com/press/2026/12/10/grafana-labs-introduces-specialized-open-weight-and-decision-models/",
+      "https://grafana.com/blog/introducing-gavel-1/",
+      "https://grafana.com/blog/introducing-grafana-o11y-1-flash/",
+      "https://arize.com/blog/lens-see-how-people-interact-with-your-agent/",
+      "https://www.braintrust.dev/blog/pii-redaction-and-protected-fields",
+      "https://langfuse.com/changelog/2026-12-10-trace-evaluations-api-mcp",
+      "https://www.honeycomb.io/blog/i-dont-care-whose-agent-you-use",
+      "https://www.elastic.co/observability-labs/blog/structured-python-logs-opentelemetry",
+      "https://encore.dev/blog/langfuse-on-encore",
+      "https://www.datadoghq.com/blog/introducing-dogbase/",
+      "https://www.langchain.com/blog/langsmith-managed-agents"
     ],
     "excluded": [
       {
-        "url": "https://github.com/Arize-ai/openinference/releases/tag/%40arizeai/openinference-tanstack-ai%401.0.0",
-        "reason": "Stable release published_at 2026-12-09T18:45:42Z with concrete TanStack AI tracing fixes. Eligible, but the generated infographic exceeded the 300 KB budget at readable quality, and every story needs its own infographic. Not selected for this edition."
+        "url": "https://grafana.com/blog/introducing-grafana-o11y-1-flash/",
+        "reason": "Grafana blog post dated 2026-12-10. It announces an open weight model that helps agents build dashboards, write queries and investigate incidents in Grafana. It is about AI for observability work, not about observing AI systems, and the HN press release story covers the same announcement day."
       },
       {
-        "url": "https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-evals-v4.0.0",
-        "reason": "Stable release published_at 2026-12-09T23:40:51Z. Adds multi-criterion evaluators and removes earlier classification APIs. Narrower evaluator-library change; the Phoenix experiment export was selected for the GitHub tab."
+        "url": "https://www.honeycomb.io/blog/i-dont-care-whose-agent-you-use",
+        "reason": "Honeycomb post, article:published_time 2026-12-10T15:35:37Z. It explains the agent hours consumption model for Honeycomb Goal Agents, which are AI SRE agents. Eligible as a narrower pricing and packaging change; not selected."
       },
       {
-        "url": "https://github.com/braintrustdata/braintrust-sdk-javascript/releases/tag/braintrust%404.1.0",
-        "reason": "Stable release published_at 2026-12-09T14:44:50Z. Mostly support bumps for integrations, plus trace metric naming fixes. Incremental; the Braintrust Loop in Slack post was selected."
+        "url": "https://www.elastic.co/observability-labs/blog/structured-python-logs-opentelemetry",
+        "reason": "Elastic Observability Labs post, datePublished 2026-12-10T10:15:47Z. A tutorial on structured Python logs with OpenTelemetry, with a measurement of Elastic AI Agent tool calls. Eligible as a narrower tutorial; not selected."
       },
       {
-        "url": "https://langfuse.com/changelog/2026-12-09-organization-api-keys-across-projects",
-        "reason": "Official changelog labelled December 9, 2026. Organization API keys across projects is an access and key-management change, with limited tracing detail."
+        "url": "https://encore.dev/blog/langfuse-on-encore",
+        "reason": "Encore blog post, article:published_time 2026-12-10. It describes infrastructure declarations for self-hosting Langfuse. It is about deployment infrastructure, not about tracing or evaluation."
       },
       {
-        "url": "https://www.datadoghq.com/blog/agentic-tracking-plans-product-analytics/",
-        "reason": "Official Datadog post dated 2026-12-09. It covers product-analytics tracking plans, not observability of AI systems."
+        "url": "https://www.datadoghq.com/blog/introducing-dogbase/",
+        "reason": "Datadog post dated 2026-12-10 about a managed analytical database for agents. It is a data infrastructure announcement, not observability of AI systems."
       },
       {
-        "url": "https://www.dynatrace.com/news/blog/documentation-has-a-new-reader-how-we-rebuilt-docs-at-dynatrace/",
-        "reason": "Dynatrace feed item dated Wed, 09 Dec 2026 18:11:57 +0000 about rebuilding documentation. No AI observability angle."
+        "url": "https://www.datadoghq.com/blog/monitor-google-cloud-run-jobs/",
+        "reason": "Datadog feed item dated 2026-12-10 about monitoring Cloud Run jobs. No AI observability angle."
+      },
+      {
+        "url": "https://www.datadoghq.com/blog/pqc-transition/",
+        "reason": "Datadog feed item dated 2026-12-10 about post-quantum cryptography. No AI observability angle."
+      },
+      {
+        "url": "https://www.dynatrace.com/news/blog/post-quantum-cryptography-what-the-new-guidance-means-for-dynatrace/",
+        "reason": "Dynatrace feed item dated Thu, 10 Dec 2026 16:59:08 +0000 about post-quantum cryptography. No AI observability angle."
       },
       {
         "url": "https://www.langchain.com/blog/langsmith-managed-agents",
-        "reason": "RSS lists 2026-12-09T18:13:27+00:00, but the original page datePublished is 2026-12-10T04:45:00.000Z. Excluded because the primary publication date is outside the window."
+        "reason": "The visible byline and the RSS date say December 9, 2026, but JSON-LD datePublished is 2026-12-10T04:45:00.000Z. Conflicting primary publication evidence, so excluded. It is also a platform for building persistent agents, not primarily observability."
       },
       {
-        "url": "https://www.langchain.com/blog/citizen-evaluator-developer",
-        "reason": "datePublished 2026-12-04T16:00:00.000Z, outside the window."
+        "url": "https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-client-v4.0.0",
+        "reason": "Stable release published_at 2026-12-10T00:10:19Z. Python client major release with a breaking evaluator change, a single-span endpoint and prompt tag changes. Eligible for the GitHub tab; not selected for this edition."
       },
       {
-        "url": "https://www.langchain.com/blog/building-persistent-agents",
-        "reason": "datePublished 2026-12-08T16:45:00.000Z, outside the window."
+        "url": "https://github.com/langfuse/langfuse/releases/tag/v4.97.0",
+        "reason": "Stable release published_at 2026-12-10T15:03:32Z. Mixed feature and fix release, including billing text, export row limits and nested cache token pricing. Incremental; not selected."
       },
       {
-        "url": "https://opentelemetry.io/blog/2026/packages-opentelemetry-io/",
-        "reason": "Feed date 2026-12-08T23:18:28+00:00, outside the window."
+        "url": "https://github.com/langfuse/langfuse/releases/tag/v4.96.0",
+        "reason": "Stable release published_at 2026-12-10T10:14:50Z. Large mixed release covering topics, AI Gateway virtual models and OTLP attribute fixes. Incremental relative to the selected Langfuse changelog story; not selected."
       },
       {
-        "url": "https://langfuse.com/blog/2026-12-08-how-to-evaluate-agent-traces",
-        "reason": "Blog slug date is 2026-12-08, outside the window."
+        "url": "https://github.com/Arize-ai/openinference/releases/tag/python-openinference-instrumentation-v0.1.85",
+        "reason": "Stable release published_at 2026-12-10T07:53:16Z with span attribute fixes. The same batch contains about 35 OpenInference instrumentation patch releases published within one minute. Incremental patch releases; not selected."
+      },
+      {
+        "url": "https://github.com/braintrustdata/braintrust-sdk-javascript/releases/tag/braintrust%404.2.0",
+        "reason": "Stable release published_at 2026-12-10T16:56:53Z. Adds TanStack AI tracing, vitest eval support and UUIDv7 root span IDs. Incremental SDK release; not selected."
+      },
+      {
+        "url": "https://signoz.io/blog/best-observability-mcp-server",
+        "reason": "New SigNoz feed URL versus seen.json, but the page datePublished is 2026-12-08, outside the window."
       },
       {
         "url": "https://www.splunk.com/en_us/blog/observability.html",
-        "reason": "Splunk observability blog index returned a shell with no dated article list, and its feeds returned HTTP 403. No dated Splunk item could be confirmed for the window."
+        "reason": "Splunk observability blog index returned a shell with no dated article list. No dated Splunk item could be confirmed for the window."
       }
     ],
-    "note": "Scoped sweep of the supplied HN and GitHub watchlist candidates (15 HN, 18 GitHub) and the configured official news surfaces, plus the Grafana blog feed and the SigNoz feed. The HN candidates were general AI, career, or product posts without an AI observability angle. The SigNoz feed had 289 unique /blog/ links and 0 new URLs versus seen.json. This is not an exhaustive web sweep."
+    "note": "Scoped sweep of the supplied HN candidates (10) and GitHub watchlist candidates (42) and the configured official news surfaces, plus publisher feeds, the Grafana blog feed and the SigNoz feed. The other HN candidates were general AI, product or off-topic posts, or the Encore infrastructure post. The SigNoz feed had 292 unique /blog/ links and 1 new URL versus seen.json, published outside the window. This is not an exhaustive web sweep."
   },
   "name": "Tidy Traces — AI Observability Daily",
   "canonical_url": "https://tidytraces.com/"
