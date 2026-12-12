@@ -1,0 +1,223 @@
+{
+  "date": "2026-12-12",
+  "story_window": "2026-12-11",
+  "dek": "Phoenix online evaluators that score traces as they arrive, an Elastic study of how closely LLM judges match human labels, and a Braintrust recap built from the traces of a long coding agent session.",
+  "research": {
+    "status": "complete",
+    "completed_sources": [
+      "hn",
+      "news",
+      "github"
+    ],
+    "checked_urls": [
+      "https://arize.com/blog/",
+      "https://arize.com/blog/feed/",
+      "https://langfuse.com/blog",
+      "https://langfuse.com/changelog",
+      "https://langfuse.com/changelog/rss.xml",
+      "https://www.langchain.com/blog",
+      "https://www.langchain.com/blog/rss.xml",
+      "https://www.braintrust.dev/blog",
+      "https://www.braintrust.dev/blog/atom",
+      "https://opentelemetry.io/blog/",
+      "https://opentelemetry.io/blog/index.xml",
+      "https://www.elastic.co/observability-labs/blog",
+      "https://www.datadoghq.com/blog/",
+      "https://www.datadoghq.com/blog/index.xml",
+      "https://www.honeycomb.io/blog/",
+      "https://www.honeycomb.io/rss/blog.xml",
+      "https://www.digitalocean.com/blog",
+      "https://www.splunk.com/en_us/blog/observability.html",
+      "https://www.dynatrace.com/news/",
+      "https://www.dynatrace.com/news/feed/",
+      "https://grafana.com/blog/index.xml",
+      "https://signoz.io/feed.xml",
+      "https://telemetry.dev/blog/rss.xml",
+      "https://www.elastic.co/observability-labs/blog/llm-judge-accuracy-human-agreement",
+      "https://www.braintrust.dev/blog/muse-code-wrapped",
+      "https://www.honeycomb.io/blog/building-goal-agents-live-at-reinvent",
+      "https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-v23.0.0",
+      "https://github.com/Arize-ai/phoenix/pull/13989",
+      "https://livekit.com/blog/introducing-agent-evals",
+      "https://community.livekit.io/t/announcing-agent-evals/2739"
+    ],
+    "excluded": [
+      {
+        "url": "https://www.honeycomb.io/blog/building-goal-agents-live-at-reinvent",
+        "reason": "Honeycomb post, article:published_time 2026-12-11T14:00:00Z. It reports a workshop where attendees used Goal Agents, which are AI SRE agents, on a demo system. Eligible as a narrower event report about AI SRE agents; not selected."
+      },
+      {
+        "url": "https://community.livekit.io/t/announcing-agent-evals/2739",
+        "reason": "LiveKit community announcement posted 2026-12-11T08:12:55Z. The primary announcement blog https://livekit.com/blog/introducing-agent-evals has article:published_time 2026-12-10T16:00:00Z, outside the window. The community post points to that blog."
+      },
+      {
+        "url": "https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-client-v5.0.0",
+        "reason": "Stable release published_at 2026-12-11T22:10:50Z. It carries the same online project evals change as the selected Phoenix server release, plus client fixes. Same event; not repeated."
+      },
+      {
+        "url": "https://github.com/langfuse/langfuse/releases/tag/v4.98.0",
+        "reason": "Stable release published_at 2026-12-11T21:49:19Z. Mixed release of onboarding text, plan-lock banners, dashboard fixes and alert options. Incremental; not selected."
+      },
+      {
+        "url": "https://github.com/Arize-ai/openinference/releases/tag/python-openinference-instrumentation-v0.1.86",
+        "reason": "Stable release published_at 2026-12-11T03:10:54Z. The same batch contains about 36 OpenInference instrumentation releases published within one minute. Incremental patch releases; not selected."
+      },
+      {
+        "url": "https://www.digitalocean.com/blog/patching-kubernetes-without-release",
+        "reason": "DigitalOcean blog post dated December 11, 2026 about patching Kubernetes before a CVE disclosure. No AI observability angle."
+      },
+      {
+        "url": "https://www.datadoghq.com/blog/observability-pipelines-crowdstrike-fdr/",
+        "reason": "Datadog feed item dated Fri, 11 Dec 2026 about routing CrowdStrike data to a SIEM. No AI observability angle."
+      },
+      {
+        "url": "https://grafana.com/blog/jp-panasonic-connect-selects-grafana-cloud-as-the-unified-observability-platform/",
+        "reason": "Grafana blog feed item dated Fri, 11 Dec 2026, a Japanese customer story about Grafana Cloud. No AI observability angle."
+      },
+      {
+        "url": "https://www.splunk.com/en_us/blog/observability.html",
+        "reason": "Splunk observability blog index returned a shell with no dated article list. No dated Splunk item could be confirmed for the window."
+      }
+    ],
+    "note": "Scoped sweep of the supplied HN candidates (17) and GitHub watchlist candidates (39) and the configured official news surfaces, plus publisher feeds, the Grafana blog feed, the SigNoz feed and targeted web searches. All 17 HN candidates were general AI, model training, coding or off-topic posts. The SigNoz feed had 292 unique /blog/ links and 0 new URLs versus seen.json. This is not an exhaustive web sweep."
+  },
+  "stories": [
+    {
+      "title": "Evaluate traces in Phoenix as they arrive",
+      "publisher": "Arize Phoenix",
+      "url": "https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-v23.0.0",
+      "published": "2026-12-11",
+      "source": "github",
+      "category_key": "evals",
+      "summary": "Phoenix adds online evaluators that score incoming spans, traces, or sessions. Each project gets an Evaluators tab, and the release includes breaking changes for upgrades.",
+      "body": [
+        "Arize Phoenix is an open-source observability and evaluation platform that records traces from LLM applications and agents. A trace is a record of the steps in one request. A span is a record of one operation within a trace.",
+        "The release notes say that Phoenix can now evaluate traces as they arrive.",
+        "First, a team opens the Evaluators tab of a project. Then it adds an LLM evaluator, a code evaluator, or a decision evaluator. A decision is a saved question with fixed answer options that a decision model answers. Then Phoenix runs those evaluators on incoming spans, traces, or sessions. Each evaluator has a filter, a sampling rate, and a wait time before it runs. Charts show the status, backlog, and cost of each evaluator. Nothing runs until a team adds an evaluator and switches it on, and it works only on data that arrives after that.",
+        "This release has breaking changes. On PostgreSQL, two of the database migrations block writes to the annotation, trace, and session tables while they run. The block lasts longer when those tables are larger. The notes say to plan a maintenance window for a large database. Online evaluators run on the server and call models with keys that the server holds. Sampling and filters control how much they spend."
+      ],
+      "format": "full",
+      "image": "/edition-images/2026-12-12/phoenix-online-project-evals.webp",
+      "image_width": 1152,
+      "image_height": 864,
+      "image_provenance": {
+        "kind": "generated-editorial",
+        "generator": "built-in-imagegen",
+        "prompt": "Newspaper infographic, landscape 4:3, warm cream newsprint background, dark ink, restrained orange and blue accents, flat simple line art. Very little text, only the exact labels listed below, spelled exactly. Layout: a large title at the top. Below it, a horizontal flow from left to right joined by plain arrows: on the left a vertical stack of three plain horizontal bars; next a funnel shape; next a box with a checklist icon; next three stacked result cards each with a small check mark. Under the checklist box, a small row of three toggle switches. Exact text, verbatim: title 'Evaluate traces as they arrive'; stack label 'Incoming traces'; funnel label 'Filter and sample'; checklist box label 'Online evaluator'; result cards label 'Evaluation results'. Do not add any other words, sentences, captions, footer band, numbers, percentages, logos or watermark. Leave the bars and cards as plain shapes without words.",
+        "based_on": [
+          "https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-v23.0.0"
+        ],
+        "reviewed": true,
+        "sha256": "dfed23146dc5275c0727923cfd0f36e39bd7809ec0a94c083d91f9945158b9d3",
+        "optimization": {
+          "format": "webp",
+          "quality": 82,
+          "max_width": 1440,
+          "source_sha256": "97a66f1ce1ba89dfec62652026723e60d3e7e2090ac0c3479c4039dd0b70f53e"
+        }
+      },
+      "takeaway": "Teams that self-host Phoenix can try online evaluators on new traces after they upgrade. They should plan a maintenance window first, because the upgrade can block writes on a large PostgreSQL database.",
+      "dedupe_key": "release:Arize-ai/phoenix:arize-phoenix-v23.0.0",
+      "interest_score": 8,
+      "score_reason": "A primary-source major release that adds online evaluation of incoming traces, with breaking changes and operator upgrade notes.",
+      "source_evidence": {
+        "url": "https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-v23.0.0",
+        "publication_date": "2026-12-11",
+        "raw_date": "2026-12-11T22:00:05Z",
+        "method": "GitHub API release published_at is 2026-12-11T22:00:05Z, and the release is neither a draft nor a prerelease. The feature details come from the linked pull request for online project evals."
+      }
+    },
+    {
+      "title": "Measure how closely LLM judges agree with human labels",
+      "publisher": "Elastic",
+      "url": "https://www.elastic.co/observability-labs/blog/llm-judge-accuracy-human-agreement",
+      "published": "2026-12-11",
+      "source": "news",
+      "category_key": "evals",
+      "summary": "Elastic compared 30 LLM judges with 3,301 human-labeled cases. The judges handled clear verdicts well, but they rarely kept a tie, and the prompt template changed accuracy.",
+      "body": [
+        "An LLM judge is a language model that scores or labels the output of another model. Elastic nightshift AI SRE is a set of Elastic AI agents that detect and investigate issues across a system.",
+        "The post says that LLM judges make subjective evaluation scalable, but they are not the same as human judgment. If a judge misunderstands the criteria, the error can stay hidden in the score.",
+        "Elastic tested 30 judge models against 3,301 human-labeled cases from two public datasets. First, Elastic ranked the models by balanced macro accuracy, which gives equal weight to each expected label and to each task. The best model agreed with the human label 69.3% of the time, and no tested model did better. Then Elastic also looked at reliability, latency, and cost. The model that it selected as the initial default judge reached 69.2%, at about 40% of the cost per result of the top-scoring model.",
+        "The judges did better when the expected answer was a clear category, such as yes or no. Balanced accuracy on a five-level coherence score was about 34%. About 79% of the comparisons that humans labeled as a tie became a preference for one side. Factuality accuracy varied by 40.5 percentage points across prompt templates.",
+        "Elastic recommends deterministic checks when a property can be checked exactly, clear label definitions, and validation of the complete evaluator configuration."
+      ],
+      "format": "full",
+      "image": "/edition-images/2026-12-12/elastic-llm-judge-human-agreement.webp",
+      "image_width": 1152,
+      "image_height": 864,
+      "image_provenance": {
+        "kind": "generated-editorial",
+        "generator": "built-in-imagegen",
+        "prompt": "Newspaper infographic, landscape 4:3, warm cream newsprint background, dark ink, restrained teal and amber accents, flat simple line art. Very little text, only the exact labels listed below, spelled exactly, and each label appears only once. Layout: a large title at the top. In the middle, a judge figure icon at a desk with a gavel. To its left, two speech bubbles side by side with a small equals sign between them that has a question mark. To its right, a two-column grid of small squares like a confusion matrix, with some squares shaded. Below, three small icons in a row: a check box with a tick, a document with lines, and a magnifying glass. Exact text, verbatim: title 'How well do LLM judges match humans?'; left label 'Two answers, a tie'; middle label 'LLM judge'; right label 'Compare with human labels'; bottom labels 'Clear verdicts', 'Graded scores', 'Ties'. Do not add any other words, numbers, percentages, captions, footer band, logos or watermark.",
+        "based_on": [
+          "https://www.elastic.co/observability-labs/blog/llm-judge-accuracy-human-agreement"
+        ],
+        "reviewed": true,
+        "sha256": "efc377f8b8c842d1aa016e0b1a8c3951acba1506cd9e83537d6feb34c7631676",
+        "optimization": {
+          "format": "webp",
+          "quality": 82,
+          "max_width": 1440,
+          "source_sha256": "a00ebf4b03ed6fb08652e7a44cfda6aef3d3b96a54a1deea704c04d63792619c"
+        }
+      },
+      "takeaway": "Teams that use LLM judges to score agent output can compare their judge with human-labeled cases from their own tasks. They should check tie cases and prompt wording, because the study found weak agreement on both.",
+      "dedupe_key": "article:elastic.co/observability-labs/blog/llm-judge-accuracy-human-agreement",
+      "interest_score": 8,
+      "score_reason": "A primary-source evaluation study that measures LLM judge agreement with human labels and gives practices for judge-based evals.",
+      "source_evidence": {
+        "url": "https://www.elastic.co/observability-labs/blog/llm-judge-accuracy-human-agreement",
+        "publication_date": "2026-12-11",
+        "raw_date": "2026-12-11T16:15:00.000Z",
+        "method": "Original article JSON-LD datePublished is 2026-12-11T16:15:00.000Z, and the Elastic Observability Labs blog index shows the visible label December 11, 2026."
+      }
+    },
+    {
+      "title": "Review a long coding agent session from its traces",
+      "publisher": "Braintrust",
+      "url": "https://www.braintrust.dev/blog/muse-code-wrapped",
+      "published": "2026-12-11",
+      "source": "news",
+      "category_key": "observability",
+      "summary": "A Braintrust engineer traced a weekend coding session with Muse Code and built a recap from the traces. The traces showed the cost of short prompts and the causes of wrong rendering results.",
+      "body": [
+        "Braintrust is an AI observability and evaluation platform that records traces of agent work, including messages, model calls, tool calls, and permission prompts.",
+        "The post asks what a coding agent does when a person is not looking. The author built a recap of a weekend session with Muse Code, a coding agent. The author used the Braintrust Muse Code integration to trace every message, model call, tool call, and permission prompt.",
+        "First, the integration records the session. Then the recap summarizes the work. The project used two Muse Code sessions and 43 turns. Muse read 120 million prompt tokens, and 96% came from cache. Twice, the history reached about 388,000 tokens, and Muse summarized it to free up room.",
+        "Because every turn was traced, the author could line up each request with the work of the agent. Eight short messages asked the agent to keep going. Each led to a median of 15 model calls and 6 minutes of work, almost twice the work of regular feedback. The post says that these patterns come from a small sample of one person and 43 messages.",
+        "The traces also showed why some rendering results were wrong. For example, the agent requested a tone mapping mode that the app could not support, so a cream fur color looked too white. The author says that vague prompts slowed the project more than the rendering problems."
+      ],
+      "format": "full",
+      "image": "/edition-images/2026-12-12/braintrust-muse-code-session-traces.webp",
+      "image_width": 1152,
+      "image_height": 864,
+      "image_provenance": {
+        "kind": "generated-editorial",
+        "generator": "built-in-imagegen",
+        "prompt": "Newspaper infographic, landscape 4:3, warm cream newsprint background, dark ink, restrained purple and green accents, flat simple line art. Very little text, only the exact labels listed below, spelled exactly. Layout: a large title at the top. Left: a laptop with a small robot icon beside it. From the laptop, arrows go right into a tall vertical timeline in the middle made of many small dots and short bars stacked top to bottom, like a recorded session. From the timeline, arrows go right to three stacked panels: a bar chart of tool use, a line going up then down for context size, and a speech bubble. Exact text, verbatim: title 'Look back at a long coding session'; laptop label 'Coding agent session'; timeline label 'Traced turns'; top panel label 'Tool calls'; middle panel label 'Context size'; bottom panel label 'Your messages'. Do not add any other words, numbers, captions, footer band, logos or watermark.",
+        "based_on": [
+          "https://www.braintrust.dev/blog/muse-code-wrapped"
+        ],
+        "reviewed": true,
+        "sha256": "5de8959841faa0df573c2fa184bd566de6b7bf3d12ee7dd86ce098ca9b942c64",
+        "optimization": {
+          "format": "webp",
+          "quality": 82,
+          "max_width": 1440,
+          "source_sha256": "ce53760fba527a3922997207ebd234886d98ca0a8b4d30e8021c6e7be8f17dde"
+        }
+      },
+      "takeaway": "Engineers who leave a coding agent to work for hours can trace the session and review the turns later. The post suggests one change per turn and a way for the agent to check its own visual changes.",
+      "dedupe_key": "article:braintrust.dev/blog/muse-code-wrapped",
+      "interest_score": 7,
+      "score_reason": "A primary-source case study that uses traces of a long coding agent session to explain prompting patterns and debugging, with a small sample.",
+      "source_evidence": {
+        "url": "https://www.braintrust.dev/blog/muse-code-wrapped",
+        "publication_date": "2026-12-11",
+        "raw_date": "2026-12-11",
+        "method": "Original article meta article:published_time and JSON-LD datePublished both read 11 December 2026, the visible label reads 11 December 2026, and the Braintrust blog Atom feed lists Fri, 11 Dec 2026."
+      }
+    }
+  ]
+}

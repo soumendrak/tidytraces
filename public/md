@@ -1,77 +1,67 @@
-# AI Observability Daily — 2026-12-11
+# AI Observability Daily — 2026-12-12
 
 By Soumendra Kumar Sahoo
 
 Canonical: https://tidytraces.com/
-Coverage window: 2026-12-10
+Coverage window: 2026-12-11
 
-## Judge whether an AI agent did what the user asked
+## Evaluate traces in Phoenix as they arrive
 
-Source: Grafana Labs — https://grafana.com/press/2026/12/10/grafana-labs-introduces-specialized-open-weight-and-decision-models/
-Published: 2026-12-10
-Channel: hn
+Source: Arize Phoenix — https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-v23.0.0
+Published: 2026-12-11
+Channel: github
 
-Grafana Agent Observability is a Grafana Cloud product that tracks what AI agents do in production. It records conversations, tool calls, traces, token use, latency, and cost. A trace is a record of the steps in one request.
+Arize Phoenix is an open-source observability and evaluation platform that records traces from LLM applications and agents. A trace is a record of the steps in one request. A span is a record of one operation within a trace.
 
-The announcement describes a quiet failure. An AI agent can give a bad answer and still run without an error. No team can read every conversation. Before this release, Grafana used a third-party model behind an API to grade sessions. That path sends conversations to an outside provider, and some teams cannot do this.
+The release notes say that Phoenix can now evaluate traces as they arrive.
 
-Gavel-1 is a family of decision models. First, the model reads an agent session and the question of whether the agent did what the user asked. Then it reports how likely each result is: fail, partial, or pass. Finally, the team can use those scores to choose which conversations go to a person. The largest model is in private preview in Grafana Cloud. The two smaller models have open weights, so a team can run them on its own infrastructure.
+First, a team opens the Evaluators tab of a project. Then it adds an LLM evaluator, a code evaluator, or a decision evaluator. A decision is a saved question with fixed answer options that a decision model answers. Then Phoenix runs those evaluators on incoming spans, traces, or sessions. Each evaluator has a filter, a sampling rate, and a wait time before it runs. Charts show the status, backlog, and cost of each evaluator. Nothing runs until a team adds an evaluator and switches it on, and it works only on data that arrives after that.
 
-Grafana says that Gavel-1 scores higher than the previous grading model on its internal benchmark, at a lower cost. These figures are claims by Grafana. The related Grafana blog post also says that the smallest model is not yet reliable as a pass or fail decision model.
+This release has breaking changes. On PostgreSQL, two of the database migrations block writes to the annotation, trace, and session tables while they run. The block lasts longer when those tables are larger. The notes say to plan a maintenance window for a large database. Online evaluators run on the server and call models with keys that the server holds. Sampling and filters control how much they spend.
 
-Why it matters: Teams that grade production agent conversations can test Gavel-1 Flash on sessions that they already labeled. They should check the smallest model carefully, because Grafana says that it is not yet reliable.
+Why it matters: Teams that self-host Phoenix can try online evaluators on new traces after they upgrade. They should plan a maintenance window first, because the upgrade can block writes on a large PostgreSQL database.
 
-![Judge whether an AI agent did what the user asked](/edition-images/2026-12-11/grafana-gavel-decision-model.webp)
+![Evaluate traces in Phoenix as they arrive](/edition-images/2026-12-12/phoenix-online-project-evals.webp)
 
-## See what people ask an AI agent to do
+## Measure how closely LLM judges agree with human labels
 
-Source: Arize AI — https://arize.com/blog/lens-see-how-people-interact-with-your-agent/
-Published: 2026-12-10
+Source: Elastic — https://www.elastic.co/observability-labs/blog/llm-judge-accuracy-human-agreement
+Published: 2026-12-11
 Channel: news
 
-Arize AX is an AI engineering platform that traces and evaluates agent runs. Product teams often ask what people use an agent for, which uses are growing, and what people want that the agent does not do yet.
+An LLM judge is a language model that scores or labels the output of another model. Elastic nightshift AI SRE is a set of Elastic AI agents that detect and investigate issues across a system.
 
-The post says that those teams had to run a one-off script, build a spreadsheet, or combine separate tools. The answer went stale the next time the product shipped.
+The post says that LLM judges make subjective evaluation scalable, but they are not the same as human judgment. If a judge misunderstands the criteria, the error can stay hidden in the score.
 
-Lens is a new managed agent in Arize AX. First, a team turns it on for a project. Then Lens reads the production sessions and finds categories in that traffic. An agent maintains the list of categories. By default, every three hours it reads a sample of recent sessions and updates the list. It can add a category when traffic does not fit, or widen an existing category when sessions almost fit. A small model labels every session with the category whose description fits, or marks it Unclassified. The unclassified sessions go back to the category agent, which decides whether they form a new category.
+Elastic tested 30 judge models against 3,301 human-labeled cases from two public datasets. First, Elastic ranked the models by balanced macro accuracy, which gives equal weight to each expected label and to each task. The best model agreed with the human label 69.3% of the time, and no tested model did better. Then Elastic also looked at reliability, latency, and cost. The model that it selected as the initial default judge reached 69.2%, at about 40% of the cost per result of the top-scoring model.
 
-Each session carries its Lens category. A team can filter sessions and traces by that category together with other filters, such as a failed evaluation. A new kind of request gets its own category. Lens is available for accounts with managed agents. The first discovery run can take a few hours.
+The judges did better when the expected answer was a clear category, such as yes or no. Balanced accuracy on a five-level coherence score was about 34%. About 79% of the comparisons that humans labeled as a tie became a preference for one side. Factuality accuracy varied by 40.5 percentage points across prompt templates.
 
-Why it matters: Product and engineering teams that want to know how people use an agent can use Lens categories to compare usage with failed evaluations. They should note that the first discovery run can take a few hours.
+Elastic recommends deterministic checks when a property can be checked exactly, clear label definitions, and validation of the complete evaluator configuration.
 
-![See what people ask an AI agent to do](/edition-images/2026-12-11/arize-lens-session-categories.webp)
+Why it matters: Teams that use LLM judges to score agent output can compare their judge with human-labeled cases from their own tasks. They should check tie cases and prompt wording, because the study found weak agreement on both.
 
-## Control which sensitive values stay visible in traces and logs
+![Measure how closely LLM judges agree with human labels](/edition-images/2026-12-12/elastic-llm-judge-human-agreement.webp)
 
-Source: Braintrust — https://www.braintrust.dev/blog/pii-redaction-and-protected-fields
-Published: 2026-12-10
+## Review a long coding agent session from its traces
+
+Source: Braintrust — https://www.braintrust.dev/blog/muse-code-wrapped
+Published: 2026-12-11
 Channel: news
 
-Braintrust is an AI observability and evaluation platform that records traces and logs of agent work. Production traces can contain customer messages, tool results, and account details in one request. Some of that data helps debugging and evaluation. Some of it is sensitive for security and compliance.
+Braintrust is an AI observability and evaluation platform that records traces of agent work, including messages, model calls, tool calls, and permission prompts.
 
-PII redaction and protected fields are now in public preview. PII means personally identifiable information, such as a customer address.
+The post asks what a coding agent does when a person is not looking. The author built a recap of a weekend session with Muse Code, a coding agent. The author used the Braintrust Muse Code integration to trace every message, model call, tool call, and permission prompt.
 
-First, ingestion-time redaction replaces or hashes detected values before Braintrust stores new logs. The team chooses which fields to scan and which types of information to redact. A repeatable hash gives the same identifier for the same value, so the team can match it across traces. These rules apply to new project logs, including logs sent through the SDK. They do not alter existing logs, cover data written directly to datasets or experiments, or scan attachment contents.
+First, the integration records the session. Then the recap summarizes the work. The project used two Muse Code sessions and 43 turns. Muse read 120 million prompt tokens, and 96% came from cache. Twice, the history reached about 388,000 tokens, and Muse summarized it to free up room.
 
-Then, read-time redaction can keep the original value in storage and hide it from members or groups who do not need to see it. Finally, protected fields can hide a top-level or nested field from specific members or groups. Braintrust still stores the field, but it blocks queries that could reveal it. Both redaction types are available on the Pro and Enterprise plans at no additional charge during public preview. Protected fields are available on Enterprise only.
+Because every turn was traced, the author could line up each request with the work of the agent. Eight short messages asked the agent to keep going. Each led to a median of 15 model calls and 6 minutes of work, almost twice the work of regular feedback. The post says that these patterns come from a small sample of one person and 43 messages.
 
-Why it matters: Teams that store customer data in agent traces can review the new redaction rules before they give more people access to logs. They should note that the rules apply to new project logs only, and that protected fields need the Enterprise plan.
+The traces also showed why some rendering results were wrong. For example, the agent requested a tone mapping mode that the app could not support, so a cream fur color looked too white. The author says that vague prompts slowed the project more than the rendering problems.
 
-![Control which sensitive values stay visible in traces and logs](/edition-images/2026-12-11/braintrust-pii-redaction.webp)
+Why it matters: Engineers who leave a coding agent to work for hours can trace the session and review the turns later. The post suggests one change per turn and a way for the agent to check its own visual changes.
 
-## Set up trace evaluation rules from code or a coding agent
-
-Source: Langfuse — https://langfuse.com/changelog/2026-12-10-trace-evaluations-api-mcp
-Published: 2026-12-10
-Channel: news
-
-Langfuse is an open-source platform for AI observability and evaluation. It records traces of LLM applications and agents. A trace is a record of the steps in one request. A trace evaluation judges a whole trace, including the messages of that trace.
-
-The changelog says that teams can now create and manage trace evaluation rules from code or from a coding agent. First, a team creates an evaluation rule with the target set to trace. Then it maps the variables of the evaluator to the messages of the trace. The team can use the Public API or the Langfuse MCP server. MCP is a protocol that lets an agent call tools. The team can keep the rules in version control, create them from a deployment pipeline, and copy them across projects. Through MCP, a coding agent can create a trace rule and test the evaluator on a trace.
-
-Why it matters: Teams that manage evaluation rules in code can keep trace evaluation rules in version control and create them from a deployment pipeline.
-
-![Set up trace evaluation rules from code or a coding agent](/edition-images/2026-12-11/langfuse-trace-evaluations-api-mcp.webp)
+![Review a long coding agent session from its traces](/edition-images/2026-12-12/braintrust-muse-code-session-traces.webp)
 
 ---
 
