@@ -1,67 +1,27 @@
-# AI Observability Daily — 2026-12-12
+# AI Observability Daily — 2026-12-13
 
 By Soumendra Kumar Sahoo
 
 Canonical: https://tidytraces.com/
-Coverage window: 2026-12-11
+Coverage window: 2026-12-12
 
-## Evaluate traces in Phoenix as they arrive
+## Route agent requests by difficulty to cut cost
 
-Source: Arize Phoenix — https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-v23.0.0
-Published: 2026-12-11
-Channel: github
-
-Arize Phoenix is an open-source observability and evaluation platform that records traces from LLM applications and agents. A trace is a record of the steps in one request. A span is a record of one operation within a trace.
-
-The release notes say that Phoenix can now evaluate traces as they arrive.
-
-First, a team opens the Evaluators tab of a project. Then it adds an LLM evaluator, a code evaluator, or a decision evaluator. A decision is a saved question with fixed answer options that a decision model answers. Then Phoenix runs those evaluators on incoming spans, traces, or sessions. Each evaluator has a filter, a sampling rate, and a wait time before it runs. Charts show the status, backlog, and cost of each evaluator. Nothing runs until a team adds an evaluator and switches it on, and it works only on data that arrives after that.
-
-This release has breaking changes. On PostgreSQL, two of the database migrations block writes to the annotation, trace, and session tables while they run. The block lasts longer when those tables are larger. The notes say to plan a maintenance window for a large database. Online evaluators run on the server and call models with keys that the server holds. Sampling and filters control how much they spend.
-
-Why it matters: Teams that self-host Phoenix can try online evaluators on new traces after they upgrade. They should plan a maintenance window first, because the upgrade can block writes on a large PostgreSQL database.
-
-![Evaluate traces in Phoenix as they arrive](/edition-images/2026-12-12/phoenix-online-project-evals.webp)
-
-## Measure how closely LLM judges agree with human labels
-
-Source: Elastic — https://www.elastic.co/observability-labs/blog/llm-judge-accuracy-human-agreement
-Published: 2026-12-11
+Source: LangChain — https://www.langchain.com/blog/second-frontier-of-intelligence
+Published: 2026-12-12
 Channel: news
 
-An LLM judge is a language model that scores or labels the output of another model. Elastic nightshift AI SRE is a set of Elastic AI agents that detect and investigate issues across a system.
+LangSmith is an agent engineering platform from LangChain that records traces and runs evals. A trace records the steps that an AI agent takes, and an eval scores those steps. Robin is an internal general-purpose agent at LangChain.
 
-The post says that LLM judges make subjective evaluation scalable, but they are not the same as human judgment. If a judge misunderstands the criteria, the error can stay hidden in the score.
+The post says that most users sent every Robin request to a strong and expensive frontier model. The team wanted to know whether a cheaper model could do much of this work.
 
-Elastic tested 30 judge models against 3,301 human-labeled cases from two public datasets. First, Elastic ranked the models by balanced macro accuracy, which gives equal weight to each expected label and to each task. The best model agreed with the human label 69.3% of the time, and no tested model did better. Then Elastic also looked at reliability, latency, and cost. The model that it selected as the initial default judge reached 69.2%, at about 40% of the cost per result of the top-scoring model.
+First, the team studied the Robin traces to see what people asked for. Then it added online evals that score each thread for task completion and user friction. User friction measures how much users had to correct Robin. The team split live traffic between a cheaper model and a stronger model, and the evals showed no significant difference across all threads. The team then divided past threads by request type. On open-ended requests, such as investigating a bug, the stronger model needed less correction. On well-specified requests, it showed no advantage and cost much more.
 
-The judges did better when the expected answer was a clear category, such as yes or no. Balanced accuracy on a five-level coherence score was about 34%. About 79% of the comparisons that humans labeled as a tie became a preference for one side. Factuality accuracy varied by 40.5 percentage points across prompt templates.
+The team built a router that reads the first message of each thread. It sends open-ended requests to the stronger model and well-defined requests to the cheaper model. For example, "figure out why signups dipped last week" is open-ended. On live traffic, the router cut the average cost per thread by 42 percent, from $1.94 to $1.13. The post says that its evals do not yet measure everything, such as code quality.
 
-Elastic recommends deterministic checks when a property can be checked exactly, clear label definitions, and validation of the complete evaluator configuration.
+Why it matters: Teams that run agents on expensive models can score task completion and user friction on their own traces. Then they can test whether a cheaper model is enough for well-specified requests before they route traffic.
 
-Why it matters: Teams that use LLM judges to score agent output can compare their judge with human-labeled cases from their own tasks. They should check tie cases and prompt wording, because the study found weak agreement on both.
-
-![Measure how closely LLM judges agree with human labels](/edition-images/2026-12-12/elastic-llm-judge-human-agreement.webp)
-
-## Review a long coding agent session from its traces
-
-Source: Braintrust — https://www.braintrust.dev/blog/muse-code-wrapped
-Published: 2026-12-11
-Channel: news
-
-Braintrust is an AI observability and evaluation platform that records traces of agent work, including messages, model calls, tool calls, and permission prompts.
-
-The post asks what a coding agent does when a person is not looking. The author built a recap of a weekend session with Muse Code, a coding agent. The author used the Braintrust Muse Code integration to trace every message, model call, tool call, and permission prompt.
-
-First, the integration records the session. Then the recap summarizes the work. The project used two Muse Code sessions and 43 turns. Muse read 120 million prompt tokens, and 96% came from cache. Twice, the history reached about 388,000 tokens, and Muse summarized it to free up room.
-
-Because every turn was traced, the author could line up each request with the work of the agent. Eight short messages asked the agent to keep going. Each led to a median of 15 model calls and 6 minutes of work, almost twice the work of regular feedback. The post says that these patterns come from a small sample of one person and 43 messages.
-
-The traces also showed why some rendering results were wrong. For example, the agent requested a tone mapping mode that the app could not support, so a cream fur color looked too white. The author says that vague prompts slowed the project more than the rendering problems.
-
-Why it matters: Engineers who leave a coding agent to work for hours can trace the session and review the turns later. The post suggests one change per turn and a way for the agent to check its own visual changes.
-
-![Review a long coding agent session from its traces](/edition-images/2026-12-12/braintrust-muse-code-session-traces.webp)
+![Route agent requests by difficulty to cut cost](/edition-images/2026-12-13/langsmith-route-requests-by-difficulty.webp)
 
 ---
 

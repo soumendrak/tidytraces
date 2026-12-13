@@ -1,0 +1,141 @@
+{
+  "date": "2026-12-13",
+  "story_window": "2026-12-12",
+  "dek": "A LangChain account of how traces and online evals on its internal agent Robin supported a router that sends open-ended requests to a stronger model and cut average cost per thread.",
+  "research": {
+    "status": "complete",
+    "completed_sources": [
+      "hn",
+      "news",
+      "github"
+    ],
+    "checked_urls": [
+      "https://arize.com/blog/",
+      "https://arize.com/blog/feed/",
+      "https://langfuse.com/blog",
+      "https://langfuse.com/changelog/rss.xml",
+      "https://www.langchain.com/blog",
+      "https://www.langchain.com/blog/rss.xml",
+      "https://www.braintrust.dev/blog",
+      "https://www.braintrust.dev/blog/atom",
+      "https://opentelemetry.io/blog/index.xml",
+      "https://www.elastic.co/observability-labs/blog",
+      "https://www.datadoghq.com/blog/index.xml",
+      "https://www.honeycomb.io/blog/",
+      "https://www.honeycomb.io/rss/blog.xml",
+      "https://www.digitalocean.com/blog",
+      "https://www.splunk.com/en_us/blog/observability.html",
+      "https://www.dynatrace.com/news/feed/",
+      "https://grafana.com/blog/index.xml",
+      "https://signoz.io/feed.xml",
+      "https://telemetry.dev/blog/rss.xml",
+      "https://livekit.com/blog",
+      "https://www.comet.com/site/blog/",
+      "https://www.patronus.ai/blog",
+      "https://www.helicone.ai/blog",
+      "https://www.langchain.com/blog/second-frontier-of-intelligence",
+      "https://www.langchain.com/blog/evaluation-of-agentic-products-powered-by-langsmith-at-expedia-group",
+      "https://www.langchain.com/blog/december-2026-langchain-newsletter",
+      "https://opsllama.ai/news/local-models-down-to-8gb-gpus-and-grafana-o11y-1-flash/",
+      "https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-evals-v5.0.0"
+    ],
+    "excluded": [
+      {
+        "url": "https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-evals-v5.0.0",
+        "reason": "Stable release published_at 2026-12-12T10:47:19Z. It carries the online project evals change (#13989) that the 2026-12-12 edition covered from the Phoenix server release. Same event; not repeated."
+      },
+      {
+        "url": "https://www.langchain.com/blog/evaluation-of-agentic-products-powered-by-langsmith-at-expedia-group",
+        "reason": "The RSS pubDate is 2026-12-12T22:31:59Z, but the original page JSON-LD gives datePublished 2026-12-11T21:49:00.000Z and dateModified 2026-12-12T22:31:59.720Z. Original publication is outside the window."
+      },
+      {
+        "url": "https://www.langchain.com/blog/december-2026-langchain-newsletter",
+        "reason": "The RSS pubDate is 2026-12-12T00:51:39Z, but the original page JSON-LD gives datePublished 2026-12-10T16:00:00.000Z. Outside the window."
+      },
+      {
+        "url": "https://www.langchain.com/blog/november-2026-langchain-newsletter",
+        "reason": "The RSS pubDate is 2026-12-12T00:42:46Z. The page shows November 13, 2026, and it is a company newsletter. Outside the window."
+      },
+      {
+        "url": "https://opsllama.ai/news/local-models-down-to-8gb-gpus-and-grafana-o11y-1-flash/",
+        "reason": "Found through HN submission 50870965 on 2026-12-12. The original page gives article:published_time 2026-12-11, outside the window."
+      },
+      {
+        "url": "https://news.ycombinator.com/item?id=50866433",
+        "reason": "Show HN about a private email drafting aid in the browser. Not about AI observability."
+      },
+      {
+        "url": "https://news.ycombinator.com/item?id=50869595",
+        "reason": "Ask HN about ChatGPT MCP, plugins and apps. Not about AI observability."
+      },
+      {
+        "url": "https://news.ycombinator.com/item?id=50869496",
+        "reason": "News about a Duolingo investor lawsuit. Not about AI observability."
+      },
+      {
+        "url": "https://news.ycombinator.com/item?id=50867372",
+        "reason": "Ask HN opinion thread. Not about AI observability."
+      },
+      {
+        "url": "https://news.ycombinator.com/item?id=50865902",
+        "reason": "Show HN about virtual peripherals for agents. Not about AI observability."
+      },
+      {
+        "url": "https://news.ycombinator.com/item?id=50864973",
+        "reason": "Tell HN career thread. Not about AI observability."
+      },
+      {
+        "url": "https://news.ycombinator.com/item?id=50863054",
+        "reason": "Show HN about a strategy game. Not about AI observability."
+      }
+    ],
+    "note": "Scoped sweep; no claim of exhaustive coverage. The SigNoz feed had no new /blog/ links."
+  },
+  "stories": [
+    {
+      "title": "Route agent requests by difficulty to cut cost",
+      "publisher": "LangChain",
+      "url": "https://www.langchain.com/blog/second-frontier-of-intelligence",
+      "published": "2026-12-12",
+      "source": "news",
+      "category_key": "evals",
+      "summary": "LangChain recorded its internal agent Robin in LangSmith traces and scored each thread with online evals. A router that sends open-ended requests to a stronger model cut the average cost per thread by 42 percent.",
+      "body": [
+        "LangSmith is an agent engineering platform from LangChain that records traces and runs evals. A trace records the steps that an AI agent takes, and an eval scores those steps. Robin is an internal general-purpose agent at LangChain.",
+        "The post says that most users sent every Robin request to a strong and expensive frontier model. The team wanted to know whether a cheaper model could do much of this work.",
+        "First, the team studied the Robin traces to see what people asked for. Then it added online evals that score each thread for task completion and user friction. User friction measures how much users had to correct Robin. The team split live traffic between a cheaper model and a stronger model, and the evals showed no significant difference across all threads. The team then divided past threads by request type. On open-ended requests, such as investigating a bug, the stronger model needed less correction. On well-specified requests, it showed no advantage and cost much more.",
+        "The team built a router that reads the first message of each thread. It sends open-ended requests to the stronger model and well-defined requests to the cheaper model. For example, \"figure out why signups dipped last week\" is open-ended. On live traffic, the router cut the average cost per thread by 42 percent, from $1.94 to $1.13. The post says that its evals do not yet measure everything, such as code quality."
+      ],
+      "format": "full",
+      "image": "/edition-images/2026-12-13/langsmith-route-requests-by-difficulty.webp",
+      "takeaway": "Teams that run agents on expensive models can score task completion and user friction on their own traces. Then they can test whether a cheaper model is enough for well-specified requests before they route traffic.",
+      "dedupe_key": "article:www.langchain.com/blog/second-frontier-of-intelligence",
+      "interest_score": 8,
+      "score_reason": "A primary-source account that uses production traces and online evals to compare models and route requests, with measured cost and quality results and a stated limit of the evals.",
+      "source_evidence": {
+        "url": "https://www.langchain.com/blog/second-frontier-of-intelligence",
+        "publication_date": "2026-12-12",
+        "raw_date": "2026-12-12T18:30:00.000Z",
+        "method": "JSON-LD datePublished 2026-12-12T18:30:00.000Z on the original LangChain blog page, and the page shows the date December 12, 2026."
+      },
+      "image_width": 1152,
+      "image_height": 864,
+      "image_provenance": {
+        "kind": "generated-editorial",
+        "generator": "built-in-imagegen",
+        "prompt": "Newspaper infographic, landscape 4:3, warm cream newsprint background, dark ink, restrained orange and blue accents, flat simple line art. Very little text, only the exact labels listed below, spelled exactly. Layout: a large title at the top. Below it, a flow from left to right: on the left a stack of three plain message cards; an arrow to a diamond shape in the middle; from the diamond two arrows go right, one up to a large dark box and one down to a small light box. Exact text, verbatim: title 'Route requests by difficulty'; message stack label 'New request'; diamond label 'Open-ended?'; large box label 'Stronger model'; small box label 'Cheaper model'. Do not add any other words, sentences, captions, footer band, numbers, percentages, logos or watermark. Leave the message cards as plain shapes without words.",
+        "based_on": [
+          "https://www.langchain.com/blog/second-frontier-of-intelligence"
+        ],
+        "reviewed": true,
+        "sha256": "39b409420537e1794582d45a0e08615188ac87fd3b1183874a895cd570c03f71",
+        "optimization": {
+          "format": "webp",
+          "quality": 82,
+          "max_width": 1440,
+          "source_sha256": "ff42513540241d6419b7328e1f3f8f0a918c10be3687302f78db374d625a7dbe"
+        }
+      }
+    }
+  ]
+}
