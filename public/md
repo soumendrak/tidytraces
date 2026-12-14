@@ -1,27 +1,45 @@
-# AI Observability Daily — 2026-12-13
+# AI Observability Daily — 2026-12-14
 
 By Soumendra Kumar Sahoo
 
 Canonical: https://tidytraces.com/
-Coverage window: 2026-12-12
+Coverage window: 2026-12-13
 
-## Route agent requests by difficulty to cut cost
+## Trace an AI agent run from the request to the pod
 
-Source: LangChain — https://www.langchain.com/blog/second-frontier-of-intelligence
-Published: 2026-12-12
+Source: Logz.io — https://logz.io/blog/ai-agent-observability/
+Published: 2026-12-13
 Channel: news
 
-LangSmith is an agent engineering platform from LangChain that records traces and runs evals. A trace records the steps that an AI agent takes, and an eval scores those steps. Robin is an internal general-purpose agent at LangChain.
+Logz.io is an observability platform that stores logs, metrics and traces. Its guide explains AI agent observability, which records each step that an AI agent takes in production, including model calls, tool calls and the services behind the tools.
 
-The post says that most users sent every Robin request to a strong and expensive frontier model. The team wanted to know whether a cheaper model could do much of this work.
+The guide says that many agent failures are silent. A tool can fail, and the agent can continue with a confident but wrong answer. The run then ends with a success status. Infrastructure, such as a slow API or a restarting Kubernetes pod, can also cause problems that look like model problems.
 
-First, the team studied the Robin traces to see what people asked for. Then it added online evals that score each thread for task completion and user friction. User friction measures how much users had to correct Robin. The team split live traffic between a cheaper model and a stronger model, and the evals showed no significant difference across all threads. The team then divided past threads by request type. On open-ended requests, such as investigating a bug, the stronger model needed less correction. On well-specified requests, it showed no advantage and cost much more.
+The guide builds one trace from the user request to the infrastructure. A trace records one request, and a span records one operation in that trace. First, create a root span for each agent run. The OpenTelemetry GenAI semantic conventions, which are standard names for AI telemetry, call this span invoke_agent. Then add child spans for each model call and tool call, with token usage and errors.
 
-The team built a router that reads the first message of each thread. It sends open-ended requests to the stronger model and well-defined requests to the cheaper model. For example, "figure out why signups dipped last week" is open-ended. On live traffic, the router cut the average cost per thread by 42 percent, from $1.94 to $1.13. The post says that its evals do not yet measure everything, such as code quality.
+Next, pass the trace context to the services that the tools call, so their spans appear under the tool span. Then use the OpenTelemetry Collector to add Kubernetes attributes, such as the pod name. Finally, keep the agent traces with the logs and metrics, and set alerts on agent behavior, such as errored steps in successful runs. The guide calls this count the single most useful agent metric.
 
-Why it matters: Teams that run agents on expensive models can score task completion and user friction on their own traces. Then they can test whether a cheaper model is enough for well-specified requests before they route traffic.
+Why it matters: Engineers who run AI agents in production can check whether their traces link each tool call to the service and pod behind it. They can also count errored steps inside successful runs to find silent failures.
 
-![Route agent requests by difficulty to cut cost](/edition-images/2026-12-13/langsmith-route-requests-by-difficulty.webp)
+![Trace an AI agent run from the request to the pod](/edition-images/2026-12-14/logzio-trace-agent-run-from-prompt-to-pod.webp)
+
+## Check LLM and agent spans against OpenTelemetry conventions in CI
+
+Source: QA Insights — https://qainsights.com/opentelemetry-weaver-genai-validate-llm-spans/
+Published: 2026-12-13
+Channel: news
+
+OpenTelemetry Weaver is a tool that checks telemetry against the OpenTelemetry semantic conventions. Semantic conventions are standard names and types for telemetry fields. A span is a record of one operation, such as a call to a large language model (LLM) or a tool call. The QA Insights tutorial uses Weaver in continuous integration (CI) to find broken LLM and agent spans before a release.
+
+The tutorial says that the GenAI semantic conventions moved to a separate repository. That release changed some fields. For example, gen_ai.workflow.name became gen_ai.agent.name, and gen_ai.request.top_k changed from a decimal number to an integer. Old attribute names can break dashboards after a release.
+
+First, install Weaver and download the GenAI conventions registry at a fixed release. Then start Weaver as a local listener with the live-check command. Next, send test spans to Weaver. The author sent a model call span with three old or wrong fields. These fields were the removed gen_ai.system key, gen_ai.request.top_k as a decimal number, and the removed gen_ai.workflow.name key. Weaver reported all three problems. The check ended with exit code 1, which means a failure.
+
+Then the author sent corrected chat and execute_tool spans. The check ended with exit code 0, which means a pass. The tutorial advises against the include-unreferenced option, which can report valid attributes as deprecated.
+
+Why it matters: Teams that send LLM or agent spans to dashboards can add a Weaver check to CI. The check can find renamed or wrongly typed GenAI attributes before a release reaches production.
+
+![Check LLM and agent spans against OpenTelemetry conventions in CI](/edition-images/2026-12-14/weaver-check-llm-spans-in-ci.webp)
 
 ---
 

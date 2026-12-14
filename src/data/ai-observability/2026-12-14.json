@@ -1,0 +1,236 @@
+{
+  "date": "2026-12-14",
+  "story_window": "2026-12-13",
+  "dek": "A Logz.io guide on tracing an AI agent run from the user request to the pod behind a tool. A QA Insights tutorial on checking LLM and agent spans against the OpenTelemetry GenAI conventions in CI.",
+  "research": {
+    "status": "complete",
+    "completed_sources": [
+      "hn",
+      "news",
+      "github"
+    ],
+    "checked_urls": [
+      "https://arize.com/blog/",
+      "https://arize.com/blog/feed/",
+      "https://langfuse.com/blog",
+      "https://langfuse.com/changelog",
+      "https://langfuse.com/changelog/rss.xml",
+      "https://www.langchain.com/blog",
+      "https://www.langchain.com/blog/rss.xml",
+      "https://www.braintrust.dev/blog",
+      "https://www.braintrust.dev/blog/atom",
+      "https://opentelemetry.io/blog/index.xml",
+      "https://www.elastic.co/observability-labs/blog",
+      "https://www.elastic.co/blog/feed",
+      "https://www.datadoghq.com/blog/index.xml",
+      "https://www.honeycomb.io/blog/",
+      "https://www.honeycomb.io/rss/blog.xml",
+      "https://www.digitalocean.com/blog",
+      "https://www.splunk.com/en_us/blog/observability.html",
+      "https://www.dynatrace.com/news/feed/",
+      "https://grafana.com/blog/index.xml",
+      "https://signoz.io/feed.xml",
+      "https://telemetry.dev/blog/rss.xml",
+      "https://livekit.com/blog",
+      "https://www.comet.com/site/blog/",
+      "https://www.patronus.ai/blog",
+      "https://www.helicone.ai/blog",
+      "https://aws.amazon.com/blogs/machine-learning/feed/",
+      "https://newrelic.com/blog/feed",
+      "https://posthog.com/rss.xml",
+      "https://logz.io/blog/feed/",
+      "https://logz.io/blog/ai-agent-observability/",
+      "https://qainsights.com/opentelemetry-weaver-genai-validate-llm-spans/",
+      "https://aws.amazon.com/blogs/machine-learning/track-agent-failures-with-continuous-insights-in-amazon-bedrock-agentcore/",
+      "https://shipi18n.com/blog/where-broken-translations-come-from",
+      "https://github.com/friendly-neighborhood-coding-man/scope-integrity-300"
+    ],
+    "excluded": [
+      {
+        "url": "https://aws.amazon.com/blogs/machine-learning/track-agent-failures-with-continuous-insights-in-amazon-bedrock-agentcore/",
+        "reason": "A secondary site dated this AWS AgentCore continuous insights post to 2026-12-13, but the AWS blog dates it 10 DEC 2026, and the AWS feed gives 2026-12-10T19:11:01Z. Outside the window."
+      },
+      {
+        "url": "https://grafana.com/press/2026/12/10/grafana-labs-introduces-specialized-open-weight-and-decision-models/",
+        "reason": "Secondary articles on 2026-12-13 covered the Grafana O11y-1 Flash and Gavel-1 launch. The original Grafana publication is 2026-12-10, and the 2026-12-11 edition covered it. Outside the window and a duplicate."
+      },
+      {
+        "url": "https://posthog.com/blog/posthog-attack-dec-2026",
+        "reason": "A secondary signal dated 2026-12-13 links the PostHog attack report. The PostHog feed dates the original report 2026-12-11. Outside the window."
+      },
+      {
+        "url": "https://logz.io/blog/post-quantum-security/",
+        "reason": "The Logz.io sitemap shows lastmod 2026-12-13, but the page gives datePublished 2026-12-06. It is also about post-quantum security, not AI observability."
+      },
+      {
+        "url": "https://shipi18n.com/blog/where-broken-translations-come-from",
+        "reason": "HN submission 50874596 on 2026-12-13. The page time element gives 2026-12-13, but the post studies translation bugs in commits. Not about AI observability."
+      },
+      {
+        "url": "https://github.com/friendly-neighborhood-coding-man/scope-integrity-300",
+        "reason": "Show HN 50875934 on 2026-12-13 for a 300-case benchmark of when assistants proceed, ask or hold. It is a model behavior benchmark, not about tracing, evaluating or operating AI systems in production. Off the beat."
+      },
+      {
+        "url": "https://spotdowntime.com",
+        "reason": "Show HN 50872571 on 2026-12-13 for an uptime monitoring product. The landing page has no publication date, so there is no primary date evidence."
+      },
+      {
+        "url": "https://jnidzwetzki.github.io/2026/12/12/tracing-postgresql-production-builds-ebpf-dwarf.html",
+        "reason": "HN submission 50874099 on 2026-12-13. The page gives article:published_time 2026-12-12, and it is about PostgreSQL eBPF tracing. Outside the window and off the beat."
+      },
+      {
+        "url": "https://research.meta.ai/blog/psival",
+        "reason": "HN submission 50877833 on 2026-12-13. The page gives datePublished 2026-12-11. Outside the window."
+      },
+      {
+        "url": "https://github.com/srpadmanabhuni/agentest/releases/tag/v3.10.0",
+        "reason": "Stable release published_at 2026-12-13T15:08:28Z, found by web search. The repository is not on the configured GitHub watchlist."
+      },
+      {
+        "url": "https://github.com/lmnr-ai/lmnr/releases/tag/v0.3.6",
+        "reason": "Stable release published_at 2026-12-13T17:38:52Z, found by web search. The repository is not on the configured GitHub watchlist."
+      },
+      {
+        "url": "https://github.com/briancaffey/hermes-otel/releases/tag/hermes-otel-v1.34.0",
+        "reason": "Stable releases published_at 2026-12-13T00:43:38Z and 2026-12-13T20:33:43Z (v1.35.0), found by web search. The repository is not on the configured GitHub watchlist."
+      },
+      {
+        "url": "https://news.ycombinator.com/item?id=50875948",
+        "reason": "Show HN about web hosting. Not about AI observability."
+      },
+      {
+        "url": "https://news.ycombinator.com/item?id=50878622",
+        "reason": "Article about LLM architecture history. Not about AI observability."
+      },
+      {
+        "url": "https://news.ycombinator.com/item?id=50881090",
+        "reason": "Ask HN about Cursor plans. Not about AI observability."
+      },
+      {
+        "url": "https://news.ycombinator.com/item?id=50880598",
+        "reason": "Show HN about agentic web hosting. Not about AI observability."
+      },
+      {
+        "url": "https://news.ycombinator.com/item?id=50879332",
+        "reason": "Ask HN opinion thread. Not about AI observability."
+      },
+      {
+        "url": "https://news.ycombinator.com/item?id=50878382",
+        "reason": "Show HN about CAD for AI agents. Not about AI observability."
+      },
+      {
+        "url": "https://news.ycombinator.com/item?id=50877941",
+        "reason": "Post about the AI training data industry. Not about AI observability."
+      },
+      {
+        "url": "https://news.ycombinator.com/item?id=50873486",
+        "reason": "News about housing. Not about AI observability."
+      },
+      {
+        "url": "https://news.ycombinator.com/item?id=50873379",
+        "reason": "Opinion about Anthropic and markets. Not about AI observability."
+      },
+      {
+        "url": "https://news.ycombinator.com/item?id=50874144",
+        "reason": "Show HN about a Markdown viewer. Not about AI observability."
+      },
+      {
+        "url": "https://news.ycombinator.com/item?id=50874373",
+        "reason": "Ask HN question about measuring token savings. A question thread with no product announcement or original publication."
+      }
+    ],
+    "note": "Scoped sweep; no claim of exhaustive coverage. The SigNoz feed had no new /blog/ links. The configured GitHub watchlist had no stable release published on 2026-12-13."
+  },
+  "stories": [
+    {
+      "title": "Trace an AI agent run from the request to the pod",
+      "publisher": "Logz.io",
+      "url": "https://logz.io/blog/ai-agent-observability/",
+      "published": "2026-12-13",
+      "source": "news",
+      "category_key": "agents",
+      "summary": "A Logz.io guide explains how to record each step of an AI agent run in one trace and follow a bad run to the service or pod that caused it. It uses OpenTelemetry spans and Kubernetes attributes.",
+      "body": [
+        "Logz.io is an observability platform that stores logs, metrics and traces. Its guide explains AI agent observability, which records each step that an AI agent takes in production, including model calls, tool calls and the services behind the tools.",
+        "The guide says that many agent failures are silent. A tool can fail, and the agent can continue with a confident but wrong answer. The run then ends with a success status. Infrastructure, such as a slow API or a restarting Kubernetes pod, can also cause problems that look like model problems.",
+        "The guide builds one trace from the user request to the infrastructure. A trace records one request, and a span records one operation in that trace. First, create a root span for each agent run. The OpenTelemetry GenAI semantic conventions, which are standard names for AI telemetry, call this span invoke_agent. Then add child spans for each model call and tool call, with token usage and errors.",
+        "Next, pass the trace context to the services that the tools call, so their spans appear under the tool span. Then use the OpenTelemetry Collector to add Kubernetes attributes, such as the pod name. Finally, keep the agent traces with the logs and metrics, and set alerts on agent behavior, such as errored steps in successful runs. The guide calls this count the single most useful agent metric."
+      ],
+      "format": "full",
+      "image": "/edition-images/2026-12-14/logzio-trace-agent-run-from-prompt-to-pod.webp",
+      "takeaway": "Engineers who run AI agents in production can check whether their traces link each tool call to the service and pod behind it. They can also count errored steps inside successful runs to find silent failures.",
+      "dedupe_key": "article:logz.io/blog/ai-agent-observability",
+      "interest_score": 7,
+      "score_reason": "A practical vendor guide with concrete OpenTelemetry steps for agent tracing, but it announces no new product change and gives no measurements.",
+      "source_evidence": {
+        "url": "https://logz.io/blog/ai-agent-observability/",
+        "publication_date": "2026-12-13",
+        "raw_date": "2026-12-13T14:45:32+00:00",
+        "method": "article:published_time 2026-12-13T14:45:32+00:00 and JSON-LD datePublished 2026-12-13 16:45:32 on the original Logz.io page; the page shows December 13, 2026."
+      },
+      "image_width": 1440,
+      "image_height": 1080,
+      "image_provenance": {
+        "kind": "generated-editorial",
+        "generator": "built-in-imagegen",
+        "prompt": "Use case: infographic-diagram\nAsset type: newspaper story infographic, a standalone PNG\nPrimary request: explain how one trace follows an AI agent run from the user request down to the Kubernetes pod behind a tool call\nSource-supported facts: a root span covers one agent run; model calls and tool calls are child spans; tools call backend services, whose spans appear under the tool span; Kubernetes attributes such as the pod name are added so engineers can find the pod behind a slow or failed tool span\nStyle: warm cream newsprint background, dark ink, restrained blue and orange accents, flat simple line art, generous spacing\nComposition: landscape 4:3; a clear title at the top; below it a vertical chain of four boxes connected by downward arrows, centred; readable at article width\nText (verbatim), and no other text: title 'Follow one agent run from prompt to pod'; first box 'User request: agent run'; second box 'Model call and tool call'; third box 'Service behind the tool'; fourth box 'Pod behind the service'\nConstraints: no invented metrics, no unsupported product architecture, no fake screenshots, no unrelated logos, no footer band, no caption, no watermark, no \"AI-generated\" label; very little text",
+        "based_on": [
+          "https://logz.io/blog/ai-agent-observability/"
+        ],
+        "reviewed": true,
+        "sha256": "dd999e2e57d86c34aa395cc1037b4bb1f0d7d3fa20c16f75a125d73f4495277e",
+        "optimization": {
+          "format": "webp",
+          "quality": 82,
+          "max_width": 1440,
+          "source_sha256": "06adb3829f95bf3e3b1c2c4e448899dfa6f9755ec8fa513d80be052965c1e4f6"
+        }
+      }
+    },
+    {
+      "title": "Check LLM and agent spans against OpenTelemetry conventions in CI",
+      "publisher": "QA Insights",
+      "url": "https://qainsights.com/opentelemetry-weaver-genai-validate-llm-spans/",
+      "published": "2026-12-13",
+      "source": "news",
+      "category_key": "observability",
+      "summary": "A QA Insights tutorial uses OpenTelemetry Weaver to compare spans from LLM and agent applications with the GenAI semantic conventions. A span with a missing, renamed or wrongly typed attribute makes the check fail.",
+      "body": [
+        "OpenTelemetry Weaver is a tool that checks telemetry against the OpenTelemetry semantic conventions. Semantic conventions are standard names and types for telemetry fields. A span is a record of one operation, such as a call to a large language model (LLM) or a tool call. The QA Insights tutorial uses Weaver in continuous integration (CI) to find broken LLM and agent spans before a release.",
+        "The tutorial says that the GenAI semantic conventions moved to a separate repository. That release changed some fields. For example, gen_ai.workflow.name became gen_ai.agent.name, and gen_ai.request.top_k changed from a decimal number to an integer. Old attribute names can break dashboards after a release.",
+        "First, install Weaver and download the GenAI conventions registry at a fixed release. Then start Weaver as a local listener with the live-check command. Next, send test spans to Weaver. The author sent a model call span with three old or wrong fields. These fields were the removed gen_ai.system key, gen_ai.request.top_k as a decimal number, and the removed gen_ai.workflow.name key. Weaver reported all three problems. The check ended with exit code 1, which means a failure.",
+        "Then the author sent corrected chat and execute_tool spans. The check ended with exit code 0, which means a pass. The tutorial advises against the include-unreferenced option, which can report valid attributes as deprecated."
+      ],
+      "format": "full",
+      "image": "/edition-images/2026-12-14/weaver-check-llm-spans-in-ci.webp",
+      "takeaway": "Teams that send LLM or agent spans to dashboards can add a Weaver check to CI. The check can find renamed or wrongly typed GenAI attributes before a release reaches production.",
+      "dedupe_key": "article:qainsights.com/opentelemetry-weaver-genai-validate-llm-spans",
+      "interest_score": 7,
+      "score_reason": "A hands-on tutorial with a reproduced failing and passing check for GenAI span conventions, but it is third-party guidance rather than a vendor release.",
+      "source_evidence": {
+        "url": "https://qainsights.com/opentelemetry-weaver-genai-validate-llm-spans/",
+        "publication_date": "2026-12-13",
+        "raw_date": "2026-12-13T13:55:00+00:00",
+        "method": "JSON-LD datePublished 2026-12-13T13:55:00+00:00, article:published_time 2026-12-13T13:55:00+00:00 and time element datetime 2026-12-13T08:55:00-05:00 on the original QA Insights page."
+      },
+      "image_width": 1440,
+      "image_height": 1080,
+      "image_provenance": {
+        "kind": "generated-editorial",
+        "generator": "built-in-imagegen",
+        "prompt": "Use case: infographic-diagram\nAsset type: newspaper story infographic, a standalone PNG\nPrimary request: explain how OpenTelemetry Weaver checks LLM and agent spans against the GenAI semantic conventions in CI and fails the build when a span breaks the rules\nSource-supported facts: a test sends spans to Weaver, which listens locally; Weaver compares each span with the GenAI semantic conventions; a span with a missing, renamed or wrongly typed attribute makes Weaver exit with code 1; spans that follow the conventions pass with exit code 0\nStyle: warm cream newsprint background, dark ink, restrained red and green accents, flat simple line art, generous spacing\nComposition: landscape 4:3; a clear title at the top; on the left a box for the test spans; an arrow right to a central box for Weaver; from Weaver two arrows go right, one up to a box for a broken span and one down to a box for a valid span; readable at article width\nText (verbatim), and no other text: title 'Check LLM spans before release'; left box 'Test spans'; central box 'Weaver checks conventions'; upper right box 'Broken span: build fails'; lower right box 'Valid span: check passes'\nConstraints: no invented metrics, no unsupported product architecture, no fake screenshots, no unrelated logos, no footer band, no caption, no watermark, no \"AI-generated\" label; very little text",
+        "based_on": [
+          "https://qainsights.com/opentelemetry-weaver-genai-validate-llm-spans/"
+        ],
+        "reviewed": true,
+        "sha256": "9eafebcc5ba8e938da092e15da4dd43b03b1cebd52f777e0d12f85075c687c38",
+        "optimization": {
+          "format": "webp",
+          "quality": 82,
+          "max_width": 1440,
+          "source_sha256": "1dee2d06097497b327e7dd8a2bbc410c2986ff749315ace43b558aa62fc90d65"
+        }
+      }
+    }
+  ]
+}
