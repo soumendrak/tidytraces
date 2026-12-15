@@ -1,96 +1,190 @@
 {
-  "date": "2026-12-14",
-  "story_window": "2026-12-13",
-  "dek": "A Logz.io guide on tracing an AI agent run from the user request to the pod behind a tool. A QA Insights tutorial on checking LLM and agent spans against the OpenTelemetry GenAI conventions in CI.",
+  "date": "2026-12-15",
+  "story_window": "2026-12-14",
+  "dek": "Quesma on collecting Claude Code and Codex session transcripts through OpenTelemetry. The Sumo Logic AI Observability App for AI performance, security and cost. Braintrust on storing agent traces intact for better compression. A One2N guide on scoring AI answers that return a normal status.",
   "stories": [
     {
-      "title": "Trace an AI agent run from the request to the pod",
-      "url": "https://logz.io/blog/ai-agent-observability/",
-      "publisher": "Logz.io",
-      "published": "2026-12-13",
+      "title": "Collect coding agent session transcripts with OpenTelemetry",
+      "url": "https://quesma.com/blog/collect-session-transcripts-opentelemetry/",
+      "publisher": "Quesma",
+      "published": "2026-12-14",
       "category_key": "agents",
-      "summary": "A Logz.io guide explains how to record each step of an AI agent run in one trace and follow a bad run to the service or pod that caused it. It uses OpenTelemetry spans and Kubernetes attributes.",
+      "summary": "Quesma shows how Claude Code and Codex can send session transcripts, including prompts, through their built-in OpenTelemetry export. The export needs no installed software, but it can lose events and does not remove credentials.",
       "body": [
-        "Logz.io is an observability platform that stores logs, metrics and traces. Its guide explains AI agent observability, which records each step that an AI agent takes in production, including model calls, tool calls and the services behind the tools.",
-        "The guide says that many agent failures are silent. A tool can fail, and the agent can continue with a confident but wrong answer. The run then ends with a success status. Infrastructure, such as a slow API or a restarting Kubernetes pod, can also cause problems that look like model problems.",
-        "The guide builds one trace from the user request to the infrastructure. A trace records one request, and a span records one operation in that trace. First, create a root span for each agent run. The OpenTelemetry GenAI semantic conventions, which are standard names for AI telemetry, call this span invoke_agent. Then add child spans for each model call and tool call, with token usage and errors.",
-        "Next, pass the trace context to the services that the tools call, so their spans appear under the tool span. Then use the OpenTelemetry Collector to add Kubernetes attributes, such as the pod name. Finally, keep the agent traces with the logs and metrics, and set alerts on agent behavior, such as errored steps in successful runs. The guide calls this count the single most useful agent metric."
+        "Quesma collects session transcripts from coding agents, such as Claude Code and Codex, for analysis. A session transcript records the prompts, tool use and answers of a coding session. Claude Code and Codex can send these transcripts to an endpoint as OpenTelemetry events. OpenTelemetry is an open standard for telemetry data. This export is off by default.",
+        "A design partner wanted to understand its token spend without installing anything on developer machines, and the OpenTelemetry export looked promising.",
+        "First, print the events to the terminal to check that the export works. Then send the events to an OpenTelemetry Collector, which can store them, for example in S3. Next, set the endpoint in the settings file of the coding agent, and turn on the options that include prompts and tool details. Administrators can roll out the settings organization-wide. Finally, start a new session and check that the events arrive.",
+        "The post lists limits. The export sends only sessions that run after you turn it on. Delivery is best-effort, so events are lost if the endpoint is down or a queue is full. Credentials in prompts leave the machine, because the export does not remove them. Quesma says that combining the export with its shipper, which reads local session files, is best.",
+        "Next, Quesma says that it wants to join this data with the FOCUS billing schema."
       ],
       "format": "full",
-      "takeaway": "Engineers who run AI agents in production can check whether their traces link each tool call to the service and pod behind it. They can also count errored steps inside successful runs to find silent failures.",
-      "image": "/edition-images/2026-12-14/logzio-trace-agent-run-from-prompt-to-pod.webp",
-      "image_width": 1440,
-      "image_height": 1080,
+      "takeaway": "Teams that want coding agent transcripts without installing software can test the OpenTelemetry export. They should first check for lost events and for credentials in prompts, and decide whether local session files must fill the gaps.",
+      "image": "/edition-images/2026-12-15/quesma-collect-coding-agent-transcripts-with-opentelemetry.webp",
+      "image_width": 1152,
+      "image_height": 864,
       "image_provenance": {
         "kind": "generated-editorial",
         "generator": "built-in-imagegen",
-        "prompt": "Use case: infographic-diagram\nAsset type: newspaper story infographic, a standalone PNG\nPrimary request: explain how one trace follows an AI agent run from the user request down to the Kubernetes pod behind a tool call\nSource-supported facts: a root span covers one agent run; model calls and tool calls are child spans; tools call backend services, whose spans appear under the tool span; Kubernetes attributes such as the pod name are added so engineers can find the pod behind a slow or failed tool span\nStyle: warm cream newsprint background, dark ink, restrained blue and orange accents, flat simple line art, generous spacing\nComposition: landscape 4:3; a clear title at the top; below it a vertical chain of four boxes connected by downward arrows, centred; readable at article width\nText (verbatim), and no other text: title 'Follow one agent run from prompt to pod'; first box 'User request: agent run'; second box 'Model call and tool call'; third box 'Service behind the tool'; fourth box 'Pod behind the service'\nConstraints: no invented metrics, no unsupported product architecture, no fake screenshots, no unrelated logos, no footer band, no caption, no watermark, no \"AI-generated\" label; very little text",
+        "prompt": "Use case: infographic-diagram\nAsset type: newspaper story infographic, a standalone PNG\nPrimary request: explain how the OpenTelemetry export of Claude Code and Codex sends session events to a collector without installing software on the developer machine\nSource-supported facts: Claude Code and Codex can send session events, such as prompts, model calls, tool use and answers, as HTTP POST requests in the OpenTelemetry format; nothing needs to be installed, because the export is only a URL and some settings; the OpenTelemetry Collector receives the events and can store them, for example in S3; the post warns that delivery is best-effort, that credentials in prompts are not scrubbed before export, and that only sessions after the export is turned on are sent\nStyle: warm cream newsprint background, dark ink, restrained blue and orange accents, flat simple line art, generous spacing\nComposition: landscape 4:3; a clear title at the top; below it a flow from left to right with three boxes and two arrows; under the middle arrow a small note box in a muted accent; readable at article width\nText (verbatim), and no other text: title 'Collect coding agent sessions with OpenTelemetry'; left box 'Claude Code or Codex session'; arrow label 'OpenTelemetry export'; middle box 'OpenTelemetry Collector'; right box 'Stored events'; note box 'Best-effort delivery: check for gaps'\nConstraints: no invented metrics, no unsupported product architecture, no fake screenshots, no unrelated logos, no footer band, no caption, no watermark, no \"AI-generated\" label; very little text",
         "based_on": [
-          "https://logz.io/blog/ai-agent-observability/"
+          "https://quesma.com/blog/collect-session-transcripts-opentelemetry/"
         ],
         "reviewed": true,
-        "sha256": "dd999e2e57d86c34aa395cc1037b4bb1f0d7d3fa20c16f75a125d73f4495277e",
+        "sha256": "3673bd75b311e21d2938c29f15f76246d157c1a51cc7e065b31a31a6ed8d4ad3",
         "optimization": {
           "format": "webp",
           "quality": 82,
           "max_width": 1440,
-          "source_sha256": "06adb3829f95bf3e3b1c2c4e448899dfa6f9755ec8fa513d80be052965c1e4f6"
+          "source_sha256": "c8c4b326bf372844b7a5074154c587974c63585974ccf7cac604d478fc81df6d"
         }
       },
-      "source": "news",
-      "interest_score": 7,
-      "dedupe_key": "article:logz.io/blog/ai-agent-observability",
-      "score_reason": "A practical vendor guide with concrete OpenTelemetry steps for agent tracing, but it announces no new product change and gives no measurements.",
+      "source": "hn",
+      "interest_score": 8,
+      "hn_id": "50894372",
+      "comments": "https://news.ycombinator.com/item?id=50894372",
+      "dedupe_key": "article:quesma.com/blog/collect-session-transcripts-opentelemetry",
+      "score_reason": "A hands-on primary-source guide to collecting coding agent transcripts through OpenTelemetry, with setup steps, the exported event types and clearly stated reliability and privacy limits.",
       "source_evidence": {
-        "url": "https://logz.io/blog/ai-agent-observability/",
-        "publication_date": "2026-12-13",
-        "raw_date": "2026-12-13T14:45:32+00:00",
-        "method": "article:published_time 2026-12-13T14:45:32+00:00 and JSON-LD datePublished 2026-12-13 16:45:32 on the original Logz.io page; the page shows December 13, 2026."
+        "url": "https://quesma.com/blog/collect-session-transcripts-opentelemetry/",
+        "publication_date": "2026-12-14",
+        "raw_date": "2026-12-14T08:00:00.000Z",
+        "method": "article:published_time 2026-12-14T08:00:00.000Z, JSON-LD datePublished 2026-12-14T08:00:00.000Z and time element datetime 2026-12-14T08:00:00.000Z (visible label 14 December 2026) on the original Quesma page. Discovered through HN submission 50894372 on 2026-12-14, confirmed by the HN API."
       }
     },
     {
-      "title": "Check LLM and agent spans against OpenTelemetry conventions in CI",
-      "url": "https://qainsights.com/opentelemetry-weaver-genai-validate-llm-spans/",
-      "publisher": "QA Insights",
-      "published": "2026-12-13",
+      "title": "See AI performance, security and cost in one Sumo Logic app",
+      "url": "https://www.sumologic.com/blog/ai-observability-app",
+      "publisher": "Sumo Logic",
+      "published": "2026-12-14",
       "category_key": "observability",
-      "summary": "A QA Insights tutorial uses OpenTelemetry Weaver to compare spans from LLM and agent applications with the GenAI semantic conventions. A span with a missing, renamed or wrongly typed attribute makes the check fail.",
+      "summary": "Sumo Logic introduced an AI Observability App that reads OpenTelemetry spans from AI applications. It shows performance, security and cost signals for AI in one view.",
       "body": [
-        "OpenTelemetry Weaver is a tool that checks telemetry against the OpenTelemetry semantic conventions. Semantic conventions are standard names and types for telemetry fields. A span is a record of one operation, such as a call to a large language model (LLM) or a tool call. The QA Insights tutorial uses Weaver in continuous integration (CI) to find broken LLM and agent spans before a release.",
-        "The tutorial says that the GenAI semantic conventions moved to a separate repository. That release changed some fields. For example, gen_ai.workflow.name became gen_ai.agent.name, and gen_ai.request.top_k changed from a decimal number to an integer. Old attribute names can break dashboards after a release.",
-        "First, install Weaver and download the GenAI conventions registry at a fixed release. Then start Weaver as a local listener with the live-check command. Next, send test spans to Weaver. The author sent a model call span with three old or wrong fields. These fields were the removed gen_ai.system key, gen_ai.request.top_k as a decimal number, and the removed gen_ai.workflow.name key. Weaver reported all three problems. The check ended with exit code 1, which means a failure.",
-        "Then the author sent corrected chat and execute_tool spans. The check ended with exit code 0, which means a pass. The tutorial advises against the include-unreferenced option, which can report valid attributes as deprecated."
+        "Sumo Logic is an observability and security platform that stores logs, metrics and traces. It introduced the Sumo Logic AI Observability App, which gives teams one view of their AI applications. It runs on OpenTelemetry trace spans. A span is a record of one operation, such as a call to a large language model (LLM).",
+        "The post says that production AI must work, stay safe and stay affordable at the same time. It says that a separate AI tool adds a separate silo. The app is organized around three questions: is it working, is it safe, and is it worth it.",
+        "First, for performance, the app traces each step of an AI application, from LLM calls to agents and retrieval-augmented generation (RAG). Teams can track request volume, errors, latency and token use, and follow tool failures. They can compare these signals with application and infrastructure data in Sumo Logic.",
+        "Then, for security, the app adds prompt and response auditing and conversation views. Finally, for cost, the app estimates spend by model, provider and time, and finds the top cost consumers. It includes ten dashboards, and one checks instrumentation health by SDK, language and semantic convention version.",
+        "Next, Sumo Logic says that it plans topology views for agents and RAG, and richer security detection for AI threats. It also plans automated cost optimization and model-routing recommendations."
       ],
       "format": "full",
-      "takeaway": "Teams that send LLM or agent spans to dashboards can add a Weaver check to CI. The check can find renamed or wrongly typed GenAI attributes before a release reaches production.",
-      "image": "/edition-images/2026-12-14/weaver-check-llm-spans-in-ci.webp",
-      "image_width": 1440,
-      "image_height": 1080,
+      "takeaway": "Teams that already send telemetry to Sumo Logic can check whether their AI applications send OpenTelemetry spans. Then they can use the app dashboards to compare AI latency, errors, token use and estimated cost with the rest of the stack.",
+      "image": "/edition-images/2026-12-15/sumologic-one-view-ai-performance-security-cost.webp",
+      "image_width": 1152,
+      "image_height": 864,
       "image_provenance": {
         "kind": "generated-editorial",
         "generator": "built-in-imagegen",
-        "prompt": "Use case: infographic-diagram\nAsset type: newspaper story infographic, a standalone PNG\nPrimary request: explain how OpenTelemetry Weaver checks LLM and agent spans against the GenAI semantic conventions in CI and fails the build when a span breaks the rules\nSource-supported facts: a test sends spans to Weaver, which listens locally; Weaver compares each span with the GenAI semantic conventions; a span with a missing, renamed or wrongly typed attribute makes Weaver exit with code 1; spans that follow the conventions pass with exit code 0\nStyle: warm cream newsprint background, dark ink, restrained red and green accents, flat simple line art, generous spacing\nComposition: landscape 4:3; a clear title at the top; on the left a box for the test spans; an arrow right to a central box for Weaver; from Weaver two arrows go right, one up to a box for a broken span and one down to a box for a valid span; readable at article width\nText (verbatim), and no other text: title 'Check LLM spans before release'; left box 'Test spans'; central box 'Weaver checks conventions'; upper right box 'Broken span: build fails'; lower right box 'Valid span: check passes'\nConstraints: no invented metrics, no unsupported product architecture, no fake screenshots, no unrelated logos, no footer band, no caption, no watermark, no \"AI-generated\" label; very little text",
+        "prompt": "Use case: infographic-diagram\nAsset type: newspaper story infographic, a standalone PNG\nPrimary request: explain how the Sumo Logic AI Observability App brings AI trace spans into one view that answers three questions: is it working, is it safe, and is it worth it\nSource-supported facts: the app runs on OpenTelemetry trace spans from AI applications; it traces LLM calls, agents and retrieval; it organizes the view around three questions: Is it working (latency, errors, token use, tool failures), Is it safe (prompt and response auditing, conversation views), and Is it worth it (estimated spend, top cost consumers, caching savings); the AI signals can be correlated with apps, infrastructure and web data in Sumo Logic\nStyle: warm cream newsprint background, dark ink, restrained blue and green accents, flat simple line art, generous spacing\nComposition: landscape 4:3; a clear title at the top; on the left a box for the AI trace spans; an arrow right to one central panel; inside the central panel three stacked rows, one for each question, each with a small simple icon; readable at article width\nText (verbatim), and no other text: title 'One view of your AI'; left box 'AI trace spans'; central panel heading 'AI Observability App'; first row 'Is it working?'; second row 'Is it safe?'; third row 'Is it worth it?'\nConstraints: no invented metrics, no unsupported product architecture, no fake screenshots, no unrelated logos, no footer band, no caption, no watermark, no \"AI-generated\" label; very little text\nIMPORTANT: Do NOT add any footer band, bottom strip, caption, tagline, stars or decorative ornaments. The only text in the image is the title and the labels listed above. Leave the bottom area empty cream paper.",
         "based_on": [
-          "https://qainsights.com/opentelemetry-weaver-genai-validate-llm-spans/"
+          "https://www.sumologic.com/blog/ai-observability-app"
         ],
         "reviewed": true,
-        "sha256": "9eafebcc5ba8e938da092e15da4dd43b03b1cebd52f777e0d12f85075c687c38",
+        "sha256": "1a9285f4ed677db834af8de87c6144703b90f4b70432ab803fc96b7f6e774e3f",
         "optimization": {
           "format": "webp",
           "quality": 82,
           "max_width": 1440,
-          "source_sha256": "1dee2d06097497b327e7dd8a2bbc410c2986ff749315ace43b558aa62fc90d65"
+          "source_sha256": "c4d9f44d23cdee19bd8079eb434ace4f763ea2ac264a59356fb27a0512d7fc0a"
         }
       },
       "source": "news",
       "interest_score": 7,
-      "dedupe_key": "article:qainsights.com/opentelemetry-weaver-genai-validate-llm-spans",
-      "score_reason": "A hands-on tutorial with a reproduced failing and passing check for GenAI span conventions, but it is third-party guidance rather than a vendor release.",
+      "dedupe_key": "article:www.sumologic.com/blog/ai-observability-app",
+      "score_reason": "A primary-source product launch for AI observability on OpenTelemetry spans, with concrete dashboard and monitoring features, but it gives no measurements and is a vendor announcement.",
       "source_evidence": {
-        "url": "https://qainsights.com/opentelemetry-weaver-genai-validate-llm-spans/",
-        "publication_date": "2026-12-13",
-        "raw_date": "2026-12-13T13:55:00+00:00",
-        "method": "JSON-LD datePublished 2026-12-13T13:55:00+00:00, article:published_time 2026-12-13T13:55:00+00:00 and time element datetime 2026-12-13T08:55:00-05:00 on the original QA Insights page."
+        "url": "https://www.sumologic.com/blog/ai-observability-app",
+        "publication_date": "2026-12-14",
+        "raw_date": "2026-12-14T06:13:54-08:00",
+        "method": "article:published_time 2026-12-14T06:13:54-08:00, JSON-LD datePublished 2026-12-14T06:13:54-08:00 and time element datetime 2026-12-14T06:13:54-08:00 (visible label December 14, 2026) on the original Sumo Logic page."
+      }
+    },
+    {
+      "title": "Store agent traces intact to compress them more",
+      "url": "https://www.braintrust.dev/blog/the-bitter-lesson-of-trace-storage",
+      "publisher": "Braintrust",
+      "published": "2026-12-14",
+      "category_key": "observability",
+      "summary": "Braintrust explains how its trace database stores agent traces. It kept the original spans intact instead of removing duplicate messages, and it reports better compression and faster trace lookups.",
+      "body": [
+        "Braintrust is a platform that records and evaluates AI agent work. Brainstore is its database for trace data. A trace records one agent run, and a span records one operation in that trace, such as a model call or a tool call.",
+        "Agent traces repeat a lot of data, because each model call usually contains the earlier messages. The obvious fix is to store each repeated message once. Braintrust says that this fix leaves much compression unused. It can also lose what each subagent sent when an agent splits a conversation.",
+        "Braintrust kept the original spans intact. It found that Brainstore could detect more repeated data in the raw spans and tool calls. Examples are shared prompts and file contents that an agent reads many times. It also found that structured tool call spans need different compression from model call spans. Braintrust calls the new storage layout trace packing.",
+        "In a Braintrust benchmark, its coding agent traces went from almost 3 GB uncompressed to 13.52 MB with trace packing. A prototype that removed duplicate messages in ClickHouse still used almost 21 times as much space. In production, compression improved for every customer that Braintrust checked. For single-span lookups, the slowest one percent of lookups became slower. Braintrust does not describe the compression algorithm in the post."
+      ],
+      "format": "full",
+      "takeaway": "Engineers who store large volumes of agent traces can measure how much repeated data their storage keeps beyond duplicate messages. They can also check lookup latency before they change a storage layout.",
+      "image": "/edition-images/2026-12-15/braintrust-store-agent-traces-intact.webp",
+      "image_width": 1152,
+      "image_height": 864,
+      "image_provenance": {
+        "kind": "generated-editorial",
+        "generator": "built-in-imagegen",
+        "prompt": "Use case: infographic-diagram\nAsset type: newspaper story infographic, a standalone PNG\nPrimary request: explain why Braintrust kept raw agent spans intact instead of deduplicating messages, because the storage engine finds more shared data in the intact spans\nSource-supported facts: agent traces repeat messages, because each model call usually contains the earlier message history; message deduplication stores each repeated message once, but flattening branches loses what each subagent sent; Braintrust kept the original spans intact, and its database Brainstore found more redundancy in the raw spans and tool calls, including shared prompts and repeated file contents; this gave better compression, faster queries and richer SQL\nStyle: warm cream newsprint background, dark ink, restrained orange and blue accents, flat simple line art, generous spacing\nComposition: landscape 4:3; a clear title at the top; two rows stacked vertically; the upper row shows four small span blocks that each repeat the same shaded message block, an arrow to a box for message deduplication; the lower row shows the same four span blocks kept whole, an arrow to a box for trace packing, with a small bracket marking shared parts across the blocks; readable at article width\nText (verbatim), and no other text: title 'Keep agent spans intact to compress more'; upper row label 'Deduplicate messages'; lower row label 'Keep raw spans: trace packing'\nConstraints: no invented metrics, no numbers, no unsupported product architecture, no fake screenshots, no unrelated logos, no footer band, no caption, no watermark, no \"AI-generated\" label; very little text",
+        "based_on": [
+          "https://www.braintrust.dev/blog/the-bitter-lesson-of-trace-storage"
+        ],
+        "reviewed": true,
+        "sha256": "6e5925f0360a3ed74e306e4c6ba01fd426bbecdfbdf34c7518bdeb5d95d0c258",
+        "optimization": {
+          "format": "webp",
+          "quality": 82,
+          "max_width": 1440,
+          "source_sha256": "4c8910371011e70716c41d74c49501240fd42ce868f3095777318f3d0d45d519"
+        }
+      },
+      "source": "news",
+      "interest_score": 8,
+      "dedupe_key": "article:www.braintrust.dev/blog/the-bitter-lesson-of-trace-storage",
+      "score_reason": "A primary-source engineering account of agent trace storage with benchmark and production compression results, query latency data and a stated regression at the tail of single-span lookups.",
+      "source_evidence": {
+        "url": "https://www.braintrust.dev/blog/the-bitter-lesson-of-trace-storage",
+        "publication_date": "2026-12-14",
+        "raw_date": "2026-12-14",
+        "method": "Original article meta article:published_time and JSON-LD datePublished both read 14 December 2026, and the visible label reads 14 December 2026. The Braintrust blog feed lists the post with 2026-12-14T00:00:00+00:00."
+      }
+    },
+    {
+      "title": "Score AI answers, because a wrong answer can still return 200 OK",
+      "url": "https://one2n.io/blog/what-is-ai-observability",
+      "publisher": "One2N",
+      "published": "2026-12-14",
+      "category_key": "evals",
+      "summary": "A One2N guide explains AI observability for LLM and agent applications. It shows why standard dashboards can stay green when an AI answer is wrong, and it gives an order for adding AI signals and evaluations.",
+      "body": [
+        "One2N is an engineering services company. Its guide explains AI observability. AI observability is the ability to explain why an AI application behaved as it did in production. This includes which step was slow, what it cost, which model and prompt produced the answer, and whether the answer was good.",
+        "The guide gives an example. A support bot makes up a refund policy. The request still returns HTTP 200 with normal latency, so every standard dashboard stays green. Only the trace and an evaluation score show what happened. A trace records the steps of one request, and an evaluation scores the quality of an answer.",
+        "The guide says that an AI application needs the usual checks for uptime, speed and errors. It also needs token usage and model versions, retrieval quality, and the number of tool calls and model turns. Finally, it needs a way to score answers. Retrieval is the step that fetches documents for the model.",
+        "The guide gives an order for instrumentation. First, add automatic instrumentation for the model calls. Then add retrieval similarity scores, counts of empty retrievals and the user identifier. Then add agent signals and evaluation when needed. In a One2N workshop, a retrieval bot answered questions that its documents did not cover. The retrieval similarity score fell from about 0.55 to about 0.15, while latency and error rate stayed normal."
+      ],
+      "format": "full",
+      "takeaway": "Engineers who monitor LLM or retrieval applications with standard dashboards can add the retrieval similarity score and an evaluation score. These signals can show wrong answers that return a normal status and latency.",
+      "image": "/edition-images/2026-12-15/one2n-score-answers-that-return-200-ok.webp",
+      "image_width": 1152,
+      "image_height": 864,
+      "image_provenance": {
+        "kind": "generated-editorial",
+        "generator": "built-in-imagegen",
+        "prompt": "Use case: infographic-diagram\nAsset type: newspaper story infographic, a standalone PNG\nPrimary request: explain why a wrong AI answer can look healthy on standard dashboards, and why the trace and an evaluation score show the problem\nSource-supported facts: a support bot can make up a refund policy; the request still returns HTTP 200 with normal latency, so standard dashboards stay green; only the trace and an evaluation score, which scores the quality of the answer, show what happened\nStyle: warm cream newsprint background, dark ink, restrained green and red accents, flat simple line art, generous spacing\nComposition: landscape 4:3; a clear title at the top; on the left a box for the AI answer; two arrows go right from it; the upper arrow goes to a box with a green status light for standard dashboards; the lower arrow goes to two boxes side by side, a trace box and an evaluation score box, both with a red warning mark; readable at article width\nText (verbatim), and no other text: title 'A wrong answer can still return 200 OK'; left box 'AI answer: made-up refund policy'; upper right box 'Standard dashboards: green'; lower right first box 'Trace shows the cause'; lower right second box 'Evaluation score flags it'\nConstraints: no invented metrics, no unsupported product architecture, no fake screenshots, no unrelated logos, no footer band, no caption, no watermark, no \"AI-generated\" label; very little text",
+        "based_on": [
+          "https://one2n.io/blog/what-is-ai-observability"
+        ],
+        "reviewed": true,
+        "sha256": "430cef1f725e132b5d497712035ac3f5580e66e44eabc15d48ae1700943addae",
+        "optimization": {
+          "format": "webp",
+          "quality": 82,
+          "max_width": 1440,
+          "source_sha256": "dca30eb92b05ddd5ad9945222db9311404d9f180b82282eca5f4d68c3c890db0"
+        }
+      },
+      "source": "news",
+      "interest_score": 6,
+      "dedupe_key": "article:one2n.io/blog/what-is-ai-observability",
+      "score_reason": "A clear introductory guide with a workshop measurement of retrieval similarity, but it is general guidance rather than a new product change or release.",
+      "source_evidence": {
+        "url": "https://one2n.io/blog/what-is-ai-observability",
+        "publication_date": "2026-12-14",
+        "raw_date": "2026-12-14T00:00:00.000Z",
+        "method": "JSON-LD datePublished 2026-12-14T00:00:00.000Z and time element datetime 2026-12-14T00:00:00.000Z (visible label Dec 14, 2026) on the original One2N page."
       }
     }
   ],
@@ -131,107 +225,130 @@
       "https://newrelic.com/blog/feed",
       "https://posthog.com/rss.xml",
       "https://logz.io/blog/feed/",
-      "https://logz.io/blog/ai-agent-observability/",
-      "https://qainsights.com/opentelemetry-weaver-genai-validate-llm-spans/",
-      "https://aws.amazon.com/blogs/machine-learning/track-agent-failures-with-continuous-insights-in-amazon-bedrock-agentcore/",
-      "https://shipi18n.com/blog/where-broken-translations-come-from",
-      "https://github.com/friendly-neighborhood-coding-man/scope-integrity-300"
+      "https://www.sumologic.com/blog/",
+      "https://www.sumologic.com/blog/ai-observability-app",
+      "https://www.braintrust.dev/blog/the-bitter-lesson-of-trace-storage",
+      "https://quesma.com/blog/collect-session-transcripts-opentelemetry/",
+      "https://one2n.io/blog/what-is-ai-observability",
+      "https://www.langchain.com/blog/how-we-rebuilt-langsmith-chat-into-a-persistent-agent",
+      "https://www.datadoghq.com/blog/durable-ai-agents/",
+      "https://www.honeycomb.io/blog/goal-engineering-hand-honeycomb-a-job-it-can-own",
+      "https://www.span.app/blog/building-auspex",
+      "https://www.span.app/sitemap.xml",
+      "https://github.com/grahamhelton/atel",
+      "https://theseus.dev/blog/scaling-our-approach-to-evals"
     ],
     "excluded": [
       {
-        "url": "https://aws.amazon.com/blogs/machine-learning/track-agent-failures-with-continuous-insights-in-amazon-bedrock-agentcore/",
-        "reason": "A secondary site dated this AWS AgentCore continuous insights post to 2026-12-13, but the AWS blog dates it 10 DEC 2026, and the AWS feed gives 2026-12-10T19:11:01Z. Outside the window."
+        "url": "https://www.span.app/blog/building-auspex",
+        "reason": "HN submission 50893753 on 2026-12-14, 'Coding Agent Observability Is Harder Than It Looks'. The page and the Span sitemap give no publisher date, so there is no primary date evidence."
       },
       {
-        "url": "https://grafana.com/press/2026/12/10/grafana-labs-introduces-specialized-open-weight-and-decision-models/",
-        "reason": "Secondary articles on 2026-12-13 covered the Grafana O11y-1 Flash and Gavel-1 launch. The original Grafana publication is 2026-12-10, and the 2026-12-11 edition covered it. Outside the window and a duplicate."
+        "url": "https://github.com/grahamhelton/atel",
+        "reason": "HN submission 50893597 on 2026-12-14. The repository was created on 2026-12-12 and has no releases, so there is no primary publication on the window date."
       },
       {
-        "url": "https://posthog.com/blog/posthog-attack-dec-2026",
-        "reason": "A secondary signal dated 2026-12-13 links the PostHog attack report. The PostHog feed dates the original report 2026-12-11. Outside the window."
+        "url": "https://theseus.dev/blog/scaling-our-approach-to-evals",
+        "reason": "HN submission 50895739 on 2026-12-14. The page time element gives 2026-12-05. Original publication is outside the window."
       },
       {
-        "url": "https://logz.io/blog/post-quantum-security/",
-        "reason": "The Logz.io sitemap shows lastmod 2026-12-13, but the page gives datePublished 2026-12-06. It is also about post-quantum security, not AI observability."
+        "url": "https://www.langchain.com/blog/how-we-rebuilt-langsmith-chat-into-a-persistent-agent",
+        "reason": "JSON-LD datePublished 2026-12-14T20:53:00.000Z, in the window. The post is mainly about agent architecture, runtime, identity and Slack work. Its eval and trace parts are secondary, so the beat fit is weaker than the retained stories."
       },
       {
-        "url": "https://shipi18n.com/blog/where-broken-translations-come-from",
-        "reason": "HN submission 50874596 on 2026-12-13. The page time element gives 2026-12-13, but the post studies translation bugs in commits. Not about AI observability."
+        "url": "https://www.datadoghq.com/blog/durable-ai-agents/",
+        "reason": "Page date 2026-12-14, in the window. The post is about durable execution and retries for agents, not about tracing, evaluation or telemetry. Weaker beat fit."
       },
       {
-        "url": "https://github.com/friendly-neighborhood-coding-man/scope-integrity-300",
-        "reason": "Show HN 50875934 on 2026-12-13 for a 300-case benchmark of when assistants proceed, ask or hold. It is a model behavior benchmark, not about tracing, evaluating or operating AI systems in production. Off the beat."
+        "url": "https://www.honeycomb.io/blog/goal-engineering-hand-honeycomb-a-job-it-can-own",
+        "reason": "article:published_time 2026-12-14T14:00:00.000Z, in the window. The post is about Honeycomb Goals for general observability work. Agent traces are one example signal, so the beat fit is weaker."
       },
       {
-        "url": "https://spotdowntime.com",
-        "reason": "Show HN 50872571 on 2026-12-13 for an uptime monitoring product. The landing page has no publication date, so there is no primary date evidence."
+        "url": "https://www.langchain.com/blog/polly-langsmith-ga",
+        "reason": "The RSS date is 2026-12-14, but JSON-LD datePublished is 2026-03-18. Outside the window."
       },
       {
-        "url": "https://jnidzwetzki.github.io/2026/12/12/tracing-postgresql-production-builds-ebpf-dwarf.html",
-        "reason": "HN submission 50874099 on 2026-12-13. The page gives article:published_time 2026-12-12, and it is about PostgreSQL eBPF tracing. Outside the window and off the beat."
+        "url": "https://www.langchain.com/blog/introducing-polly-your-ai-agent-engineer",
+        "reason": "The RSS date is 2026-12-14, but JSON-LD datePublished is 2025-12-10. Outside the window."
       },
       {
-        "url": "https://research.meta.ai/blog/psival",
-        "reason": "HN submission 50877833 on 2026-12-13. The page gives datePublished 2026-12-11. Outside the window."
+        "url": "https://www.langchain.com/blog/debugging-deep-agents-with-langsmith",
+        "reason": "The RSS date is 2026-12-14, but JSON-LD datePublished is 2025-12-10. Outside the window."
       },
       {
-        "url": "https://github.com/srpadmanabhuni/agentest/releases/tag/v3.10.0",
-        "reason": "Stable release published_at 2026-12-13T15:08:28Z, found by web search. The repository is not on the configured GitHub watchlist."
+        "url": "https://www.langchain.com/blog/runtime-behind-production-deep-agents",
+        "reason": "The RSS date is 2026-12-14, but JSON-LD datePublished is 2026-04-20. Outside the window."
       },
       {
-        "url": "https://github.com/lmnr-ai/lmnr/releases/tag/v0.3.6",
-        "reason": "Stable release published_at 2026-12-13T17:38:52Z, found by web search. The repository is not on the configured GitHub watchlist."
+        "url": "https://www.langchain.com/blog/agent-evaluation-readiness-checklist",
+        "reason": "The RSS date is 2026-12-14, but JSON-LD datePublished is 2026-03-27. Outside the window."
       },
       {
-        "url": "https://github.com/briancaffey/hermes-otel/releases/tag/hermes-otel-v1.34.0",
-        "reason": "Stable releases published_at 2026-12-13T00:43:38Z and 2026-12-13T20:33:43Z (v1.35.0), found by web search. The repository is not on the configured GitHub watchlist."
+        "url": "https://www.langchain.com/blog/how-we-build-evals-for-deep-agents",
+        "reason": "The RSS date is 2026-12-14, but JSON-LD datePublished is 2026-03-26. Outside the window."
       },
       {
-        "url": "https://news.ycombinator.com/item?id=50875948",
-        "reason": "Show HN about web hosting. Not about AI observability."
+        "url": "https://www.langchain.com/blog/managed-deep-agents-schedules-per-run-configuration-slack",
+        "reason": "The RSS date is 2026-12-14, but JSON-LD datePublished is 2026-10-07. Outside the window."
       },
       {
-        "url": "https://news.ycombinator.com/item?id=50878622",
-        "reason": "Article about LLM architecture history. Not about AI observability."
+        "url": "https://www.langchain.com/blog/evaluation-of-agentic-products-powered-by-langsmith-at-expedia-group",
+        "reason": "JSON-LD datePublished 2026-12-11T21:49:00.000Z. Outside the window."
       },
       {
-        "url": "https://news.ycombinator.com/item?id=50881090",
-        "reason": "Ask HN about Cursor plans. Not about AI observability."
+        "url": "https://www.langchain.com/blog/december-2026-langchain-newsletter",
+        "reason": "JSON-LD datePublished 2026-12-10T16:00:00.000Z. Outside the window."
       },
       {
-        "url": "https://news.ycombinator.com/item?id=50880598",
-        "reason": "Show HN about agentic web hosting. Not about AI observability."
+        "url": "https://www.langchain.com/blog/november-2026-langchain-newsletter",
+        "reason": "JSON-LD datePublished 2026-11-13T16:00:00.000Z, and it is a company newsletter. Outside the window."
       },
       {
-        "url": "https://news.ycombinator.com/item?id=50879332",
-        "reason": "Ask HN opinion thread. Not about AI observability."
+        "url": "https://www.dynatrace.com/news/blog/dynatrace-release-radar-11-26/",
+        "reason": "Published 2026-12-14. A general observability release roundup without a concrete AI operations change."
       },
       {
-        "url": "https://news.ycombinator.com/item?id=50878382",
-        "reason": "Show HN about CAD for AI agents. Not about AI observability."
+        "url": "https://www.elastic.co/observability-labs/blog/opentelemetry-logging-managed-otlp",
+        "reason": "Published 2026-12-14. About general OpenTelemetry logging in Elastic, not AI observability."
       },
       {
-        "url": "https://news.ycombinator.com/item?id=50877941",
-        "reason": "Post about the AI training data industry. Not about AI observability."
+        "url": "https://www.elastic.co/blog/observability-for-SIEM",
+        "reason": "Published 2026-12-14. About SIEM data coverage. Off the beat."
       },
       {
-        "url": "https://news.ycombinator.com/item?id=50873486",
-        "reason": "News about housing. Not about AI observability."
+        "url": "https://logz.io/blog/cloud-siem-ai-agents/",
+        "reason": "article:published_time 2026-12-14T08:26:38+00:00. About security threat detection with AI agents. Off the beat."
       },
       {
-        "url": "https://news.ycombinator.com/item?id=50873379",
-        "reason": "Opinion about Anthropic and markets. Not about AI observability."
+        "url": "https://newrelic.com/blog/observability/govern-observability-spend-set-up",
+        "reason": "Published 2026-12-14. About general compute cost governance. Off the beat."
       },
       {
-        "url": "https://news.ycombinator.com/item?id=50874144",
-        "reason": "Show HN about a Markdown viewer. Not about AI observability."
+        "url": "https://www.datadoghq.com/blog/engineering/scaling-api-security-findings-with-streaming-and-bounded-memory/",
+        "reason": "Dated 2026-12-14. About API security engineering. Off the beat."
       },
       {
-        "url": "https://news.ycombinator.com/item?id=50874373",
-        "reason": "Ask HN question about measuring token savings. A question thread with no product announcement or original publication."
+        "url": "https://aws.amazon.com/blogs/machine-learning/reinvent-2026-recap-control-ai-costs-and-govern-agent-fleets-with-amazon-bedrock-agentcore-and-strands/",
+        "reason": "article:published_time 2026-12-14T10:44:07-08:00. An event recap about cost control and governance of agent fleets, with no concrete observability change. Weaker beat fit."
+      },
+      {
+        "url": "https://github.com/traceloop/openllmetry/releases/tag/0.64.1",
+        "reason": "Stable release published_at 2026-12-14T14:29:14Z, found by web search. The repository is not on the configured GitHub watchlist."
+      },
+      {
+        "url": "https://github.com/gradiated/grad",
+        "reason": "Show HN 50893397 on 2026-12-14 for a post-training stack. Not about AI observability."
+      },
+      {
+        "url": "https://github.com/runtypelabs/rsim",
+        "reason": "Show HN 50892330 on 2026-12-14 for a simulator of agent changes. Not about tracing, evaluating or operating AI systems in production."
+      },
+      {
+        "url": "https://agentjam.com",
+        "reason": "Launch HN 50891739 on 2026-12-14 for agent-to-agent communication. Not about AI observability."
       }
     ],
-    "note": "Scoped sweep; no claim of exhaustive coverage. The SigNoz feed had no new /blog/ links. The configured GitHub watchlist had no stable release published on 2026-12-13."
+    "note": "Scoped sweep; no claim of exhaustive coverage. The SigNoz feed had no new /blog/ links compared with seen.json. The configured GitHub watchlist had no stable release published on 2026-12-14 (GitHub API checked). Other HN candidates and Show HN posts on 2026-12-14 were off topic. The infographic fields are not complete: image_width, image_height, and provenance reviewed, sha256 and optimization stay open until the built-in generated images exist and are reviewed."
   },
   "name": "Tidy Traces — AI Observability Daily",
   "canonical_url": "https://tidytraces.com/"
