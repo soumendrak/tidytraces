@@ -1,0 +1,436 @@
+{
+  "date": "2026-12-16",
+  "story_window": "2026-12-15",
+  "dek": "Honeycomb on turning production eval scores of AI agents into reliability targets. Databricks MLflow Issue Detection for failures hidden in agent traces. Amazon SageMaker AI online model monitoring that scores live model answers. Braintrust voice evals with call recordings and simulated callers. A Langfuse guest post on using traces to find why a browser agent failed.",
+  "research": {
+    "status": "complete",
+    "completed_sources": [
+      "hn",
+      "news",
+      "github"
+    ],
+    "checked_urls": [
+      "https://arize.com/blog/",
+      "https://arize.com/blog/feed/",
+      "https://langfuse.com/blog",
+      "https://langfuse.com/changelog",
+      "https://langfuse.com/changelog/rss.xml",
+      "https://www.langchain.com/blog",
+      "https://www.langchain.com/blog/rss.xml",
+      "https://www.braintrust.dev/blog",
+      "https://www.braintrust.dev/blog/atom",
+      "https://opentelemetry.io/blog/index.xml",
+      "https://www.elastic.co/observability-labs/blog",
+      "https://www.elastic.co/blog/feed",
+      "https://www.datadoghq.com/blog/index.xml",
+      "https://www.honeycomb.io/blog/",
+      "https://www.honeycomb.io/rss/blog.xml",
+      "https://www.digitalocean.com/blog",
+      "https://www.splunk.com/en_us/blog/observability.html",
+      "https://www.splunk.com/en_us/blog/sitemap.xml",
+      "https://www.dynatrace.com/news/",
+      "https://www.dynatrace.com/news/feed/",
+      "https://grafana.com/blog/index.xml",
+      "https://signoz.io/feed.xml",
+      "https://telemetry.dev/blog/rss.xml",
+      "https://livekit.com/blog",
+      "https://www.comet.com/site/blog/",
+      "https://www.patronus.ai/blog",
+      "https://www.helicone.ai/blog",
+      "https://aws.amazon.com/blogs/machine-learning/feed/",
+      "https://newrelic.com/blog/feed",
+      "https://posthog.com/rss.xml",
+      "https://logz.io/blog/feed/",
+      "https://www.sumologic.com/blog/",
+      "https://www.honeycomb.io/blog/turn-llm-evals-in-production-into-slos",
+      "https://www.databricks.com/blog/building-self-improving-agents-issue-detection-powered-mlflow",
+      "https://aws.amazon.com/blogs/machine-learning/monitor-compare-and-improve-models-with-generative-ai-online-model-monitoring-in-sagemaker-ai-optimizer/",
+      "https://www.braintrust.dev/blog/evaluating-voice-agents",
+      "https://langfuse.com/blog/2026-12-15-self-evolving-agent-langfuse-traces",
+      "https://hcompany.ai/blog/langfuse-traces-browser-agent",
+      "https://www.sumologic.com/help/release-notes-service/2026/12/15/apps/",
+      "https://www.digitalocean.com/blog/agent-swarms-tool-call-latency",
+      "https://agnost.ai/blog/microsoft-agent-framework-monitoring-observability-guide/",
+      "https://cranium.ai/ai-agent-observability-in-production/",
+      "https://www.dynatrace.com/news/blog/how-do-you-know-when-to-use-an-ai-kill-switch/",
+      "https://www.datadoghq.com/blog/ai-guard-architecture/",
+      "https://www.vero.security/blog/introducing-veros-judge",
+      "https://irisagent.com/llm-evaluation/",
+      "https://signoz.io/observability-mcp-benchmark/",
+      "https://github.com/SigNoz/observability-mcp-bench/releases",
+      "https://signoz.io/blog/cloudwatch-alternatives",
+      "https://www.langchain.com/blog/scientific-discovery-deep-agents-langsmith-open-weight-models",
+      "https://www.langchain.com/blog/langsmith-managed-agents",
+      "https://opentelemetry.io/blog/2026/transform-processor-v1/",
+      "https://www.elastic.co/blog/elastic-stack-9-5-8-released",
+      "https://newrelic.com/blog/news/federated-logs-data-residency",
+      "https://aws.amazon.com/blogs/machine-learning/harness-engineering-in-practice-moving-deep-insight-from-development-to-production/",
+      "https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain/",
+      "https://claude.dev/blog/automating-eval-design-and-hillclimbing/",
+      "https://www.lukasmarquardt.com/writing/your-postmortems-are-your-best-eval-set/",
+      "https://www.anthropic.com/news/policy-principles-embedded-evaluators",
+      "https://github.com/cloudflare/agents/releases/tag/agents@0.37.0",
+      "https://github.com/langfuse/langfuse/releases/tag/v4.99.0",
+      "https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-sqlean-v0.2.3",
+      "https://github.com/Arize-ai/openinference/releases/tag/python-openinference-instrumentation-openai-agents-v2.9.3"
+    ],
+    "excluded": [
+      {
+        "url": "https://www.sumologic.com/help/release-notes-service/2026/12/15/apps/",
+        "reason": "JSON-LD datePublished 2026-12-15, in the window, and on the beat (MCP Observability dashboard in the Sumo Logic AI Observability App). It is a short release note with three bullet points and too little detail for a brief, and it is a small addition to the app covered in the 2026-12-15 edition."
+      },
+      {
+        "url": "https://www.digitalocean.com/blog/agent-swarms-tool-call-latency",
+        "reason": "JSON-LD datePublished 2026-12-15T16:48:10.880Z, in the window. A vendor latency benchmark of the DigitalOcean Action Gateway tool service. Tool call latency is relevant, but the post is not about tracing, evaluation or telemetry, so the beat fit is weaker."
+      },
+      {
+        "url": "https://agnost.ai/blog/microsoft-agent-framework-monitoring-observability-guide/",
+        "reason": "article:published_time 2026-12-15, in the window, and on the beat (OpenTelemetry setup for Microsoft Agent Framework). A vendor setup guide that is weaker than the retained stories."
+      },
+      {
+        "url": "https://cranium.ai/ai-agent-observability-in-production/",
+        "reason": "JSON-LD datePublished 2026-12-15T14:00:00+00:00, in the window, and on the beat. A general security guide to agent observability with no new product change or measurement, and weaker than the retained stories."
+      },
+      {
+        "url": "https://www.dynatrace.com/news/blog/how-do-you-know-when-to-use-an-ai-kill-switch/",
+        "reason": "JSON-LD datePublished 2026-12-15T16:09:12+00:00, in the window. An opinion post on AI governance and kill switches that discusses traces and evaluation at a high level. Weaker beat fit than the retained stories."
+      },
+      {
+        "url": "https://www.datadoghq.com/blog/ai-guard-architecture/",
+        "reason": "article:published_time 2026-12-15. About security threat detection and blocking for agents (AI Guard). Off the beat."
+      },
+      {
+        "url": "https://www.vero.security/blog/introducing-veros-judge",
+        "reason": "article:published_time 2026-12-15. About security policy enforcement with custom judges for agent activity. Off the beat."
+      },
+      {
+        "url": "https://irisagent.com/llm-evaluation/",
+        "reason": "The page says 'Last updated December 15, 2026' and JSON-LD gives only dateModified 2026-12-15. There is no original publication date, so the date evidence is ambiguous."
+      },
+      {
+        "url": "https://signoz.io/observability-mcp-benchmark/",
+        "reason": "HN submission 50905812 on 2026-12-15. The page gives no publisher date. The page cites benchmark release v1.0.0 (published 2026-12-02); v1.1.0 was published 2026-12-15T14:52:51Z. The original publication date is not established for the window. It also benchmarks observability MCP servers for general telemetry questions, not AI observability."
+      },
+      {
+        "url": "https://signoz.io/blog/cloudwatch-alternatives",
+        "reason": "datePublished 2026-12-15, in the window. A list of CloudWatch alternatives for general observability. Off the beat."
+      },
+      {
+        "url": "https://www.langchain.com/blog/scientific-discovery-deep-agents-langsmith-open-weight-models",
+        "reason": "JSON-LD datePublished 2026-12-15T21:00:00.000Z, in the window. About protein binder design with agents. Off the beat."
+      },
+      {
+        "url": "https://www.langchain.com/blog/langsmith-managed-agents",
+        "reason": "The listing shows December 15, 2026, but JSON-LD datePublished is 2026-12-10T04:45:00.000Z. Outside the window."
+      },
+      {
+        "url": "https://www.langchain.com/blog/building-persistent-agents",
+        "reason": "JSON-LD datePublished 2026-12-08T16:45:00.000Z. Outside the window."
+      },
+      {
+        "url": "https://www.langchain.com/blog/the-agent-lake",
+        "reason": "JSON-LD datePublished 2026-11-25T01:30:00.000Z. Outside the window."
+      },
+      {
+        "url": "https://opentelemetry.io/blog/2026/transform-processor-v1/",
+        "reason": "Published 2026-12-15. About the general Collector transform processor. Not AI observability."
+      },
+      {
+        "url": "https://www.elastic.co/blog/elastic-stack-9-5-8-released",
+        "reason": "Published 2026-12-15. A general maintenance release. Not AI observability."
+      },
+      {
+        "url": "https://newrelic.com/blog/news/federated-logs-data-residency",
+        "reason": "Published 2026-12-15. About log data residency. Off the beat."
+      },
+      {
+        "url": "https://aws.amazon.com/blogs/machine-learning/harness-engineering-in-practice-moving-deep-insight-from-development-to-production/",
+        "reason": "article:published_time 2026-12-15T08:34:45-08:00, in the window. About building an agent harness; tracing is a minor detail. Weaker beat fit."
+      },
+      {
+        "url": "https://grafana.com/blog/jp-tripla-selects-grafana-cloud-for-self-service-engineering/",
+        "reason": "RSS date 2026-12-15; the page fetch got HTTP 403. A customer story about general observability. Off the beat."
+      },
+      {
+        "url": "https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain/",
+        "reason": "HN submission 50901213 on 2026-12-15. JSON-LD datePublished 2026-12-14. Original publication is outside the window."
+      },
+      {
+        "url": "https://www.lukasmarquardt.com/writing/your-postmortems-are-your-best-eval-set/",
+        "reason": "HN submission 50903571 on 2026-12-15. JSON-LD datePublished 2026-12-14. Original publication is outside the window."
+      },
+      {
+        "url": "https://claude.dev/blog/automating-eval-design-and-hillclimbing/",
+        "reason": "HN submission 50912090 on 2026-12-15. datePublished 2026-09-28. Original publication is outside the window."
+      },
+      {
+        "url": "https://www.anthropic.com/news/policy-principles-embedded-evaluators",
+        "reason": "HN submission 50911215 on 2026-12-15, datePublished 2026-12-15. About AI policy and independent evaluators of frontier AI companies. Off the beat."
+      },
+      {
+        "url": "https://news.ycombinator.com/item?id=50910377",
+        "reason": "HN text post on 2026-12-15 announcing the company Manifest and Harbor Hub for eval-driven development. A company and funding announcement about evaluation infrastructure for model and agent development, with weaker fit to operating AI systems in production."
+      },
+      {
+        "url": "https://github.com/voracompute/agent-token-traces",
+        "reason": "Show HN 50907834 on 2026-12-15. The repository was created on 2026-12-14 and has no release on the window date."
+      },
+      {
+        "url": "https://github.com/imshivamb/callback",
+        "reason": "Show HN 50906706 on 2026-12-15 for voice agent chaos testing. The repository was created on 2026-09-27, and its latest release is v0.2.0 on 2026-12-11. No primary publication on the window date."
+      },
+      {
+        "url": "https://github.com/shmindmaster/faultplane",
+        "reason": "Show HN 50905051 on 2026-12-15. The repository was created on 2026-10-24, and its latest release is on 2026-12-09. No primary publication on the window date."
+      },
+      {
+        "url": "https://github.com/codebyNJ/minimo",
+        "reason": "Show HN 50904658 on 2026-12-15. The repository was created on 2026-06-21 and has no releases. No primary publication on the window date."
+      },
+      {
+        "url": "https://github.com/langfuse/langfuse/releases/tag/v4.99.0",
+        "reason": "Stable watchlist release published_at 2026-12-15T13:47:07Z. A large maintenance release of authorization, gateway, billing and UI changes and fixes, with no single substantive observability change."
+      },
+      {
+        "url": "https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-sqlean-v0.2.3",
+        "reason": "Stable watchlist release published_at 2026-12-15T01:26:36Z. It only bumps the bundled SQLite in the sqlean package. Not a substantive observability change."
+      },
+      {
+        "url": "https://github.com/Arize-ai/openinference/releases/tag/python-openinference-instrumentation-openai-agents-v2.9.3",
+        "reason": "Stable watchlist release published_at 2026-12-15T23:06:38Z. A patch that handles new response item and message types. Too small for a story, and the note is too sparse for a brief."
+      },
+      {
+        "url": "https://github.com/cloudflare/agents/releases/tag/agents@0.37.0",
+        "reason": "Stable release published_at 2026-12-15T21:09:33Z with OTLP tracing for AI SDK agents, found by web search. The repository is not on the configured GitHub watchlist."
+      }
+    ],
+    "note": "Scoped sweep; no claim of exhaustive coverage. The Splunk observability listing got HTTP 403 on the first fetch and a script-rendered page on the second; the Splunk blog sitemap lastmod dates were checked, and the sampled Splunk posts were older or off the beat. The SigNoz feed had no new /blog/ links compared with seen.json. The configured GitHub watchlist had three stable releases published on 2026-12-15, and none was retained. Other HN candidates and Show HN posts on 2026-12-15 were off topic. The infographic fields are not complete: image_width, image_height, and provenance reviewed, sha256 and optimization stay open until the built-in generated images exist and are reviewed."
+  },
+  "stories": [
+    {
+      "title": "Turn production eval scores of AI agents into reliability targets",
+      "publisher": "Honeycomb",
+      "url": "https://www.honeycomb.io/blog/turn-llm-evals-in-production-into-slos",
+      "published": "2026-12-15",
+      "source": "news",
+      "category_key": "evals",
+      "summary": "Honeycomb explains how to attach eval scores to AI agent traces and build service level objectives on them. When quality drops, the traces help engineers find the cause.",
+      "body": [
+        "Honeycomb is an observability platform for production systems. Its post explains how LLM evals in production change when an AI agent uses the model. An eval checks whether a model output meets a quality bar.",
+        "An agent produces many outputs for one request, and each step can fail on its own. Offline evals use a fixed set of test conversations before release. The post says that production inputs outgrow this set. For example, a renamed API field can change what the agent sees.",
+        "First, record each agent run as one trace. The trace has a root span for the run, with child spans for each model call and tool call. A span is a record of one operation. Then write the eval scores onto the trace, with step scores on step spans and a score for the whole run on the root. Next, decide what counts as a passing run, after people read runs near the cutoff. Finally, measure the share of evaluated runs that pass. Set a service level objective (SLO) as a target for this share, for each agent or intent.",
+        "When the SLO burns, engineers compare passing and failing runs by attributes such as the tools called. In the example in the post, a backend team renamed a field in a tool response. The agent wrote confident replies about billing terms that did not apply. The faithfulness judge failed these replies, because the tool output did not support them."
+      ],
+      "format": "full",
+      "image": "/edition-images/2026-12-16/honeycomb-turn-agent-eval-scores-into-slos.webp",
+      "takeaway": "Teams that run evals on production agent traffic can write the scores onto the agent traces. They can set a pass target for each agent or intent. They should calibrate the pass threshold with human review before they alert on it.",
+      "dedupe_key": "article:www.honeycomb.io/blog/turn-llm-evals-in-production-into-slos",
+      "interest_score": 8,
+      "score_reason": "Primary-source guidance on attaching agent eval scores to traces, calibrating pass thresholds and turning pass rates into SLOs, with a worked investigation of a quality regression.",
+      "source_evidence": {
+        "url": "https://www.honeycomb.io/blog/turn-llm-evals-in-production-into-slos",
+        "publication_date": "2026-12-15",
+        "raw_date": "2026-12-15T17:18:43.386Z",
+        "method": "article:published_time 2026-12-15T17:18:43.386Z and JSON-LD datePublished 2026-12-15T17:18:43+00:00 (visible label December 15, 2026) on the original Honeycomb page. The Honeycomb blog RSS item date agrees."
+      },
+      "image_provenance": {
+        "kind": "generated-editorial",
+        "generator": "built-in-imagegen",
+        "prompt": "Use case: infographic-diagram\nAsset type: newspaper story infographic, a standalone PNG\nPrimary request: explain how Honeycomb says teams can turn production eval scores of AI agent runs into a reliability target, and then use the agent traces to find the cause of a quality drop\nSource-supported facts: an agent trace has a root span for the agent run, with child spans for every model call and tool call; eval scores are written onto the trace as attributes, with a step score on the span of that step and a trajectory score on the root; a run passes if it clears the calibrated threshold; the share of evaluated runs that pass is the service level indicator, and a service level objective sets a target for it; when the objective burns, engineers compare passing and failing runs by attributes such as model version, tools called and retrieval source; in the Honeycomb example, a renamed field in a tool response caused the failures\nStyle: warm cream newsprint background, dark ink, restrained blue and orange accents, flat simple line art, generous spacing\nComposition: landscape 4:3; a clear title at the top; below it a flow from left to right with four boxes and three arrows; in the first box a small simple tree of one root block with three child blocks; readable at article width\nText (verbatim), and no other text: title 'Turn agent eval scores into reliability targets'; first box 'Agent trace: root and step spans'; second box 'Eval scores on the trace'; third box 'Pass rate against a target'; fourth box 'Compare failing runs to find the cause'\nConstraints: no invented metrics, no numbers, no unsupported product architecture, no fake screenshots, no unrelated logos, no footer band, no caption, no watermark, no \"AI-generated\" label; very little text\nIMPORTANT: Do NOT add any footer band, bottom strip, caption, tagline, stars or decorative ornaments. The only text in the image is the title and the labels listed above. Leave the bottom area empty cream paper.",
+        "based_on": [
+          "https://www.honeycomb.io/blog/turn-llm-evals-in-production-into-slos"
+        ],
+        "reviewed": true,
+        "sha256": "69a00e77235d78b154a9b3a6898d645c3e53e0b127b595906626a03d6fe4e4ac",
+        "optimization": {
+          "format": "webp",
+          "quality": 82,
+          "max_width": 1440,
+          "source_sha256": "429383965b56815e5e9e40622b488a6cbae6b1d1bc7a23a0e8ef310805748528"
+        }
+      },
+      "image_width": 1152,
+      "image_height": 864
+    },
+    {
+      "title": "Find agent failures that hide behind successful responses",
+      "publisher": "Databricks",
+      "url": "https://www.databricks.com/blog/building-self-improving-agents-issue-detection-powered-mlflow",
+      "published": "2026-12-15",
+      "source": "news",
+      "category_key": "evals",
+      "summary": "Databricks introduced Issue Detection, a beta MLflow capability that analyzes production agent traces on a schedule. It groups related failures, suggests fixes and watches for regressions.",
+      "body": [
+        "MLflow is an open-source platform that records and evaluates machine learning and AI applications. Databricks introduced Issue Detection, powered by MLflow, as a beta. It continuously analyzes the production traces of AI agents. A trace records the steps of one agent run.",
+        "Databricks says that some recurring failures hide behind successful HTTP 200 responses. Examples are users who correct the agent many times, and failed tool calls that make the agent fall back to another tool.",
+        "First, MLflow tracing captures each step of an agent run, including model calls, tool calls, latency and token use. Then teams schedule Issue Detection to analyze new traces. It clusters related failures and ranks issues by severity. Each issue links to the affected traces. It checks eight failure categories, such as correctness, latency and cost. Next, with a connected GitHub repository, it can propose a fix as a pull request. Before deployment, teams score the updated agent on an evaluation dataset and compare versions. Finally, teams can turn on monitoring for an issue. MLflow then generates a scorer for that issue and applies it to a sample of new traces.",
+        "Databricks says that Issue Detection does not replace human review. Some quality problems need context that the traces do not contain."
+      ],
+      "format": "full",
+      "image": "/edition-images/2026-12-16/databricks-find-agent-failures-hidden-in-production-traces.webp",
+      "takeaway": "Teams that review agent traces by hand can test Issue Detection on a sample of production traces. They should check its findings against human judgment and verify each proposed fix on an evaluation dataset.",
+      "dedupe_key": "article:www.databricks.com/blog/building-self-improving-agents-issue-detection-powered-mlflow",
+      "interest_score": 7,
+      "score_reason": "A primary-source product announcement for scheduled analysis of production agent traces, with a described loop from detection to fix and regression monitoring, but in beta and without measurements.",
+      "source_evidence": {
+        "url": "https://www.databricks.com/blog/building-self-improving-agents-issue-detection-powered-mlflow",
+        "publication_date": "2026-12-15",
+        "raw_date": "2026-12-15T15:00:00+0000",
+        "method": "JSON-LD datePublished 2026-12-15T15:00:00+0000 and article:published_time 'Tue, 12/15/2026 - 15:00' (visible label December 15, 2026) on the original Databricks page."
+      },
+      "image_provenance": {
+        "kind": "generated-editorial",
+        "generator": "built-in-imagegen",
+        "prompt": "Use case: infographic-diagram\nAsset type: newspaper story infographic, a standalone PNG\nPrimary request: explain the loop that Databricks describes for MLflow Issue Detection, which finds recurring failures in agent traces, helps fix them and then watches for regressions\nSource-supported facts: MLflow tracing records the steps of an agent run; Issue Detection analyzes production traces on a schedule, clusters related failures, merges duplicates and ranks issues by severity; it finds failures that hide behind successful HTTP 200 responses, such as users who correct the agent many times, silent tool fallbacks and repeated documents that bloat the context; with a connected GitHub repository it can propose a fix as a pull request; teams verify a fix on an evaluation dataset; when monitoring is on for an issue, MLflow generates a scorer that checks a sample of new traces for that issue\nStyle: warm cream newsprint background, dark ink, restrained blue and green accents, flat simple line art, generous spacing\nComposition: landscape 4:3; a clear title at the top; below it four boxes in a loop, left to right on the upper row and right to left on the lower row, joined by arrows, with the last arrow returning to the first box; readable at article width\nText (verbatim), and no other text: title 'Find hidden agent failures in production traces'; first box 'Trace agent runs'; second box 'Detect and group failures'; third box 'Verify and fix'; fourth box 'Monitor for regressions'\nConstraints: no invented metrics, no numbers, no unsupported product architecture, no fake screenshots, no unrelated logos, no footer band, no caption, no watermark, no \"AI-generated\" label; very little text\nIMPORTANT: Do NOT add any footer band, bottom strip, caption, tagline, stars or decorative ornaments. The only text in the image is the title and the labels listed above. Leave the bottom area empty cream paper.\nSTRICT: Do not draw any logo, mascot, brand mark, cat, animal or character. Do not add any numbers, digits or measurements that are not in the listed labels. Do not add any text other than the title and the labels listed above.",
+        "based_on": [
+          "https://www.databricks.com/blog/building-self-improving-agents-issue-detection-powered-mlflow"
+        ],
+        "reviewed": true,
+        "sha256": "16ca15ab89a58825894d7ca20736df79532d1367f134a652dd1986eba79cfe3b",
+        "optimization": {
+          "format": "webp",
+          "quality": 82,
+          "max_width": 1440,
+          "source_sha256": "fe18d8fa1aef87f9e6951616b2186617deb0de511fcc2be336f0cde9875d50b8"
+        }
+      },
+      "image_width": 1152,
+      "image_height": 864
+    },
+    {
+      "title": "Score live model answers to catch quality drops",
+      "publisher": "Amazon Web Services",
+      "url": "https://aws.amazon.com/blogs/machine-learning/monitor-compare-and-improve-models-with-generative-ai-online-model-monitoring-in-sagemaker-ai-optimizer/",
+      "published": "2026-12-15",
+      "source": "news",
+      "category_key": "evals",
+      "summary": "Amazon SageMaker AI can score the answers that a generative AI model gives on live traffic. It writes pass rates to Amazon CloudWatch, where teams can set alarms.",
+      "body": [
+        "Amazon SageMaker AI is an AWS service that hosts and runs machine learning models. Its generative AI online model monitoring judges the quality of model answers on live traffic.",
+        "The post says that a generative AI assistant can give worse answers while operational dashboards stay normal. A support assistant can invent a fee and still return HTTP 200 with normal latency.",
+        "First, turn on trace capture on the endpoint. The endpoint then writes each request and response as OpenTelemetry spans to a log group in Amazon CloudWatch Logs. OpenTelemetry is an open standard for telemetry data. Then define evaluation criteria, such as the built-in faithfulness, helpfulness and tone judges, and a pass condition for each. Next, create a monitoring configuration. It sets how much traffic to score and how often to run, as frequently as every five minutes. Finally, each run scores the sampled traces and marks each one passed, failed or unevaluable. It publishes pass-rate metrics to CloudWatch. Monitoring can also score a shadow variant, which receives a copy of production traffic.",
+        "In the example in the post, a simulated retrieval bug removed four of six policy sections. The helpfulness pass rate fell from 80 percent to 36 percent in one five-minute window. After two fine-tuning iterations, a smaller shadow model matched production on all three quality checks on held-out questions. AWS says that it is not ready to replace production, because it still gets some date comparisons wrong."
+      ],
+      "format": "full",
+      "image": "/edition-images/2026-12-16/sagemaker-score-live-model-answers-for-quality.webp",
+      "takeaway": "Teams that serve generative AI models on SageMaker AI endpoints or Amazon Bedrock can turn on trace capture and score sampled live answers. They can then set CloudWatch alarms on the pass rates and use a shadow variant to compare a candidate model on real requests.",
+      "dedupe_key": "article:aws.amazon.com/blogs/machine-learning/monitor-compare-and-improve-models-with-generative-ai-online-model-monitoring-in-sagemaker-ai-optimizer",
+      "interest_score": 8,
+      "score_reason": "A primary-source walkthrough of online quality monitoring on captured traces, with a simulated retrieval bug, a shadow comparison and fine-tuning results, and a stated limit of the improved model.",
+      "source_evidence": {
+        "url": "https://aws.amazon.com/blogs/machine-learning/monitor-compare-and-improve-models-with-generative-ai-online-model-monitoring-in-sagemaker-ai-optimizer/",
+        "publication_date": "2026-12-15",
+        "raw_date": "2026-12-15T11:22:56-08:00",
+        "method": "article:published_time 2026-12-15T11:22:56-08:00 and time element datetime 2026-12-15T11:22:56-08:00 (visible label 15 DEC 2026) on the original AWS page. The AWS Machine Learning blog RSS item date agrees."
+      },
+      "image_provenance": {
+        "kind": "generated-editorial",
+        "generator": "built-in-imagegen",
+        "prompt": "Use case: infographic-diagram\nAsset type: newspaper story infographic, a standalone PNG\nPrimary request: explain how generative AI online model monitoring in Amazon SageMaker AI scores the answers a model gives on live traffic and reports pass rates where teams can set alarms\nSource-supported facts: a wrong AI answer can still return HTTP 200 with normal latency; the endpoint records each request and response as OpenTelemetry spans in a traces log group; on a schedule as frequent as every five minutes, the monitor samples these traces; a built-in LLM judge, a custom judge prompt or a custom scorer scores each sampled response; each score is checked against a pass condition; per-trace results and pass rates go to Amazon CloudWatch, where teams can set alarms; a shadow variant can be scored on the same requests\nStyle: warm cream newsprint background, dark ink, restrained orange and blue accents, flat simple line art, generous spacing\nComposition: landscape 4:3; a clear title at the top; below it a flow from left to right with four boxes and three arrows; under the first box a small muted note; readable at article width\nText (verbatim), and no other text: title 'Score live model answers for quality'; first box 'Model endpoint'; note under first box 'Wrong answers can return 200 OK'; second box 'Requests and responses as traces'; third box 'Judge scores sampled traces'; fourth box 'Pass rates and alarms in CloudWatch'\nConstraints: no invented metrics, no unsupported product architecture, no fake screenshots, no unrelated logos, no footer band, no caption, no watermark, no \"AI-generated\" label; very little text\nIMPORTANT: Do NOT add any footer band, bottom strip, caption, tagline, stars or decorative ornaments. The only text in the image is the title and the labels listed above. Leave the bottom area empty cream paper.",
+        "based_on": [
+          "https://aws.amazon.com/blogs/machine-learning/monitor-compare-and-improve-models-with-generative-ai-online-model-monitoring-in-sagemaker-ai-optimizer/"
+        ],
+        "reviewed": true,
+        "sha256": "0c9a291b3fde34e553f9f48572a238b6ae868d3543d34ffe62c345bdffdd16b2",
+        "optimization": {
+          "format": "webp",
+          "quality": 82,
+          "max_width": 1440,
+          "source_sha256": "7e4664321de997fd4f0c93fdd18a2d669af5019d716ff4fd48c192eaea83fcd9"
+        }
+      },
+      "image_width": 1152,
+      "image_height": 864
+    },
+    {
+      "title": "Test voice agents with call recordings and simulated callers",
+      "publisher": "Braintrust",
+      "url": "https://www.braintrust.dev/blog/evaluating-voice-agents",
+      "published": "2026-12-15",
+      "source": "news",
+      "category_key": "evals",
+      "summary": "Braintrust released voice evals in public preview. Teams can review call audio, transcripts and tool calls in one trace, score calls, and reproduce failures with simulated callers.",
+      "body": [
+        "Braintrust is a platform that records and evaluates AI applications and agents. It released voice evals in public preview. A voice eval checks how a voice agent handles a call.",
+        "The post says that a transcript alone misses parts of a call. It can miss transcription errors, long silences, interruptions, or an action that the agent confirmed but did not do.",
+        "First, review a call in Braintrust. The call recording plays alongside the conversation turns and tool calls in one trace. A trace records one agent run. Then use scores to prioritize human review. Braintrust includes five built-in voice scorers. They check task completion, interruptions, dead air, transcription accuracy and delivery. Next, reproduce a failure with a simulated caller, which responds to the agent turn by turn. Examples are a different accent, repeated interruptions or background noise. The agent connects through a LiveKit room or a WebSocket. Finally, run the simulated conversations against different agent versions and compare their scores.",
+        "Voice evals are available for SaaS customers on the Starter, Pro and Enterprise plans."
+      ],
+      "format": "full",
+      "image": "/edition-images/2026-12-16/braintrust-test-voice-agents-with-recordings-and-simulated-callers.webp",
+      "takeaway": "Teams that operate voice agents can start with a call that they flagged by hand and use a voice scorer to identify the problem. They can then reproduce the failure with a simulated caller and compare agent versions before release.",
+      "dedupe_key": "article:www.braintrust.dev/blog/evaluating-voice-agents",
+      "interest_score": 7,
+      "score_reason": "A primary-source product announcement for voice agent evaluation, with trace and audio review, five named scorers and simulated callers, but in public preview and without measurements.",
+      "source_evidence": {
+        "url": "https://www.braintrust.dev/blog/evaluating-voice-agents",
+        "publication_date": "2026-12-15",
+        "raw_date": "2026-12-15",
+        "method": "article:published_time '15 December 2026', JSON-LD datePublished '15 December 2026' and the visible label '15 December 2026' on the original Braintrust page. The Braintrust blog atom feed gives 2026-12-15, and the blog index shows '15 December 2026'."
+      },
+      "image_provenance": {
+        "kind": "generated-editorial",
+        "generator": "built-in-imagegen",
+        "prompt": "Use case: infographic-diagram\nAsset type: newspaper story infographic, a standalone PNG\nPrimary request: explain how Braintrust voice evals let a team review a voice agent call with its audio, score it, and reproduce a failure with a simulated caller\nSource-supported facts: a transcript alone can miss transcription errors, long silences, interruptions, frustration and actions that the agent confirmed but did not do; in Braintrust a call recording plays alongside the conversation turns and tool calls in one trace; five built-in voice scorers check task completion, interruptions, dead air, transcription accuracy and delivery; a simulated caller responds to the agent turn by turn, with behaviors such as a different accent, interruptions, background noise or a poor connection; teams can compare scores across agent versions before they ship\nStyle: warm cream newsprint background, dark ink, restrained purple and blue accents, flat simple line art, generous spacing\nComposition: landscape 4:3; a clear title at the top; below it a flow from left to right with three boxes and two arrows; the first box has a small simple sound wave and a list-like stack of turn bars; readable at article width\nText (verbatim), and no other text: title 'Test voice agents with recordings and simulated callers'; first box 'Call audio, transcript and tool calls in one trace'; second box 'Five voice scorers'; third box 'Simulated caller reproduces the failure'\nConstraints: no invented metrics, no numbers other than the word five in the listed label, no unsupported product architecture, no fake screenshots, no unrelated logos, no footer band, no caption, no watermark, no \"AI-generated\" label; very little text\nIMPORTANT: Do NOT add any footer band, bottom strip, caption, tagline, stars or decorative ornaments. The only text in the image is the title and the labels listed above. Leave the bottom area empty cream paper.",
+        "based_on": [
+          "https://www.braintrust.dev/blog/evaluating-voice-agents"
+        ],
+        "reviewed": true,
+        "sha256": "cba186fa5c15db9213ebee285ab60687aa9486a7d21a1d418d21658e5ad0448c",
+        "optimization": {
+          "format": "webp",
+          "quality": 82,
+          "max_width": 1440,
+          "source_sha256": "88aeb3f6144a96597f1ba9caca12f0ff15fa766f5bcd7d10369bea7a944b4db3"
+        }
+      },
+      "image_width": 1152,
+      "image_height": 864
+    },
+    {
+      "title": "Use traces to find why a browser agent failed and test a fix",
+      "publisher": "Langfuse",
+      "url": "https://langfuse.com/blog/2026-12-15-self-evolving-agent-langfuse-traces",
+      "published": "2026-12-15",
+      "source": "news",
+      "category_key": "agents",
+      "summary": "A guest post on the Langfuse blog, from H Company, shows how Langfuse traces revealed that a browser agent sent wrong positions to its solver. After an instruction change, the browser saved valid plans more often.",
+      "body": [
+        "Langfuse is an open-source platform that records traces of LLM applications and agents. A trace records the steps of one run. This guest post from H Company describes an evolution agent. This second agent reads the traces of a browser agent and proposes a change to its setup. Then it tests the change in fresh runs.",
+        "In the Pallet Planner task, the browser agent had to fit ten crates on a grid and save the layout. The evolution agent added a solver that finds a layout from crate positions, but later the solver returned no solution.",
+        "First, the team opened the failed call in the Langfuse trace and read the solver input. Then they plotted the coordinates from the call over the screenshot. Four crates were in the wrong spots. The browser looked at one board but asked the solver to pack a different one. Next, the evolution agent kept the solver unchanged and rewrote the browser instructions. The browser had to measure the grid and work out the crate positions before it called the solver. Finally, the team compared the two versions on fresh runs.",
+        "On the original layout, the new version saved a valid plan in all eight runs, and the original instructions saved none. On two new layouts, the new version won on one and tied on the other. So it did not pass the planned test for unseen layouts. On 12 more layouts, the new version saved a valid plan in 23 of 24 runs, and the original instructions saved 15 of 24."
+      ],
+      "format": "full",
+      "image": "/edition-images/2026-12-16/langfuse-use-traces-to-find-why-a-browser-agent-failed.webp",
+      "takeaway": "Engineers who debug agents that call tools can inspect the tool inputs in the trace and compare them with the real state. They can then test a proposed change on fresh runs and on unseen cases before they keep it.",
+      "dedupe_key": "article:langfuse.com/blog/2026-12-15-self-evolving-agent-langfuse-traces",
+      "interest_score": 8,
+      "score_reason": "A primary-source case study that uses Langfuse traces to diagnose a browser agent failure, with replay comparisons across layouts and a stated failed test on unseen layouts.",
+      "source_evidence": {
+        "url": "https://langfuse.com/blog/2026-12-15-self-evolving-agent-langfuse-traces",
+        "publication_date": "2026-12-15",
+        "raw_date": "2026-12-15",
+        "method": "Visible date label 'December 15, 2026' on the original Langfuse page, and the Langfuse blog index lists the post. The post is a guest post that first appeared on the H Company blog; the original H Company page (https://hcompany.ai/blog/langfuse-traces-browser-agent) gives article:published_time 2026-12-15T00:00:00.000Z, JSON-LD datePublished 2026-12-15 and the visible label December 15, 2026."
+      },
+      "image_provenance": {
+        "kind": "generated-editorial",
+        "generator": "built-in-imagegen",
+        "prompt": "Use case: infographic-diagram\nAsset type: newspaper story infographic, a standalone PNG\nPrimary request: explain how a Langfuse trace showed that a browser agent sent wrong crate positions to its solver, and how an instruction change fixed it\nSource-supported facts: a browser agent had to fit ten crates on a grid and save the layout; it used a solver that finds a layout from the crate positions; the solver returned no solution; the Langfuse trace of the failed call showed that the browser sent wrong positions for four crates; the evolution agent kept the solver and changed the browser instructions to measure the grid and work out the crate positions before calling the solver; after the change, the browser saved a valid plan\nStyle: warm cream newsprint background, dark ink, restrained red and green accents, flat simple line art, generous spacing\nComposition: landscape 4:3; a clear title at the top; two rows stacked vertically; the upper row shows a small grid board, an arrow to a trace box, an arrow to a solver box with a red cross; the lower row shows a measuring step, an arrow to the same solver, an arrow to a saved plan with a green check; readable at article width\nText (verbatim), and no other text: title 'A trace showed why the solver found no layout'; upper row first box 'Browser sends crate positions'; upper row second box 'Langfuse trace: four wrong positions'; upper row third box 'Solver: no solution'; lower row first box 'Measure the grid first'; lower row second box 'Solver gets the right positions'; lower row third box 'Valid plan saved'\nConstraints: no invented metrics, no unsupported product architecture, no fake screenshots, no unrelated logos, no footer band, no caption, no watermark, no \"AI-generated\" label; very little text\nIMPORTANT: Do NOT add any footer band, bottom strip, caption, tagline, stars or decorative ornaments. The only text in the image is the title and the labels listed above. Leave the bottom area empty cream paper.\nSTRICT: Do not draw any logo, mascot, brand mark, cat, animal or character. Do not add any numbers, digits or measurements that are not in the listed labels. Do not add any text other than the title and the labels listed above.",
+        "based_on": [
+          "https://langfuse.com/blog/2026-12-15-self-evolving-agent-langfuse-traces"
+        ],
+        "reviewed": true,
+        "sha256": "89e9ce94a05f6b533f24d3ad62c7ed364ca886e978d9542b706411127445dff3",
+        "optimization": {
+          "format": "webp",
+          "quality": 82,
+          "max_width": 1440,
+          "source_sha256": "ed16137a1beae7ea5b9d317767fd74ac323dd2752522f49cb44bad2040635984"
+        }
+      },
+      "image_width": 1152,
+      "image_height": 864
+    }
+  ]
+}
