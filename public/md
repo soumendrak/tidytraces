@@ -1,99 +1,109 @@
-# AI Observability Daily — 2026-12-16
+# AI Observability Daily — 2026-12-17
 
 By Soumendra Kumar Sahoo
 
 Canonical: https://tidytraces.com/
-Coverage window: 2026-12-15
+Coverage window: 2026-12-16
 
-## Turn production eval scores of AI agents into reliability targets
+## Trace Claude API requests with OpenTelemetry
 
-Source: Honeycomb — https://www.honeycomb.io/blog/turn-llm-evals-in-production-into-slos
-Published: 2026-12-15
+Source: Anthropic — https://claude.com/changelog/opentelemetry-for-claude-platform-is-generally-available
+Published: 2026-12-16
 Channel: news
 
-Honeycomb is an observability platform for production systems. Its post explains how LLM evals in production change when an AI agent uses the model. An eval checks whether a model output meets a quality bar.
+The Claude Platform is the Anthropic service for the Claude API. OpenTelemetry is an open standard for telemetry data that most observability platforms accept. A trace is the full record of one request. A span is one step in a trace, such as a model request or a tool use.
 
-An agent produces many outputs for one request, and each step can fail on its own. Offline evals use a fixed set of test conversations before release. The post says that production inputs outgrow this set. For example, a renamed API field can change what the agent sees.
+The changelog says that OpenTelemetry tracing is now generally available on the Claude Platform. This includes Claude Platform on AWS and Claude Models on Google Cloud that Anthropic manages.
 
-First, record each agent run as one trace. The trace has a root span for the run, with child spans for each model call and tool call. A span is a record of one operation. Then write the eval scores onto the trace, with step scores on step spans and a score for the whole run on the root. Next, decide what counts as a passing run, after people read runs near the cutoff. Finally, measure the share of evaluated runs that pass. Set a service level objective (SLO) as a target for this share, for each agent or intent.
+First, an admin adds a telemetry destination in the Claude Console or with the Admin API. Then the API exports spans for requests to that destination. API tracing covers any client, including the OpenAI SDK. SDK tracing is a second path, set up in code, for clients that use the Anthropic SDK. With both paths, the SDK spans and the API spans of one request can appear in one trace.
 
-When the SLO burns, engineers compare passing and failing runs by attributes such as the tools called. In the example in the post, a backend team renamed a field in a tool response. The agent wrote confident replies about billing terms that did not apply. The faithfulness judge failed these replies, because the tool output did not support them.
+Under the span for a request, the API adds a span for each model request. It also adds a tool span for each server tool or MCP connector tool that the API runs. The traces cover Message Batches API requests, follow tool use into MCP servers, and track token usage and errors by end user.
 
-Why it matters: Teams that run evals on production agent traffic can write the scores onto the agent traces. They can set a pass target for each agent or intent. They should calibrate the pass threshold with human review before they alert on it.
+By default, spans include metadata only, such as identifiers, timing, status and token counts. A full content mode also includes prompts and responses. The documentation says that span delivery is best effort, so spans are not a complete record of API usage.
 
-![Turn production eval scores of AI agents into reliability targets](/edition-images/2026-12-16/honeycomb-turn-agent-eval-scores-into-slos.webp)
+Why it matters: Teams that call the Claude API can export its traces to the observability platform that they already use. They can keep the default metadata-only mode unless they need the prompts and responses. They should not use the spans as a complete usage record.
 
-## Find agent failures that hide behind successful responses
+![Trace Claude API requests with OpenTelemetry](/edition-images/2026-12-17/claude-trace-claude-api-requests-with-opentelemetry.webp)
 
-Source: Databricks — https://www.databricks.com/blog/building-self-improving-agents-issue-detection-powered-mlflow
-Published: 2026-12-15
+## Follow a browser click into the backend and agent calls
+
+Source: Pydantic — https://pydantic.dev/articles/frontend-observability-launch
+Published: 2026-12-16
 Channel: news
 
-MLflow is an open-source platform that records and evaluates machine learning and AI applications. Databricks introduced Issue Detection, powered by MLflow, as a beta. It continuously analyzes the production traces of AI agents. A trace records the steps of one agent run.
+Pydantic Logfire is an observability platform that stores traces, including traces of AI agent and model calls. Frontend Observability adds browser data, such as page loads, page speed measures and slow requests from real users.
 
-Databricks says that some recurring failures hide behind successful HTTP 200 responses. Examples are users who correct the agent many times, and failed tool calls that make the agent fall back to another tool.
+The post describes the problem with an example. A customer says that saving an invoice is slow, but the backend trace for the request took 140 milliseconds and raised no error. The wait happened in the browser, before the request went out and after the response came back. From the server, the session looks healthy.
 
-First, MLflow tracing captures each step of an agent run, including model calls, tool calls, latency and token use. Then teams schedule Issue Detection to analyze new traces. It clusters related failures and ranks issues by severity. Each issue links to the affected traces. It checks eight failure categories, such as correctness, latency and cost. Next, with a connected GitHub repository, it can propose a fix as a pull request. Before deployment, teams score the updated agent on an evaluation dataset and compare versions. Finally, teams can turn on monitoring for an issue. MLflow then generates a scorer for that issue and applies it to a sample of new traces.
+First, a team creates a frontend application in Logfire and gets a restricted token for the browser. The token can send data, but it cannot read project data. Then the team installs the browser SDK and calls it before the app makes requests. The SDK records request and interaction traces, uncaught errors and page speed measures.
 
-Databricks says that Issue Detection does not replace human review. Some quality problems need context that the traces do not contain.
+The browser SDK sends trace context with same-origin requests by default. For cross-origin APIs, the team configures trace propagation. An instrumented backend then continues the trace, so the click, the request and the calls behind it are in one tree. Browser spans go to the same store as backend and AI telemetry, and teams can query them with SQL.
 
-Why it matters: Teams that review agent traces by hand can test Issue Detection on a sample of production traces. They should check its findings against human judgment and verify each proposed fix on an evaluation dataset.
+Session Replay, which shows what the user saw, is in early access.
 
-![Find agent failures that hide behind successful responses](/edition-images/2026-12-16/databricks-find-agent-failures-hidden-in-production-traces.webp)
+Why it matters: Teams that run AI features behind a web interface can connect browser spans to backend and agent spans in Logfire. They can then check whether a slow user session waited in the browser or in a later call. They should review the replay masking settings before they record pages with sensitive data.
 
-## Score live model answers to catch quality drops
+![Follow a browser click into the backend and agent calls](/edition-images/2026-12-17/logfire-follow-a-browser-click-into-backend-and-agent-calls.webp)
 
-Source: Amazon Web Services — https://aws.amazon.com/blogs/machine-learning/monitor-compare-and-improve-models-with-generative-ai-online-model-monitoring-in-sagemaker-ai-optimizer/
-Published: 2026-12-15
+## Find the failing tool behind an AI agent error
+
+Source: Telerik (Progress) — https://www.telerik.com/blogs/agent-views-insights-high-level-errors-exact-failing-tool
+Published: 2026-12-16
 Channel: news
 
-Amazon SageMaker AI is an AWS service that hosts and runs machine learning models. Its generative AI online model monitoring judges the quality of model answers on live traffic.
+Progress Nexus is an AI evaluations and observability platform that records the spans of AI agents. A span is a record of one operation, such as a tool call. The tutorial follows a travel planner agent that is built with Genkit, a framework for AI applications.
 
-The post says that a generative AI assistant can give worse answers while operational dashboards stay normal. A support assistant can invent a fee and still return HTTP 200 with normal latency.
+The tutorial says that one failed agent request can hide different causes. The model can fail, a tool can throw an error, or the model can pass a wrong input to a tool. The model chooses tool inputs at runtime, so a developer must see those inputs to reproduce the bug.
 
-First, turn on trace capture on the endpoint. The endpoint then writes each request and response as OpenTelemetry spans to a log group in Amazon CloudWatch Logs. OpenTelemetry is an open standard for telemetry data. Then define evaluation criteria, such as the built-in faithfulness, helpfulness and tone judges, and a pass condition for each. Next, create a monitoring configuration. It sets how much traffic to score and how often to run, as frequently as every five minutes. Finally, each run scores the sampled traces and marks each one passed, failed or unevaluable. It publishes pass-rate metrics to CloudWatch. Monitoring can also score a shadow variant, which receives a copy of production traffic.
+First, the Agents view lists the connected agents. It flags agents that stopped sending traces. Then the agent detail view shows the error rate, latency and model spend, and the Tools tab shows which tool has errors. In the tutorial, the findFlights tool has two errors.
 
-In the example in the post, a simulated retrieval bug removed four of six policy sections. The helpfulness pass rate fell from 80 percent to 36 percent in one five-minute window. After two fine-tuning iterations, a smaller shadow model matched production on all three quality checks on held-out questions. AWS says that it is not ready to replace production, because it still gets some date comparisons wrong.
+Next, the Insights tab groups repeated errors by pattern. This separates configuration errors, such as invalid model names, from the real tool crash. The insight links to a trace. In the trace waterfall, the failed findFlights span is red. The details panel shows the exact input that the model passed, a trip to Ibiza for four passengers.
 
-Why it matters: Teams that serve generative AI models on SageMaker AI endpoints or Amazon Bedrock can turn on trace capture and score sampled live answers. They can then set CloudWatch alarms on the pass rates and use a shadow variant to compare a candidate model on real requests.
+Finally, the tutorial wraps the flight lookup so that the tool returns fallback options instead of an error. A new run then appears with a success status. The failure in the tutorial is simulated.
 
-![Score live model answers to catch quality drops](/edition-images/2026-12-16/sagemaker-score-live-model-answers-for-quality.webp)
+Why it matters: Developers who debug AI agents can group repeated errors before they open single traces. They can then open the failed tool span and read the exact tool input. The tutorial is a vendor walkthrough with a simulated failure, so teams should try the same path on their own traces.
 
-## Test voice agents with call recordings and simulated callers
+![Find the failing tool behind an AI agent error](/edition-images/2026-12-17/progress-find-the-failing-tool-behind-an-agent-error.webp)
 
-Source: Braintrust — https://www.braintrust.dev/blog/evaluating-voice-agents
-Published: 2026-12-15
+## Evaluate every agent trajectory with the raven-1 model
+
+Source: LangChain — https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories
+Published: 2026-12-16
 Channel: news
 
-Braintrust is a platform that records and evaluates AI applications and agents. It released voice evals in public preview. A voice eval checks how a voice agent handles a call.
+LangSmith is the agent engineering platform from LangChain. It records agent traces and derives trajectories from them. A trajectory is a chronological view of an agent session, with its messages, tool calls and tool results.
 
-The post says that a transcript alone misses parts of a call. It can miss transcription errors, long silences, interruptions, or an action that the agent confirmed but did not do.
+LangChain says that long-running agents produce trajectories with hundreds of thousands of tokens. To evaluate every trajectory with a frontier model costs too much, so most teams check only a small sample. When a long trajectory is cut to fit a model, the parts that matter can be lost. An evaluation result alone also does not show where the problem is.
 
-First, review a call in Braintrust. The call recording plays alongside the conversation turns and tool calls in one trace. A trace records one agent run. Then use scores to prioritize human review. Braintrust includes five built-in voice scorers. They check task completion, interruptions, dead air, transcription accuracy and delivery. Next, reproduce a failure with a simulated caller, which responds to the agent turn by turn. Examples are a different accent, repeated interruptions or background noise. The agent connects through a LiveKit room or a WebSocket. Finally, run the simulated conversations against different agent versions and compare their scores.
+raven-1 evaluates a trajectory in two steps, as the companion technical post explains. First, a small projection model reads the whole trajectory in chunks and scores each chunk against the evaluation questions. It keeps the highest ranked chunks, in their original order. Then a decision model reads this shorter projection. It answers all the questions in one pass and identifies the supporting passages.
 
-Voice evals are available for SaaS customers on the Starter, Pro and Enterprise plans.
+The model returns evidence spans, which point to the messages and tool calls in the original trajectory that support an answer. In its internal benchmark, LangChain reports that raven-1 gets 90% of the accuracy of a frontier model from Anthropic, at 450 times lower cost. Teams can use it in LangSmith Online Evaluators or call it on OpenRouter.
 
-Why it matters: Teams that operate voice agents can start with a call that they flagged by hand and use a voice scorer to identify the problem. They can then reproduce the failure with a simulated caller and compare agent versions before release.
+LangChain says that it is working to refine the model on large agent trajectories.
 
-![Test voice agents with call recordings and simulated callers](/edition-images/2026-12-16/braintrust-test-voice-agents-with-recordings-and-simulated-callers.webp)
+Why it matters: Teams that evaluate only a sample of production agent runs can test raven-1 on their own trajectories. They should compare its answers and evidence with their current evaluator before they rely on it. The reported accuracy and cost come from a LangChain internal benchmark.
 
-## Use traces to find why a browser agent failed and test a fix
+![Evaluate every agent trajectory with the raven-1 model](/edition-images/2026-12-17/langchain-evaluate-every-agent-trajectory-with-raven-1.webp)
 
-Source: Langfuse — https://langfuse.com/blog/2026-12-15-self-evolving-agent-langfuse-traces
-Published: 2026-12-15
+## Test whether an agent skill helps with Harbor sandbox tasks
+
+Source: Google Developers Blog — https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform/
+Published: 2026-12-16
 Channel: news
 
-Langfuse is an open-source platform that records traces of LLM applications and agents. A trace records the steps of one run. This guest post from H Company describes an evolution agent. This second agent reads the traces of a browser agent and proposes a change to its setup. Then it tests the change in fresh runs.
+Harbor is an open-source framework for agent tasks. It packages one task as a folder with the task prompt, a container definition, settings and a check that runs after the agent stops. General-purpose agents pair a model with a harness, the program that runs the model in a loop with tools.
 
-In the Pallet Planner task, the browser agent had to fit ten crates on a grid and save the layout. The evolution agent added a solver that finds a layout from crate positions, but later the solver returned no solution.
+The post says that an agent that changes files or data can report success while the saved result is wrong. The trajectory, the record of what the agent did, shows how the agent worked, but it cannot prove that the final state is correct. So a test must grade both the outcome and the trajectory.
 
-First, the team opened the failed call in the Langfuse trace and read the solver input. Then they plotted the coordinates from the call over the screenshot. Four crates were in the wrong spots. The browser looked at one board but asked the solver to pack a different one. Next, the evolution agent kept the solver unchanged and rewrote the browser instructions. The browser had to measure the grid and work out the crate positions before it called the solver. Finally, the team compared the two versions on fresh runs.
+Google says that its managed service, in public preview, runs open-source Harbor in sandboxes inside the user's Google Cloud project. First, the service builds a clean starting container for every trial. Then it runs the agent in isolation. Finally, it scores the final state with the task check and scores the trajectory.
 
-On the original layout, the new version saved a valid plan in all eight runs, and the original instructions saved none. On two new layouts, the new version won on one and tied on the other. So it did not pass the planned test for unseen layouts. On 12 more layouts, the new version saved a valid plan in 23 of 24 runs, and the original instructions saved 15 of 24.
+The example tests an expense policy skill that holds the company rules. Revision 1 of a six-task dataset has no skill, and revision 2 adds the skill. Nothing else changes. Two models ran three times on each revision. Without the skill, every run passed 0 of 6 tasks. With the skill, every run passed 6 of 6 tasks.
 
-Why it matters: Engineers who debug agents that call tools can inspect the tool inputs in the trace and compare them with the real state. They can then test a proposed change on fresh runs and on unseen cases before they keep it.
+The post says that a pass rate does not say why, but the trajectory does. On revision 2, the agent opened the skill in all 36 trials without being told to. Google says that support for custom agents is rolling out in the coming weeks.
 
-![Use traces to find why a browser agent failed and test a fix](/edition-images/2026-12-16/langfuse-use-traces-to-find-why-a-browser-agent-failed.webp)
+Why it matters: Teams that maintain skills for general-purpose agents can run the same tasks with and without one skill. They should read the trajectories as well as the pass rates, to see whether the agent opened the skill and why it failed.
+
+![Test whether an agent skill helps with Harbor sandbox tasks](/edition-images/2026-12-17/google-test-agent-skills-with-harbor-sandbox-tasks.webp)
 
 ---
 

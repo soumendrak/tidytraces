@@ -1,0 +1,390 @@
+{
+  "date": "2026-12-17",
+  "story_window": "2026-12-16",
+  "dek": "Anthropic makes OpenTelemetry tracing generally available on the Claude Platform. Pydantic Logfire connects browser activity to backend and agent traces. A Telerik tutorial traces an agent error to the failing tool. LangChain releases raven-1 to evaluate agent trajectories. Google shows Harbor sandbox tasks that test whether an agent skill helps.",
+  "research": {
+    "status": "complete",
+    "completed_sources": [
+      "hn",
+      "news",
+      "github"
+    ],
+    "checked_urls": [
+      "https://arize.com/blog/",
+      "https://arize.com/blog/feed/",
+      "https://langfuse.com/blog",
+      "https://langfuse.com/changelog",
+      "https://langfuse.com/changelog/rss.xml",
+      "https://www.langchain.com/blog",
+      "https://www.langchain.com/blog/rss.xml",
+      "https://www.braintrust.dev/blog",
+      "https://www.braintrust.dev/blog/atom",
+      "https://opentelemetry.io/blog/index.xml",
+      "https://www.elastic.co/observability-labs/blog",
+      "https://www.elastic.co/blog/feed",
+      "https://www.datadoghq.com/blog/index.xml",
+      "https://www.digitalocean.com/blog",
+      "https://www.splunk.com/en_us/blog/sitemap.xml",
+      "https://www.dynatrace.com/news/",
+      "https://www.dynatrace.com/news/feed/",
+      "https://www.honeycomb.io/blog",
+      "https://www.honeycomb.io/rss/blog.xml",
+      "https://aws.amazon.com/blogs/machine-learning/feed/",
+      "https://grafana.com/blog/index.xml",
+      "https://www.comet.com/site/blog/",
+      "https://www.patronus.ai/blog",
+      "https://langwatch.ai/blog",
+      "https://www.helicone.ai/blog",
+      "https://www.sumologic.com/blog/",
+      "https://www.sumologic.com/help/release-notes-service/",
+      "https://newrelic.com/blog/feed",
+      "https://logz.io/blog/feed/",
+      "https://posthog.com/rss.xml",
+      "https://telemetry.dev/blog/rss.xml",
+      "https://pydantic.dev/articles",
+      "https://claude.com/changelog/opentelemetry-for-claude-platform-is-generally-available",
+      "https://platform.claude.com/docs/en/release-notes/overview",
+      "https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform/",
+      "https://signoz.io/feed.xml"
+    ],
+    "excluded": [
+      {
+        "url": "https://www.langchain.com/blog/how-we-built-raven-1-million-token-trajectories",
+        "reason": "JSON-LD datePublished 2026-12-16T16:50:00.000Z, in the window. It is the technical companion to the raven-1 release. It is the same event, so it is used as supporting detail for the raven-1 story and not as a separate story."
+      },
+      {
+        "url": "https://vercel.com/changelog/raven-1-now-available-on-ai-gateway-for-free",
+        "reason": "JSON-LD datePublished 2026-12-16. Same raven-1 release event; duplicate."
+      },
+      {
+        "url": "https://www.langchain.com/blog/evaluation-of-agentic-products-powered-by-langsmith-at-expedia-group",
+        "reason": "JSON-LD datePublished 2026-12-11T21:49:00.000Z, visible December 11, 2026. The RSS date 2026-12-16 is a resurfacing. Outside the window."
+      },
+      {
+        "url": "https://www.langchain.com/blog/langsmith-managed-agents",
+        "reason": "JSON-LD datePublished 2026-12-10T04:45:00.000Z. Outside the window."
+      },
+      {
+        "url": "https://www.datadoghq.com/blog/ai-gateway-tool-policies/",
+        "reason": "JSON-LD datePublished 2026-12-16, in the window. Datadog AI Gateway tool policies enforce business rules on agent tool calls. This is agent governance and control; the beat fit is weaker than the retained stories."
+      },
+      {
+        "url": "https://arize.com/blog/wise-autonomous-ai-agents-payments-security/",
+        "reason": "article:published_time 2026-12-16T15:37:49+00:00, in the window. A conference talk recap about Wise payment authorization and prompt injection. Agent security and governance; weaker beat fit."
+      },
+      {
+        "url": "https://www.comet.com/site/blog/opik-guardrails/",
+        "reason": "article:published_time 2026-12-16T21:47:54+00:00, in the window. Opik Guardrails is a runtime policy enforcement product. Agent safety; weaker beat fit."
+      },
+      {
+        "url": "https://aws.amazon.com/blogs/machine-learning/trust-in-depth-at-work-let-agents-do-more-on-your-terms/",
+        "reason": "article:published_time 2026-12-16T08:43:51-08:00, in the window. Agent trust, identity and rule enforcement. Governance; weaker beat fit."
+      },
+      {
+        "url": "https://www.dynatrace.com/news/blog/what-makes-ai-enterprise-grade-six-questions-to-ask-before-production/",
+        "reason": "JSON-LD datePublished 2026-12-16T18:31:36+00:00, in the window. A buyer checklist for enterprise AI. General guidance; weaker than the retained stories."
+      },
+      {
+        "url": "https://www.honeycomb.io/blog/ai-is-rocket-fuel-can-you-steer-liz-fong-jones",
+        "reason": "article:published_time 2026-12-16T14:00:00.000Z, in the window. An interview about an observability masterclass. General observability; weaker beat fit."
+      },
+      {
+        "url": "https://langfuse.com/changelog/2026-12-16-ai-gateway-rate-limits",
+        "reason": "Visible December 16, 2026, in the window. Short changelog entry about AI Gateway request rate limits. Gateway control, and too sparse for a story."
+      },
+      {
+        "url": "https://langfuse.com/changelog/2026-12-16-ai-gateway-virtual-model-overrides",
+        "reason": "Visible December 16, 2026, in the window. Short changelog entry about AI Gateway virtual model request settings. Gateway configuration, and too sparse for a story."
+      },
+      {
+        "url": "https://grafana.com/blog/grafana-assistant-s-new-built-in-skills-reduce-the-context-switching-to-better-fit-how-you-work/",
+        "reason": "Grafana blog RSS date 2026-12-16, in the window. The page got HTTP 403. Grafana Assistant skills; weaker beat fit."
+      },
+      {
+        "url": "https://www.infoq.com/news/2026/12/jaeger-ai-troubleshooting-otel/",
+        "reason": "JSON-LD datePublished 2026-12-16T09:00:00+0000. It reports the Jaeger AI troubleshooting preview that the 2026-11-11 edition covered (CNCF post of 2026-11-10). Duplicate of an earlier story, and the original event is outside the window."
+      },
+      {
+        "url": "https://netflixtechblog.com/isolating-observing-and-controlling-ai-agents-c8f6e4c505e7",
+        "reason": "HN 50914916 on 2026-12-16. The original page got HTTP 403. Search results date the post 2026-12-14 or 2026-12-15, so the original publication is outside the window or not verified. Agent sandbox security."
+      },
+      {
+        "url": "https://neosalpha.com/blogs/ai-agent-monitoring-observability/",
+        "reason": "JSON-LD datePublished 2026-12-16T17:21:49+05:30, in the window. A general guide to agent monitoring after deployment; weaker than the retained stories."
+      },
+      {
+        "url": "https://www.patronus.ai/blog/did-the-agent-get-the-memo",
+        "reason": "JSON-LD datePublished 2026-12-10, visible Dec 10, 2026. Outside the window."
+      },
+      {
+        "url": "https://sentanis.ai/blog/fnol-voice-agent-benchmarks",
+        "reason": "HN 50924144 on 2026-12-16; visible December 15, 2026 on the page. Outside the window."
+      },
+      {
+        "url": "https://github.com/tokenkitty/tokenkitty",
+        "reason": "Show HN 50920502 on 2026-12-16. Repository created 2026-11-27; latest release 2026-12-11. No primary publication on the window date."
+      },
+      {
+        "url": "https://github.com/bzdvdn/reactifact",
+        "reason": "Show HN 50916921 on 2026-12-16. Latest release 2026-12-15. No primary publication on the window date."
+      },
+      {
+        "url": "https://github.com/varsh11/agent-mousetrap",
+        "reason": "HN 50920826 on 2026-12-16. Repository created 2026-12-13; release 2026-12-14. No primary publication on the window date."
+      },
+      {
+        "url": "https://www.monologue.events/",
+        "reason": "Show HN 50924067 on 2026-12-16. The page has no publication date. Agent activity feed; weaker beat fit."
+      },
+      {
+        "url": "https://threads.swerdlow.dev/",
+        "reason": "Show HN 50928016 on 2026-12-16. The page has no publication date. Agent chat threads; off the beat."
+      },
+      {
+        "url": "https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-evals-v5.1.0",
+        "reason": "Stable release published 2026-12-16T16:59:19Z. Adds support for the Google Gemini Decisions API and a max_retries override. Small provider addition; too sparse for a story."
+      },
+      {
+        "url": "https://github.com/braintrustdata/braintrust-sdk-javascript/releases/tag/braintrust%404.3.0",
+        "reason": "Stable release published 2026-12-16T22:14:52Z. Support bumps and several small instrumentation fixes, without one substantive change. Too sparse for a story."
+      },
+      {
+        "url": "https://github.com/braintrustdata/braintrust-sdk-javascript/releases/tag/%40braintrust/audio%401.0.1",
+        "reason": "Stable release published 2026-12-16T22:14:55Z. One dependency upgrade. Too sparse."
+      }
+    ],
+    "note": "Scoped sweep; no claim of exhaustive coverage. The Splunk observability listing got HTTP 403; the Splunk blog sitemap had no en_us blog URL with lastmod on 2026-12-16. The SigNoz feed had no new /blog/ links compared with seen.json. The configured GitHub watchlist had three stable releases published on 2026-12-16, and none was retained. The infographic fields are not complete: image_width, image_height, and provenance reviewed, sha256 and optimization stay open until the built-in generated images exist and are reviewed."
+  },
+  "stories": [
+    {
+      "title": "Trace Claude API requests with OpenTelemetry",
+      "publisher": "Anthropic",
+      "url": "https://claude.com/changelog/opentelemetry-for-claude-platform-is-generally-available",
+      "published": "2026-12-16",
+      "source": "news",
+      "category_key": "observability",
+      "summary": "Anthropic made OpenTelemetry tracing generally available on the Claude Platform. Teams can send traces of Claude API requests to their existing observability platform.",
+      "body": [
+        "The Claude Platform is the Anthropic service for the Claude API. OpenTelemetry is an open standard for telemetry data that most observability platforms accept. A trace is the full record of one request. A span is one step in a trace, such as a model request or a tool use.",
+        "The changelog says that OpenTelemetry tracing is now generally available on the Claude Platform. This includes Claude Platform on AWS and Claude Models on Google Cloud that Anthropic manages.",
+        "First, an admin adds a telemetry destination in the Claude Console or with the Admin API. Then the API exports spans for requests to that destination. API tracing covers any client, including the OpenAI SDK. SDK tracing is a second path, set up in code, for clients that use the Anthropic SDK. With both paths, the SDK spans and the API spans of one request can appear in one trace.",
+        "Under the span for a request, the API adds a span for each model request. It also adds a tool span for each server tool or MCP connector tool that the API runs. The traces cover Message Batches API requests, follow tool use into MCP servers, and track token usage and errors by end user.",
+        "By default, spans include metadata only, such as identifiers, timing, status and token counts. A full content mode also includes prompts and responses. The documentation says that span delivery is best effort, so spans are not a complete record of API usage."
+      ],
+      "format": "full",
+      "image": "/edition-images/2026-12-17/claude-trace-claude-api-requests-with-opentelemetry.webp",
+      "takeaway": "Teams that call the Claude API can export its traces to the observability platform that they already use. They can keep the default metadata-only mode unless they need the prompts and responses. They should not use the spans as a complete usage record.",
+      "dedupe_key": "article:claude.com/changelog/opentelemetry-for-claude-platform-is-generally-available",
+      "interest_score": 8,
+      "score_reason": "Primary-source general availability of OpenTelemetry tracing for a major model API, with concrete span coverage, content modes and an evidence limit on span delivery.",
+      "source_evidence": {
+        "url": "https://claude.com/changelog/opentelemetry-for-claude-platform-is-generally-available",
+        "publication_date": "2026-12-16",
+        "raw_date": "2026-12-16",
+        "method": "Visible label 'Generally available Dec 16, 2026' on the original Claude changelog entry. The Claude Platform release notes list 'OpenTelemetry export is out of beta' under December 16, 2026. The page has no machine-readable timestamp, so raw_date holds the visible calendar date."
+      },
+      "image_provenance": {
+        "kind": "generated-editorial",
+        "generator": "built-in-imagegen",
+        "prompt": "Use case: infographic-diagram\nAsset type: newspaper story infographic, a standalone PNG\nPrimary request: explain how the Claude Platform sends OpenTelemetry traces of Claude API requests to an observability platform that a team already uses\nSource-supported facts: an admin adds a telemetry destination in the Claude Console or with the Admin API; the API exports spans for requests to that destination, and these spans cover any client, including the OpenAI SDK; SDK tracing is a second path, set up in code, for clients that use the Anthropic SDK; both paths can put the SDK spans and the API spans of one request in one trace; under a request span, the API adds a span for each model request and a tool span for each server tool or MCP connector tool that the API runs; by default spans include metadata only, such as identifiers, timing, status and token counts; a full content mode also includes prompts and responses; span delivery is best effort\nStyle: warm cream newsprint background, dark ink, restrained blue and orange accents, flat simple line art, generous spacing\nComposition: landscape 4:3; a clear title at the top; on the left two small source boxes stacked, with arrows into one middle box; from the middle box one arrow to a right box; under the middle box a small tree of one request block with three child blocks; readable at article width\nText (verbatim), and no other text: title 'Trace Claude API requests with OpenTelemetry'; upper left box 'API tracing: destination set by an admin'; lower left box 'SDK tracing: set up in code'; middle box 'Claude API spans: model and tool steps'; right box 'Observability platform the team uses'; small label under the middle box 'Default: metadata only'\nConstraints: no invented metrics, no numbers, no unsupported product architecture, no fake screenshots, no unrelated logos, no Anthropic logo, no footer band, no caption, no watermark, no \"AI-generated\" label; very little text\nIMPORTANT: Do NOT add any footer band, bottom strip, caption, tagline, stars or decorative ornaments. The only text in the image is the title and the labels listed above. Leave the bottom area empty cream paper.\nSTRICT: Do not draw any logo, mascot, brand mark, cat, animal or character. Do not add any numbers, digits or measurements that are not in the listed labels. Do not add any text other than the title and the labels listed above.",
+        "based_on": [
+          "https://claude.com/changelog/opentelemetry-for-claude-platform-is-generally-available"
+        ],
+        "reviewed": true,
+        "sha256": "21c58ed41f6128a38189ec467c1cfd447acc32fe9c8bbc893da8a08adf2d46a2",
+        "optimization": {
+          "format": "webp",
+          "quality": 82,
+          "max_width": 1440,
+          "source_sha256": "1ef165be177cd95443d42bb6842c2f1fb94dec718c4e08728009d7d67b34b8e1"
+        }
+      },
+      "image_width": 1152,
+      "image_height": 864
+    },
+    {
+      "title": "Follow a browser click into the backend and agent calls",
+      "publisher": "Pydantic",
+      "url": "https://pydantic.dev/articles/frontend-observability-launch",
+      "published": "2026-12-16",
+      "source": "news",
+      "category_key": "observability",
+      "summary": "Pydantic Logfire made Frontend Observability generally available. It records browser activity in the same traces as backend and AI agent calls. A team can then follow one user action through the whole path.",
+      "body": [
+        "Pydantic Logfire is an observability platform that stores traces, including traces of AI agent and model calls. Frontend Observability adds browser data, such as page loads, page speed measures and slow requests from real users.",
+        "The post describes the problem with an example. A customer says that saving an invoice is slow, but the backend trace for the request took 140 milliseconds and raised no error. The wait happened in the browser, before the request went out and after the response came back. From the server, the session looks healthy.",
+        "First, a team creates a frontend application in Logfire and gets a restricted token for the browser. The token can send data, but it cannot read project data. Then the team installs the browser SDK and calls it before the app makes requests. The SDK records request and interaction traces, uncaught errors and page speed measures.",
+        "The browser SDK sends trace context with same-origin requests by default. For cross-origin APIs, the team configures trace propagation. An instrumented backend then continues the trace, so the click, the request and the calls behind it are in one tree. Browser spans go to the same store as backend and AI telemetry, and teams can query them with SQL.",
+        "Session Replay, which shows what the user saw, is in early access."
+      ],
+      "format": "full",
+      "image": "/edition-images/2026-12-17/logfire-follow-a-browser-click-into-backend-and-agent-calls.webp",
+      "takeaway": "Teams that run AI features behind a web interface can connect browser spans to backend and agent spans in Logfire. They can then check whether a slow user session waited in the browser or in a later call. They should review the replay masking settings before they record pages with sensitive data.",
+      "dedupe_key": "article:pydantic.dev/articles/frontend-observability-launch",
+      "interest_score": 7,
+      "score_reason": "Primary-source general availability of browser tracing that joins backend and AI agent traces, but the feature is mainly frontend observability and the AI link is secondary.",
+      "source_evidence": {
+        "url": "https://pydantic.dev/articles/frontend-observability-launch",
+        "publication_date": "2026-12-16",
+        "raw_date": "2026-12-16T09:00:00.000Z",
+        "method": "article metadata article published time and JSON-LD datePublished 2026-12-16T09:00:00.000Z, with the visible label 2026/12/16, on the original Pydantic article. The Business Wire release on VentureBeat is also dated December 16, 2026."
+      },
+      "image_provenance": {
+        "kind": "generated-editorial",
+        "generator": "built-in-imagegen",
+        "prompt": "Use case: infographic-diagram\nAsset type: newspaper story infographic, a standalone PNG\nPrimary request: explain how Pydantic Logfire records browser activity in the same traces as backend and AI agent calls, so a team can follow one user click through the whole path\nSource-supported facts: a backend trace can look healthy while the user waits, because the wait happened in the browser; the browser SDK sends trace context with its requests; an instrumented backend continues the trace; browser spans land in the same store as backend and AI telemetry and can be queried with SQL; the Logfire page shows page performance measures from real users and the page elements behind poor readings; a send-only browser token cannot read project data\nStyle: warm cream newsprint background, dark ink, restrained blue and orange accents, flat simple line art, generous spacing\nComposition: landscape 4:3; a clear title at the top; below it one tree that starts at the top with a click block, then a browser request block, then a backend block, then two child blocks side by side for the agent and model call and the database query; a small side note box on the right about the browser token; readable at article width\nText (verbatim), and no other text: title 'Follow a click into the backend and agent calls'; top block 'User click in the browser'; second block 'Browser request'; third block 'Backend request'; left child block 'AI agent and model call'; right child block 'Database query'; side note 'Send-only browser token'\nConstraints: no invented metrics, no numbers, no unsupported product architecture, no fake screenshots, no unrelated logos, no footer band, no caption, no watermark, no \"AI-generated\" label; very little text\nIMPORTANT: Do NOT add any footer band, bottom strip, caption, tagline, stars or decorative ornaments. The only text in the image is the title and the labels listed above. Leave the bottom area empty cream paper.",
+        "based_on": [
+          "https://pydantic.dev/articles/frontend-observability-launch"
+        ],
+        "reviewed": true,
+        "sha256": "063773a090a2945ec378fc3e6f3c46a3ccb8af4bd5e1255104a79559401111c5",
+        "optimization": {
+          "format": "webp",
+          "quality": 82,
+          "max_width": 1440,
+          "source_sha256": "a80890efbf09a3065f32280e8bf492eb783393461dcf678d1092504484d1e713"
+        }
+      },
+      "image_width": 1152,
+      "image_height": 864
+    },
+    {
+      "title": "Find the failing tool behind an AI agent error",
+      "publisher": "Telerik (Progress)",
+      "url": "https://www.telerik.com/blogs/agent-views-insights-high-level-errors-exact-failing-tool",
+      "published": "2026-12-16",
+      "source": "news",
+      "category_key": "agents",
+      "summary": "A Telerik tutorial follows an AI agent error in the Progress Nexus platform. It goes from a high error rate to the exact tool and tool input that failed.",
+      "body": [
+        "Progress Nexus is an AI evaluations and observability platform that records the spans of AI agents. A span is a record of one operation, such as a tool call. The tutorial follows a travel planner agent that is built with Genkit, a framework for AI applications.",
+        "The tutorial says that one failed agent request can hide different causes. The model can fail, a tool can throw an error, or the model can pass a wrong input to a tool. The model chooses tool inputs at runtime, so a developer must see those inputs to reproduce the bug.",
+        "First, the Agents view lists the connected agents. It flags agents that stopped sending traces. Then the agent detail view shows the error rate, latency and model spend, and the Tools tab shows which tool has errors. In the tutorial, the findFlights tool has two errors.",
+        "Next, the Insights tab groups repeated errors by pattern. This separates configuration errors, such as invalid model names, from the real tool crash. The insight links to a trace. In the trace waterfall, the failed findFlights span is red. The details panel shows the exact input that the model passed, a trip to Ibiza for four passengers.",
+        "Finally, the tutorial wraps the flight lookup so that the tool returns fallback options instead of an error. A new run then appears with a success status. The failure in the tutorial is simulated."
+      ],
+      "format": "full",
+      "image": "/edition-images/2026-12-17/progress-find-the-failing-tool-behind-an-agent-error.webp",
+      "takeaway": "Developers who debug AI agents can group repeated errors before they open single traces. They can then open the failed tool span and read the exact tool input. The tutorial is a vendor walkthrough with a simulated failure, so teams should try the same path on their own traces.",
+      "dedupe_key": "article:www.telerik.com/blogs/agent-views-insights-high-level-errors-exact-failing-tool",
+      "interest_score": 6,
+      "score_reason": "Primary-source walkthrough of tracing an agent failure to the failing tool and its input, but it is a vendor tutorial with a simulated error.",
+      "source_evidence": {
+        "url": "https://www.telerik.com/blogs/agent-views-insights-high-level-errors-exact-failing-tool",
+        "publication_date": "2026-12-16",
+        "raw_date": "2026-12-16T17:05:33+00:00",
+        "method": "article:published_time 2026-12-16T17:05:33+00:00 and JSON-LD datePublished 2026-12-16T17:05:33, with the visible label 'Published: December 16, 2026', on the original Telerik page."
+      },
+      "image_provenance": {
+        "kind": "generated-editorial",
+        "generator": "built-in-imagegen",
+        "prompt": "Use case: infographic-diagram\nAsset type: newspaper story infographic, a standalone PNG\nPrimary request: explain the investigation path in the Progress Nexus tutorial, from finding an agent with errors to the exact tool input that caused a failure\nSource-supported facts: the Agents view lists connected agents and flags agents that stopped sending traces; the agent detail view shows the error rate, latency and model spend; the Tools tab shows which tool has errors; the Insights tab groups repeated errors by pattern, which separates configuration errors from a real tool crash; the insight links to a trace; the trace waterfall marks the failed tool span, and the details panel shows the exact input arguments that the model passed to the tool\nStyle: warm cream newsprint background, dark ink, restrained blue and orange accents, flat simple line art, generous spacing\nComposition: landscape 4:3; a clear title at the top; below it five boxes in a row connected by arrows, left to right; the last box shows a small vertical timeline with one step marked; readable at article width\nText (verbatim), and no other text: title 'From an agent error to the failing tool'; first box 'Agents view: find agents with errors'; second box 'Tools tab: which tool fails'; third box 'Insights: group repeated errors'; fourth box 'Linked trace'; fifth box 'Failed tool span and its input'\nConstraints: no invented metrics, no numbers, no unsupported product architecture, no fake screenshots, no unrelated logos, no footer band, no caption, no watermark, no \"AI-generated\" label; very little text\nIMPORTANT: Do NOT add any footer band, bottom strip, caption, tagline, stars or decorative ornaments. The only text in the image is the title and the labels listed above. Leave the bottom area empty cream paper.\nSTRICT: Do not draw any logo, mascot, brand mark, cat, animal or character. Do not add any numbers, digits or measurements that are not in the listed labels. Do not add any text other than the title and the labels listed above.",
+        "based_on": [
+          "https://www.telerik.com/blogs/agent-views-insights-high-level-errors-exact-failing-tool"
+        ],
+        "reviewed": true,
+        "sha256": "47cb134b96aac9ef34b28ed4a37b1e4872172d6c27e7761105a9b5c2f473c7f2",
+        "optimization": {
+          "format": "webp",
+          "quality": 82,
+          "max_width": 1440,
+          "source_sha256": "0308049bbf556106125b54c292a22ef5e453e4b4391ad7f7f2e4787ba1862209"
+        }
+      },
+      "image_width": 1152,
+      "image_height": 864
+    },
+    {
+      "title": "Evaluate every agent trajectory with the raven-1 model",
+      "publisher": "LangChain",
+      "url": "https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories",
+      "published": "2026-12-16",
+      "source": "news",
+      "category_key": "evals",
+      "summary": "LangChain released raven-1, a model that evaluates agent trajectories. LangChain says that its cost is low enough to evaluate every agent run, and it points to the evidence behind each result.",
+      "body": [
+        "LangSmith is the agent engineering platform from LangChain. It records agent traces and derives trajectories from them. A trajectory is a chronological view of an agent session, with its messages, tool calls and tool results.",
+        "LangChain says that long-running agents produce trajectories with hundreds of thousands of tokens. To evaluate every trajectory with a frontier model costs too much, so most teams check only a small sample. When a long trajectory is cut to fit a model, the parts that matter can be lost. An evaluation result alone also does not show where the problem is.",
+        "raven-1 evaluates a trajectory in two steps, as the companion technical post explains. First, a small projection model reads the whole trajectory in chunks and scores each chunk against the evaluation questions. It keeps the highest ranked chunks, in their original order. Then a decision model reads this shorter projection. It answers all the questions in one pass and identifies the supporting passages.",
+        "The model returns evidence spans, which point to the messages and tool calls in the original trajectory that support an answer. In its internal benchmark, LangChain reports that raven-1 gets 90% of the accuracy of a frontier model from Anthropic, at 450 times lower cost. Teams can use it in LangSmith Online Evaluators or call it on OpenRouter.",
+        "LangChain says that it is working to refine the model on large agent trajectories."
+      ],
+      "format": "full",
+      "image": "/edition-images/2026-12-17/langchain-evaluate-every-agent-trajectory-with-raven-1.webp",
+      "takeaway": "Teams that evaluate only a sample of production agent runs can test raven-1 on their own trajectories. They should compare its answers and evidence with their current evaluator before they rely on it. The reported accuracy and cost come from a LangChain internal benchmark.",
+      "dedupe_key": "article:www.langchain.com/blog/raven-1-evaluating-agent-trajectories",
+      "interest_score": 8,
+      "score_reason": "Primary-source release of a model for online evaluation of full agent trajectories, with the two-step method, evidence spans and vendor benchmark results.",
+      "source_evidence": {
+        "url": "https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories",
+        "publication_date": "2026-12-16",
+        "raw_date": "2026-12-16T16:49:00.000Z",
+        "method": "JSON-LD datePublished 2026-12-16T16:49:00.000Z and visible label December 16, 2026 on the original LangChain page. The LangChain blog RSS item is dated 2026-12-16. The companion post 'How we built raven-1' (JSON-LD datePublished 2026-12-16T16:50:00.000Z) supplies the two-step method."
+      },
+      "image_provenance": {
+        "kind": "generated-editorial",
+        "generator": "built-in-imagegen",
+        "prompt": "Use case: infographic-diagram\nAsset type: newspaper story infographic, a standalone PNG\nPrimary request: explain how LangChain's raven-1 model evaluates long agent trajectories in two steps and points to the evidence behind each answer\nSource-supported facts: an agent trajectory is a chronological view of an agent session with messages, tool calls and tool results; the projection step is a small model that reads the whole trajectory in chunks and scores each chunk against the evaluation questions; it keeps the highest ranked chunks in their original order as a projection; the decision step reads the projection, answers all the evaluation questions at once and identifies supporting evidence; evidence spans point to the messages and tool calls in the original trajectory that support an answer\nStyle: warm cream newsprint background, dark ink, restrained blue and orange accents, flat simple line art, generous spacing\nComposition: landscape 4:3; a clear title at the top; a flow from left to right with four boxes and three arrows; the first box shows a long vertical strip of many small lines, with a few lines highlighted; the third box shows a short strip of a few lines; readable at article width\nText (verbatim), and no other text: title 'Evaluate long agent trajectories in two steps'; first box 'Long agent trajectory'; second box 'Projection step: keep relevant chunks'; third box 'Decision step: answer all questions'; fourth box 'Evidence spans in the original trajectory'\nConstraints: no invented metrics, no numbers, no unsupported product architecture, no fake screenshots, no unrelated logos, no footer band, no caption, no watermark, no \"AI-generated\" label; very little text\nIMPORTANT: Do NOT add any footer band, bottom strip, caption, tagline, stars or decorative ornaments. The only text in the image is the title and the labels listed above. Leave the bottom area empty cream paper.",
+        "based_on": [
+          "https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories"
+        ],
+        "reviewed": true,
+        "sha256": "024bded1ccea984e1152701129c4e17dcf57f04c2104cff650b5c5f83dfdacee",
+        "optimization": {
+          "format": "webp",
+          "quality": 82,
+          "max_width": 1440,
+          "source_sha256": "f67f4b6b815dbfb5dff3342c8280cf80d504af60f51bfbf1af112d89b9c6b7ee"
+        }
+      },
+      "image_width": 1152,
+      "image_height": 864
+    },
+    {
+      "title": "Test whether an agent skill helps with Harbor sandbox tasks",
+      "publisher": "Google Developers Blog",
+      "url": "https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform/",
+      "published": "2026-12-16",
+      "source": "news",
+      "category_key": "evals",
+      "summary": "Google describes managed Harbor evaluations on the Gemini platform, in public preview. The post uses them to test whether an agent skill adds value, with a check of the final state and a look at the trajectory.",
+      "body": [
+        "Harbor is an open-source framework for agent tasks. It packages one task as a folder with the task prompt, a container definition, settings and a check that runs after the agent stops. General-purpose agents pair a model with a harness, the program that runs the model in a loop with tools.",
+        "The post says that an agent that changes files or data can report success while the saved result is wrong. The trajectory, the record of what the agent did, shows how the agent worked, but it cannot prove that the final state is correct. So a test must grade both the outcome and the trajectory.",
+        "Google says that its managed service, in public preview, runs open-source Harbor in sandboxes inside the user's Google Cloud project. First, the service builds a clean starting container for every trial. Then it runs the agent in isolation. Finally, it scores the final state with the task check and scores the trajectory.",
+        "The example tests an expense policy skill that holds the company rules. Revision 1 of a six-task dataset has no skill, and revision 2 adds the skill. Nothing else changes. Two models ran three times on each revision. Without the skill, every run passed 0 of 6 tasks. With the skill, every run passed 6 of 6 tasks.",
+        "The post says that a pass rate does not say why, but the trajectory does. On revision 2, the agent opened the skill in all 36 trials without being told to. Google says that support for custom agents is rolling out in the coming weeks."
+      ],
+      "format": "full",
+      "image": "/edition-images/2026-12-17/google-test-agent-skills-with-harbor-sandbox-tasks.webp",
+      "takeaway": "Teams that maintain skills for general-purpose agents can run the same tasks with and without one skill. They should read the trajectories as well as the pass rates, to see whether the agent opened the skill and why it failed.",
+      "dedupe_key": "article:developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform",
+      "interest_score": 8,
+      "score_reason": "Primary-source description of managed sandbox agent evaluation with outcome and trajectory scoring, and a worked skill ablation with reported results.",
+      "source_evidence": {
+        "url": "https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform/",
+        "publication_date": "2026-12-16",
+        "raw_date": "2026-12-16",
+        "method": "JSON-LD datePublished 2026-12-16 and visible label 'DEC. 16, 2026' on the original Google Developers Blog page. The page has a date without a time, so raw_date holds the calendar date."
+      },
+      "image_provenance": {
+        "kind": "generated-editorial",
+        "generator": "built-in-imagegen",
+        "prompt": "Use case: infographic-diagram\nAsset type: newspaper story infographic, a standalone PNG\nPrimary request: explain how a Harbor task tests whether an agent skill helps, by running the same tasks without the skill and with the skill, and then reading the pass results together with the agent trajectories\nSource-supported facts: Harbor packages one agent task as a folder with the task prompt, a container definition, settings and a check that runs after the agent stops; the managed service builds a clean starting container for every trial and scores both the final state and the trajectory; in the example, the company policy rules exist only in the skill; revision 1 has no skill and revision 2 adds the skill; nothing else changes between the revisions; the pass rate does not say why, and the trajectory shows whether the agent opened the skill\nStyle: warm cream newsprint background, dark ink, restrained blue and orange accents, flat simple line art, generous spacing\nComposition: landscape 4:3; a clear title at the top; two rows that start from one box of task folders on the left; the upper row goes to a box without a skill and then to a result box; the lower row goes to a box with a skill and then to a result box; both result boxes lead to one box on the right; readable at article width\nText (verbatim), and no other text: title 'Test an agent skill with and without it'; left box 'Same Harbor tasks and check'; upper middle box 'Revision 1: no skill'; lower middle box 'Revision 2: skill added'; upper result box 'Final state check'; lower result box 'Final state check'; right box 'Read the trajectories to see why'\nConstraints: no invented metrics, no numbers, no pass counts, no unsupported product architecture, no fake screenshots, no unrelated logos, no footer band, no caption, no watermark, no \"AI-generated\" label; very little text\nIMPORTANT: Do NOT add any footer band, bottom strip, caption, tagline, stars or decorative ornaments. The only text in the image is the title and the labels listed above. Leave the bottom area empty cream paper.\nSTRICT: Do not draw any logo, mascot, brand mark, cat, animal or character. Do not add any numbers, digits or measurements that are not in the listed labels. Do not add any text other than the title and the labels listed above.",
+        "based_on": [
+          "https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform/"
+        ],
+        "reviewed": true,
+        "sha256": "9a70f60e77b90416213f90d849d233bba99f35d4a01f56d30832db9954c73aa8",
+        "optimization": {
+          "format": "webp",
+          "quality": 82,
+          "max_width": 1440,
+          "source_sha256": "3f2dae2ff0583b12b6e69e01b8f240eda86177a9a2d1e417b8ec138d7ffe57c8"
+        }
+      },
+      "image_width": 1152,
+      "image_height": 864
+    }
+  ]
+}
