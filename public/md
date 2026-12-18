@@ -1,109 +1,117 @@
-# AI Observability Daily — 2026-12-17
+# AI Observability Daily — 2026-12-18
 
 By Soumendra Kumar Sahoo
 
 Canonical: https://tidytraces.com/
-Coverage window: 2026-12-16
+Coverage window: 2026-12-17
 
-## Trace Claude API requests with OpenTelemetry
+## See every model and tool call of an agent session
 
-Source: Anthropic — https://claude.com/changelog/opentelemetry-for-claude-platform-is-generally-available
-Published: 2026-12-16
+Source: Cloudflare — https://developers.cloudflare.com/changelog/post/2026-12-17-agent-tracing/
+Published: 2026-12-17
 Channel: news
 
-The Claude Platform is the Anthropic service for the Claude API. OpenTelemetry is an open standard for telemetry data that most observability platforms accept. A trace is the full record of one request. A span is one step in a trace, such as a model request or a tool use.
+Cloudflare Agents is the Cloudflare platform for building AI agents. A trace is the full record of one agent run, and a span is one step in it.
 
-The changelog says that OpenTelemetry tracing is now generally available on the Claude Platform. This includes Claude Platform on AWS and Claude Models on Google Cloud that Anthropic manages.
+The changelog says that agent tracing lets a team understand what an agent did in every session.
 
-First, an admin adds a telemetry destination in the Claude Console or with the Admin API. Then the API exports spans for requests to that destination. API tracing covers any client, including the OpenAI SDK. SDK tracing is a second path, set up in code, for clients that use the Anthropic SDK. With both paths, the SDK spans and the API spans of one request can appear in one trace.
+First, a team turns on agent tracing in its Observability settings. Then it adds an OTLP binding, which links the Worker to the OpenTelemetry trace intake. Finally, it passes that binding to the tracing option of the agent framework. Supported frameworks include Pi, the AI SDK and Flue.
 
-Under the span for a request, the API adds a span for each model request. It also adds a tool span for each server tool or MCP connector tool that the API runs. The traces cover Message Batches API requests, follow tool use into MCP servers, and track token usage and errors by end user.
+Pi and Flue agent runs stay together in one trace across invocations and restarts. Engineers can inspect sessions in the Agents dashboard as a session replay or a trace waterfall. When Workers traces are on, platform operations, such as database queries, appear next to the model and tool calls.
 
-By default, spans include metadata only, such as identifiers, timing, status and token counts. A full content mode also includes prompts and responses. The documentation says that span delivery is best effort, so spans are not a complete record of API usage.
+By default, agent tracing records prompts, responses, tool arguments and results, and errors. The documentation says that this content can contain personal or sensitive data. A team can set content to false for metadata only. The traces follow the OpenTelemetry GenAI semantic conventions and can go to a compatible OpenTelemetry destination.
 
-Why it matters: Teams that call the Claude API can export its traces to the observability platform that they already use. They can keep the default metadata-only mode unless they need the prompts and responses. They should not use the spans as a complete usage record.
+Teams that used agent traces through Workers traces alone must upgrade and add the binding. Until they do, their agents no longer appear in the Agents dashboard.
 
-![Trace Claude API requests with OpenTelemetry](/edition-images/2026-12-17/claude-trace-claude-api-requests-with-opentelemetry.webp)
+Why it matters: Teams that run agents on Cloudflare can turn on agent tracing to see each session as one trace. They should decide whether to record message and tool content, because content recording is on by default. Existing users of agent traces through Workers traces should follow the migration steps.
 
-## Follow a browser click into the backend and agent calls
+![See every model and tool call of an agent session](/edition-images/2026-12-18/cloudflare-see-every-model-and-tool-call-of-an-agent-session.webp)
 
-Source: Pydantic — https://pydantic.dev/articles/frontend-observability-launch
-Published: 2026-12-16
+## Route AI agent traces to each tool with its own rules
+
+Source: OpenSpans — https://github.com/openspans/openspans
+Published: 2026-12-17
+Channel: hn
+
+OpenSpans is an open-source router for AI agent traces. Agents send their traces to the router over OpenTelemetry, an open standard for telemetry data.
+
+The project README says that most teams keep agent traces in three or four places, such as an evaluation tool or a log store. Each place wants a different slice of the data, and some of them should not see user prompts.
+
+First, a team points the exporter of each agent at the router and gives it a key. Then the team writes one YAML configuration file with the destinations and the routing rules.
+
+Each route can have its own rules. One destination can keep a full copy in the team's own S3 bucket or in Kafka. Another can get the errors and a sample of whole sessions. A transform can hash emails and API keys, or drop prompts, for one destination while the internal copy stays complete.
+
+Every destination has its own queue, so when one destination stalls, traces keep flowing to the others. The router keeps no state, so a restart loses the spans that wait in its memory queues. For replay, the README suggests a durable sink such as Kafka.
+
+The README says that OpenSpans does not replace tools such as Langfuse, Braintrust or Datadog. It feeds them.
+
+Why it matters: Teams that send agent traces to several tools can put one router in front of them. They can keep the routing, sampling and redaction rules in one file. They should plan for the loss of queued spans on a restart, and add a durable sink if they need replay.
+
+![Route AI agent traces to each tool with its own rules](/edition-images/2026-12-18/openspans-route-agent-traces-to-each-tool-with-its-own-rules.webp)
+
+## See agents, conversations and eval results in one place
+
+Source: Dash0 — https://www.dash0.com/changelog/ai-observability-is-generally-available
+Published: 2026-12-17
 Channel: news
 
-Pydantic Logfire is an observability platform that stores traces, including traces of AI agent and model calls. Frontend Observability adds browser data, such as page loads, page speed measures and slow requests from real users.
+Dash0 is an observability platform built on OpenTelemetry, an open standard for telemetry data. An eval is a check that scores an answer.
 
-The post describes the problem with an example. A customer says that saving an invoice is slow, but the backend trace for the request took 140 milliseconds and raised no error. The wait happened in the browser, before the request went out and after the response came back. From the server, the session looks healthy.
+The changelog says that Dash0 could already show agent response times and costs. The new views add what each agent did and whether the answer was good.
 
-First, a team creates a frontend application in Logfire and gets a restricted token for the browser. The token can send data, but it cannot read project data. Then the team installs the browser SDK and calls it before the app makes requests. The SDK records request and interaction traces, uncaught errors and page speed measures.
+First, the Agents view lists every agent with its turns, tool errors, response time, cost and eval results. The values appear next to the previous period, so a change that makes an agent slower or costlier shows as a jump. Tool and MCP server error rates are listed per agent.
 
-The browser SDK sends trace context with same-origin requests by default. For cross-origin APIs, the team configures trace propagation. An instrumented backend then continues the trace, so the click, the request and the calls behind it are in one tree. Browser spans go to the same store as backend and AI telemetry, and teams can query them with SQL.
+Then the Conversations view shows a conversation turn by turn, as the user saw it, with each tool call, its arguments and its result. For a reported bad answer, a team can filter by the conversation ID and show only errors.
 
-Session Replay, which shows what the user saw, is in early access.
+Finally, evals score agent answers with an LLM judge as the spans arrive. Each verdict sits on the span that it judged, with a one-sentence explanation. A check rule from an eval can notify the team when failures rise.
 
-Why it matters: Teams that run AI features behind a web interface can connect browser spans to backend and agent spans in Logfire. They can then check whether a slow user session waited in the browser or in a later call. They should review the replay masking settings before they record pages with sensitive data.
+Agents come from agent invocation spans, and conversations come from the conversation ID attribute. The transcript, and evals that read messages, need instrumentation that captures message content.
 
-![Follow a browser click into the backend and agent calls](/edition-images/2026-12-17/logfire-follow-a-browser-click-into-backend-and-agent-calls.webp)
+Why it matters: Teams that send OpenTelemetry GenAI spans to Dash0 can use these views to connect agent cost, tool errors, conversations and answer quality. They should check that their instrumentation records message content and conversation IDs, because the transcripts and some evals need them.
 
-## Find the failing tool behind an AI agent error
+![See agents, conversations and eval results in one place](/edition-images/2026-12-18/dash0-see-agents-conversations-and-eval-results-in-one-place.webp)
 
-Source: Telerik (Progress) — https://www.telerik.com/blogs/agent-views-insights-high-level-errors-exact-failing-tool
-Published: 2026-12-16
+## Measure whether agent tools complete developer tasks
+
+Source: Datadog — https://www.datadoghq.com/blog/engineering/measuring-agent-experience/
+Published: 2026-12-17
 Channel: news
 
-Progress Nexus is an AI evaluations and observability platform that records the spans of AI agents. A span is a record of one operation, such as a tool call. The tutorial follows a travel planner agent that is built with Genkit, a framework for AI applications.
+The Datadog Software Delivery MCP toolset gives AI agents access to Datadog CI/CD and test data. MCP, the Model Context Protocol, connects AI agents to tools. The team calls agent experience how easily an agent completes a user task with a product.
 
-The tutorial says that one failed agent request can hide different causes. The model can fail, a tool can throw an error, or the model can pass a wrong input to a tool. The model chooses tool inputs at runtime, so a developer must see those inputs to reproduce the bug.
+The post says that internal users sometimes could not complete tasks with the MCP tools. Inside the team, opinions were mostly based on gut feeling.
 
-First, the Agents view lists the connected agents. It flags agents that stopped sending traces. Then the agent detail view shows the error rate, latency and model spend, and the Tools tab shows which tool has errors. In the tutorial, the findFlights tool has two errors.
+First, the team defined a maturity model that rates capability groups against explicit criteria. Then it built an evaluation set of developer tasks from Datadog Agent Observability traces and user feedback. Each task had an expected result and grading criteria.
 
-Next, the Insights tab groups repeated errors by pattern. This separates configuration errors, such as invalid model names, from the real tool crash. The insight links to a trace. In the trace waterfall, the failed findFlights span is red. The details panel shows the exact input that the model passed, a trip to Ibiza for four passengers.
+The team compared three configurations with Claude Code. The baseline turned off the Software Delivery MCP. The other two turned it on, with and without third-party tools. Each test ran three to five times per configuration, and a grading agent evaluated the results.
 
-Finally, the tutorial wraps the flight lookup so that the tool returns fallback options instead of an error. A new run then appears with a success status. The failure in the tutorial is simulated.
+In the baseline, Claude Code passed 11 of 16 tasks. Both MCP configurations passed more tasks, but the baseline showed that agents could already do many tasks with other tools. The team then improved tool descriptions and error messages and added write tools.
 
-Why it matters: Developers who debug AI agents can group repeated errors before they open single traces. They can then open the failed tool span and read the exact tool input. The tutorial is a vendor walkthrough with a simulated failure, so teams should try the same path on their own traces.
+The team now runs an experiment before it adds a tool, skill or prompt to its MCP. It reruns the evaluations when models change.
 
-![Find the failing tool behind an AI agent error](/edition-images/2026-12-17/progress-find-the-failing-tool-behind-an-agent-error.webp)
+Why it matters: Teams that build MCP tools for AI agents can measure agent experience with realistic tasks and a baseline that turns their tools off. The baseline shows where the tools add value and where existing tools are already sufficient.
 
-## Evaluate every agent trajectory with the raven-1 model
+![Measure whether agent tools complete developer tasks](/edition-images/2026-12-18/datadog-measure-whether-agent-tools-complete-developer-tasks.webp)
 
-Source: LangChain — https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories
-Published: 2026-12-16
+## Test a new model on real traffic before users see it
+
+Source: LaunchDarkly — https://launchdarkly.com/changelog/test-a-new-model-on-real-traffic-with-shadow-testing/
+Published: 2026-12-17
 Channel: news
 
-LangSmith is the agent engineering platform from LangChain. It records agent traces and derives trajectories from them. A trajectory is a chronological view of an agent session, with its messages, tool calls and tool results.
+LaunchDarkly is a platform that controls feature releases and manages models and prompts for AI agents. A variation is one version of a model or prompt configuration. A judge is a model that scores an answer against a set of criteria.
 
-LangChain says that long-running agents produce trajectories with hundreds of thousands of tokens. To evaluate every trajectory with a frontier model costs too much, so most teams check only a small sample. When a long trajectory is cut to fit a model, the parts that matter can be lost. An evaluation result alone also does not show where the problem is.
+The changelog says that teams can now test a new model or prompt on real production traffic. They can do this before any user sees the new model or prompt.
 
-raven-1 evaluates a trajectory in two steps, as the companion technical post explains. First, a small projection model reads the whole trajectory in chunks and scores each chunk against the evaluation questions. It keeps the highest ranked chunks, in their original order. Then a decision model reads this shorter projection. It answers all the questions in one pass and identifies the supporting passages.
+First, shadow testing sends a copy of a share of the live requests to a candidate variation in the background. Then the same judges score the answer of the live variation and the answer of the candidate. Finally, the results show quality, cost and latency side by side.
 
-The model returns evidence spans, which point to the messages and tool calls in the original trajectory that support an answer. In its internal benchmark, LangChain reports that raven-1 gets 90% of the accuracy of a frontier model from Anthropic, at 450 times lower cost. Teams can use it in LangSmith Online Evaluators or call it on OpenRouter.
+Users only ever get the answer from the live variation. When the candidate holds up, the team can move it into a guarded rollout from the same configuration.
 
-LangChain says that it is working to refine the model on large agent trajectories.
+Shadow testing works in the Python, Node.js and Go AI SDKs. Each shadowed request, and each judge that scores it, counts toward the AI runs of the account. Each one is also an extra call to the model provider, so the changelog says to start with a small share of traffic.
 
-Why it matters: Teams that evaluate only a sample of production agent runs can test raven-1 on their own trajectories. They should compare its answers and evidence with their current evaluator before they rely on it. The reported accuracy and cost come from a LangChain internal benchmark.
+Why it matters: Teams that plan to change the model or prompt of a production agent can compare the candidate with the live version first. The comparison uses real traffic before a rollout. They should start with a small share of traffic, because each shadowed request and each judge call adds model provider calls.
 
-![Evaluate every agent trajectory with the raven-1 model](/edition-images/2026-12-17/langchain-evaluate-every-agent-trajectory-with-raven-1.webp)
-
-## Test whether an agent skill helps with Harbor sandbox tasks
-
-Source: Google Developers Blog — https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform/
-Published: 2026-12-16
-Channel: news
-
-Harbor is an open-source framework for agent tasks. It packages one task as a folder with the task prompt, a container definition, settings and a check that runs after the agent stops. General-purpose agents pair a model with a harness, the program that runs the model in a loop with tools.
-
-The post says that an agent that changes files or data can report success while the saved result is wrong. The trajectory, the record of what the agent did, shows how the agent worked, but it cannot prove that the final state is correct. So a test must grade both the outcome and the trajectory.
-
-Google says that its managed service, in public preview, runs open-source Harbor in sandboxes inside the user's Google Cloud project. First, the service builds a clean starting container for every trial. Then it runs the agent in isolation. Finally, it scores the final state with the task check and scores the trajectory.
-
-The example tests an expense policy skill that holds the company rules. Revision 1 of a six-task dataset has no skill, and revision 2 adds the skill. Nothing else changes. Two models ran three times on each revision. Without the skill, every run passed 0 of 6 tasks. With the skill, every run passed 6 of 6 tasks.
-
-The post says that a pass rate does not say why, but the trajectory does. On revision 2, the agent opened the skill in all 36 trials without being told to. Google says that support for custom agents is rolling out in the coming weeks.
-
-Why it matters: Teams that maintain skills for general-purpose agents can run the same tasks with and without one skill. They should read the trajectories as well as the pass rates, to see whether the agent opened the skill and why it failed.
-
-![Test whether an agent skill helps with Harbor sandbox tasks](/edition-images/2026-12-17/google-test-agent-skills-with-harbor-sandbox-tasks.webp)
+![Test a new model on real traffic before users see it](/edition-images/2026-12-18/launchdarkly-test-a-new-model-on-real-traffic-before-users-see-it.webp)
 
 ---
 

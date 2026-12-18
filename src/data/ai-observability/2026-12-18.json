@@ -1,0 +1,427 @@
+{
+  "date": "2026-12-18",
+  "story_window": "2026-12-17",
+  "dek": "Cloudflare adds agent tracing that records each agent session in one trace. OpenSpans routes AI agent traces to each tool with its own rules. Dash0 makes its AI Observability views for agents, conversations and evals generally available. Datadog measures whether its agent tools complete developer tasks. LaunchDarkly adds shadow testing for a new model on real traffic.",
+  "research": {
+    "status": "complete",
+    "completed_sources": [
+      "hn",
+      "news",
+      "github"
+    ],
+    "checked_urls": [
+      "https://arize.com/blog/",
+      "https://arize.com/blog/feed/",
+      "https://langfuse.com/blog",
+      "https://langfuse.com/changelog",
+      "https://langfuse.com/changelog/rss.xml",
+      "https://www.langchain.com/blog",
+      "https://www.langchain.com/blog/rss.xml",
+      "https://www.braintrust.dev/blog",
+      "https://www.braintrust.dev/blog/atom",
+      "https://opentelemetry.io/blog/index.xml",
+      "https://www.elastic.co/observability-labs/blog",
+      "https://www.elastic.co/blog/feed",
+      "https://www.datadoghq.com/blog/index.xml",
+      "https://www.digitalocean.com/blog",
+      "https://www.splunk.com/en_us/blog/observability.html",
+      "https://www.splunk.com/en_us/blog/sitemap.xml",
+      "https://www.dynatrace.com/news/",
+      "https://www.dynatrace.com/news/feed/",
+      "https://www.honeycomb.io/blog",
+      "https://www.honeycomb.io/rss/blog.xml",
+      "https://aws.amazon.com/blogs/machine-learning/feed/",
+      "https://grafana.com/blog/index.xml",
+      "https://www.comet.com/site/blog/",
+      "https://www.patronus.ai/blog",
+      "https://langwatch.ai/blog",
+      "https://www.helicone.ai/blog",
+      "https://www.sumologic.com/blog/",
+      "https://newrelic.com/blog/feed",
+      "https://logz.io/blog/feed/",
+      "https://posthog.com/rss.xml",
+      "https://telemetry.dev/blog/rss.xml",
+      "https://livekit.com/blog/",
+      "https://pydantic.dev/articles",
+      "https://developers.cloudflare.com/changelog/post/2026-12-17-agent-tracing/",
+      "https://developers.cloudflare.com/agents/runtime/observability/tracing/",
+      "https://www.dash0.com/changelog/ai-observability-is-generally-available",
+      "https://launchdarkly.com/changelog/test-a-new-model-on-real-traffic-with-shadow-testing/",
+      "https://github.com/openspans/openspans",
+      "https://signoz.io/feed.xml"
+    ],
+    "excluded": [
+      {
+        "url": "https://launchdarkly.com/changelog/turn-bad-production-answers-into-tests/",
+        "reason": "Visible label December 17, 2026, in the window. Short changelog entry about golden datasets from production conversations. Eligible, but narrower than the retained stories; kept as a reserve."
+      },
+      {
+        "url": "https://www.braintrust.dev/blog/query-burst",
+        "reason": "Visible and metadata label 17 December 2026, in the window. Query burst lets teams continue trace queries after the organization rate limit. Eligible, but narrower and about query capacity; kept as a reserve."
+      },
+      {
+        "url": "https://artificialanalysis.ai/articles/optima-cli",
+        "reason": "JSON-LD datePublished 2026-12-17, in the window. Optima CLI builds and runs evals from local files and traces. Eligible evaluation tooling, but weaker than the retained stories."
+      },
+      {
+        "url": "https://cayu.ai/insights/how-to-improve-an-agent-from-production-runs",
+        "reason": "JSON-LD datePublished 2026-12-17T12:00:00+00:00, in the window. A product tutorial that turns failed production sessions into eval cases. Vendor tutorial; weaker than the retained stories."
+      },
+      {
+        "url": "https://langfuse.com/changelog/2026-12-17-topics-custom-facets",
+        "reason": "Visible label December 17, 2026, in the window. Custom facets in Topics, a beta feature. Incremental; weaker than the retained stories."
+      },
+      {
+        "url": "https://www.datadoghq.com/blog/monitor-tensormesh-inference/",
+        "reason": "JSON-LD datePublished 2026-12-17, in the window. Datadog integration for Tensormesh inference metrics. Partner integration announcement; weaker than the retained stories."
+      },
+      {
+        "url": "https://www.elastic.co/observability-labs/blog/beats-opentelemetry-receivers-zero-allocation-queue",
+        "reason": "JSON-LD datePublished 2026-12-17T19:08:09.000Z, in the window. Collector memory design for log and metric Beats. Traditional observability without a concrete AI link."
+      },
+      {
+        "url": "https://www.datadoghq.com/blog/datadog-byoc-for-apm/",
+        "reason": "JSON-LD datePublished 2026-12-17, in the window. Trace storage in the customer cloud account. Traditional APM; no concrete AI link."
+      },
+      {
+        "url": "https://opentelemetry.io/blog/2026/reliability-and-security-share-more-signals/",
+        "reason": "Metadata 2026-12-17, in the window. General reliability and security signals; not about AI systems."
+      },
+      {
+        "url": "https://www.honeycomb.io/blog/what-is-an-ai-sre-guide",
+        "reason": "JSON-LD datePublished 2026-12-17T14:00:00+00:00, in the window. A general guide to AI SRE agents; weaker than the retained stories."
+      },
+      {
+        "url": "https://bronto.io/blog/langfuse-llm-observability-what-it-covers-and-where-it-stops",
+        "reason": "JSON-LD datePublished 2026-12-17T16:51:00+00:00, in the window. A vendor explainer about the scope of Langfuse; general guidance."
+      },
+      {
+        "url": "https://www.yassir.studio/en/library/agent-observability-tracing-evaluation-and-reliable-ai-operations",
+        "reason": "JSON-LD datePublished 2026-12-17T11:02:33.834Z, in the window. A general guide to agent observability; weaker than the retained stories."
+      },
+      {
+        "url": "https://developers.redhat.com/articles/2026/12/17/agent-observability-multi-agent-ai-mlflow",
+        "reason": "The page got HTTP 403, so the original publication date and the content could not be verified. Excluded."
+      },
+      {
+        "url": "https://www.patronus.ai/blog/llm-abliteration-weight-space-programming",
+        "reason": "JSON-LD datePublished 2026-12-17, in the window. Model weight editing research; off the beat."
+      },
+      {
+        "url": "https://www.elastic.co/blog/elastic-aws-reinvent-2026",
+        "reason": "JSON-LD datePublished 2026-12-17, in the window. Partnership announcement; off the beat."
+      },
+      {
+        "url": "https://livekit.com/blog/muse-realtime-voice-meta-livekit-agents",
+        "reason": "JSON-LD datePublished 2026-12-17T16:00:00.000Z, in the window. Voice model integration; off the beat."
+      },
+      {
+        "url": "https://newrelic.com/blog/observability/trusted-autonomy-observability-gartner-iocs-2026",
+        "reason": "JSON-LD datePublished 2026-12-17, in the window. Conference impressions; general commentary."
+      },
+      {
+        "url": "https://newrelic.com/blog/observability/amc-theatres-alight-ai-ready-operations",
+        "reason": "JSON-LD datePublished 2026-12-17, in the window. Customer session recap; general commentary."
+      },
+      {
+        "url": "https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories",
+        "reason": "HN 50929501 on 2026-12-17 links the raven-1 post. Covered in the 2026-12-17 edition; duplicate."
+      },
+      {
+        "url": "https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform/",
+        "reason": "HN 50931210 on 2026-12-17 links the Harbor post. Covered in the 2026-12-17 edition; duplicate."
+      },
+      {
+        "url": "https://blog.github.com/ai-and-ml/github-copilot/how-to-use-evals-to-make-github-copilot-more-effective/",
+        "reason": "HN 50937753 on 2026-12-17. article:published_time 2026-12-16T17:31:44.000Z. Outside the window."
+      },
+      {
+        "url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/",
+        "reason": "HN 50930301 on 2026-12-17. JSON-LD datePublished 2026-12-15T16:00:00+00:00. Outside the window."
+      },
+      {
+        "url": "https://github.com/BlackBadHope/agentops-10d",
+        "reason": "Show HN 50931366 on 2026-12-17. Repository created 2026-12-17T05:43:22Z. A telemetry dataset release with dense claims; weaker than the retained stories."
+      },
+      {
+        "url": "https://evaldiff.miaodui.workers.dev/try",
+        "reason": "Show HN 50934326 on 2026-12-17. The page has no publication date. Small eval diff tool with paid tiers."
+      },
+      {
+        "url": "https://github.com/monaa-research/monaa-guard",
+        "reason": "Show HN 50938179 on 2026-12-17. Repository created 2026-11-28. Token reduction proxy and firewall; off the beat."
+      },
+      {
+        "url": "https://watchdog.io/blog/watchdog",
+        "reason": "Show HN 50936258 on 2026-12-17. Time element 2026-12-17. Website analytics storage; off the beat."
+      },
+      {
+        "url": "https://github.com/Arize-ai/openinference/releases/tag/%40arizeai/openinference-instrumentation-claude-agent-sdk%400.3.14",
+        "reason": "Stable release published 2026-12-17T07:06:21Z. Counts prompt-cache tokens on the agent span. A real fix, but narrow; weaker than the retained stories."
+      },
+      {
+        "url": "https://github.com/langfuse/langfuse/releases/tag/v4.100.0",
+        "reason": "Stable release published 2026-12-17T12:56:57Z. Many small features across Topics, billing, gateway and internal eval flags, without one substantive change. Too sparse for a story."
+      },
+      {
+        "url": "https://github.com/langfuse/langfuse/releases/tag/v4.101.0",
+        "reason": "Stable release published 2026-12-17T22:32:18Z. Small fixes and UI changes. Too sparse."
+      },
+      {
+        "url": "https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-evals-v5.1.1",
+        "reason": "Stable release published 2026-12-17T23:38:36Z. Template security fixes. Narrow."
+      },
+      {
+        "url": "https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-client-v5.1.0",
+        "reason": "Stable release published 2026-12-17T23:50:45Z. API schema additions and fixes. Too sparse."
+      },
+      {
+        "url": "https://github.com/langwatch/langwatch/releases/tag/langwatch%40v3.36.0",
+        "reason": "Stable release published 2026-12-17T13:19:22Z. Many small features, without one substantive change. Too sparse."
+      },
+      {
+        "url": "https://github.com/Arize-ai/openinference/releases/tag/python-openinference-instrumentation-openai-v0.1.81",
+        "reason": "Stable release published 2026-12-17T04:43:43Z. One of about 35 OpenInference Python instrumentation releases on 2026-12-17 that bump a minimum dependency. Too sparse."
+      }
+    ],
+    "note": "Scoped sweep; no claim of exhaustive coverage. The Galileo listing redirected to a Splunk product page with HTTP 403. The SigNoz feed had no new /blog/ links compared with seen.json. The configured GitHub watchlist had 43 stable release candidates published on 2026-12-17, mostly OpenInference dependency bumps, and none was retained. The infographic fields are not complete: image_width, image_height, and provenance reviewed, sha256 and optimization stay open until the built-in generated images exist and are reviewed."
+  },
+  "stories": [
+    {
+      "title": "See every model and tool call of an agent session",
+      "publisher": "Cloudflare",
+      "url": "https://developers.cloudflare.com/changelog/post/2026-12-17-agent-tracing/",
+      "published": "2026-12-17",
+      "source": "news",
+      "category_key": "agents",
+      "summary": "Cloudflare added agent tracing for agents that run on its platform. It records every model call, tool call, prompt, response and token use of a session in one trace.",
+      "body": [
+        "Cloudflare Agents is the Cloudflare platform for building AI agents. A trace is the full record of one agent run, and a span is one step in it.",
+        "The changelog says that agent tracing lets a team understand what an agent did in every session.",
+        "First, a team turns on agent tracing in its Observability settings. Then it adds an OTLP binding, which links the Worker to the OpenTelemetry trace intake. Finally, it passes that binding to the tracing option of the agent framework. Supported frameworks include Pi, the AI SDK and Flue.",
+        "Pi and Flue agent runs stay together in one trace across invocations and restarts. Engineers can inspect sessions in the Agents dashboard as a session replay or a trace waterfall. When Workers traces are on, platform operations, such as database queries, appear next to the model and tool calls.",
+        "By default, agent tracing records prompts, responses, tool arguments and results, and errors. The documentation says that this content can contain personal or sensitive data. A team can set content to false for metadata only. The traces follow the OpenTelemetry GenAI semantic conventions and can go to a compatible OpenTelemetry destination.",
+        "Teams that used agent traces through Workers traces alone must upgrade and add the binding. Until they do, their agents no longer appear in the Agents dashboard."
+      ],
+      "format": "full",
+      "image": "/edition-images/2026-12-18/cloudflare-see-every-model-and-tool-call-of-an-agent-session.webp",
+      "takeaway": "Teams that run agents on Cloudflare can turn on agent tracing to see each session as one trace. They should decide whether to record message and tool content, because content recording is on by default. Existing users of agent traces through Workers traces should follow the migration steps.",
+      "dedupe_key": "article:developers.cloudflare.com/changelog/post/2026-12-17-agent-tracing",
+      "interest_score": 8,
+      "score_reason": "Primary-source launch of agent tracing with full-run traces, content recording defaults and OpenTelemetry GenAI export on a major platform.",
+      "source_evidence": {
+        "url": "https://developers.cloudflare.com/changelog/post/2026-12-17-agent-tracing/",
+        "publication_date": "2026-12-17",
+        "raw_date": "2026-12-17",
+        "method": "Visible label 'December 17, 2026' with time datetime 2026-12-17, and JSON-LD datePublished 2026-12-17, on the original Cloudflare changelog entry. The entry has a date without a time, so raw_date holds the calendar date."
+      },
+      "image_provenance": {
+        "kind": "generated-editorial",
+        "generator": "built-in-imagegen",
+        "prompt": "Use case: infographic-diagram\nAsset type: newspaper story infographic, a standalone PNG\nPrimary request: explain how Cloudflare agent tracing keeps one agent run, with its model calls and tool calls, in one trace, and how teams inspect it and control recorded content\nSource-supported facts: agent tracing shows every model call, tool call, prompt, response and token spent in a single trace; Pi and Flue runs, including multi-step runs and retries, stay together in one trace across invocations and restarts; engineers can inspect sessions in the Agents dashboard through a session replay and a trace waterfall; with Workers traces turned on, platform operations such as model fetch calls and database queries appear alongside model and tool calls; content is recorded by default, and a setting records metadata only; traces follow the OpenTelemetry GenAI semantic conventions and can be exported to a compatible OpenTelemetry destination\nStyle: warm cream newsprint background, dark ink, restrained blue and orange accents, flat simple line art, generous spacing\nComposition: landscape 4:3; a clear title at the top; on the left one tall box that holds a vertical list of the steps of one agent run; from that box two arrows to two boxes stacked in the middle; from the middle boxes one arrow to a right box; a small side note under the right box; readable at article width\nText (verbatim), and no other text: title 'See every model and tool call of an agent session'; left box 'One agent run: model calls and tool calls'; upper middle box 'Session replay'; lower middle box 'Trace waterfall'; right box 'Agents dashboard or export to OpenTelemetry'; small side note 'Content recorded by default'\nConstraints: no invented metrics, no numbers, no unsupported product architecture, no fake screenshots, no unrelated logos, no Cloudflare logo, no footer band, no caption, no watermark, no \"AI-generated\" label; very little text\nIMPORTANT: Do NOT add any footer band, bottom strip, caption, tagline, stars or decorative ornaments. The only text in the image is the title and the labels listed above. Leave the bottom area empty cream paper.",
+        "based_on": [
+          "https://developers.cloudflare.com/changelog/post/2026-12-17-agent-tracing/"
+        ],
+        "reviewed": true,
+        "sha256": "0146da1d27f38f1e27829e4f767a8ba74d2918ec3bdd694d982f35444306209f",
+        "optimization": {
+          "format": "webp",
+          "quality": 82,
+          "max_width": 1440,
+          "source_sha256": "3e586511900afc3d56fbed3384ae1e2f30e9010433d8b71ddce0e360d2ba3e77"
+        }
+      },
+      "image_width": 1152,
+      "image_height": 864
+    },
+    {
+      "title": "Route AI agent traces to each tool with its own rules",
+      "publisher": "OpenSpans",
+      "url": "https://github.com/openspans/openspans",
+      "published": "2026-12-17",
+      "source": "hn",
+      "hn_id": "50936318",
+      "comments": "https://news.ycombinator.com/item?id=50936318",
+      "category_key": "observability",
+      "summary": "OpenSpans is an open-source router for AI agent traces. Agents send their traces once, and the router decides what each destination receives, such as a full copy, a sample or a redacted copy.",
+      "body": [
+        "OpenSpans is an open-source router for AI agent traces. Agents send their traces to the router over OpenTelemetry, an open standard for telemetry data.",
+        "The project README says that most teams keep agent traces in three or four places, such as an evaluation tool or a log store. Each place wants a different slice of the data, and some of them should not see user prompts.",
+        "First, a team points the exporter of each agent at the router and gives it a key. Then the team writes one YAML configuration file with the destinations and the routing rules.",
+        "Each route can have its own rules. One destination can keep a full copy in the team's own S3 bucket or in Kafka. Another can get the errors and a sample of whole sessions. A transform can hash emails and API keys, or drop prompts, for one destination while the internal copy stays complete.",
+        "Every destination has its own queue, so when one destination stalls, traces keep flowing to the others. The router keeps no state, so a restart loses the spans that wait in its memory queues. For replay, the README suggests a durable sink such as Kafka.",
+        "The README says that OpenSpans does not replace tools such as Langfuse, Braintrust or Datadog. It feeds them."
+      ],
+      "format": "full",
+      "image": "/edition-images/2026-12-18/openspans-route-agent-traces-to-each-tool-with-its-own-rules.webp",
+      "takeaway": "Teams that send agent traces to several tools can put one router in front of them. They can keep the routing, sampling and redaction rules in one file. They should plan for the loss of queued spans on a restart, and add a durable sink if they need replay.",
+      "dedupe_key": "hn-original:50936318",
+      "interest_score": 7,
+      "score_reason": "First-party Show HN release of an open-source router for agent traces with per-destination routing, sampling and redaction, but the claims come from the project itself and there is no independent evidence.",
+      "source_evidence": {
+        "url": "https://github.com/openspans/openspans",
+        "publication_date": "2026-12-17",
+        "raw_date": "2026-12-17T14:33:08Z",
+        "method": "First-party Show HN announcement 50936318, confirmed by the official HN API at 2026-12-17T14:33:08Z. The GitHub repository openspans/openspans was created 2026-12-17T12:16:10Z, and its first stable release v1.0.0 was published 2026-12-17T13:02:42Z."
+      },
+      "image_provenance": {
+        "kind": "generated-editorial",
+        "generator": "built-in-imagegen",
+        "prompt": "Use case: infographic-diagram\nAsset type: newspaper story infographic, a standalone PNG\nPrimary request: explain how OpenSpans routes AI agent traces from one send to several destinations, each with its own rules for sampling, filtering and redaction\nSource-supported facts: agents send their traces once over OpenTelemetry to the router; the rules live in one configuration file; one destination can keep a full copy in the team's own storage; another destination can get errors and a sample of whole sessions; personal data such as emails and API keys can be hashed, and prompts removed, before traces reach a vendor; every destination has its own queue, so a stalled destination does not stop the others\nStyle: warm cream newsprint background, dark ink, restrained blue and orange accents, flat simple line art, generous spacing\nComposition: landscape 4:3; a clear title at the top; a flow from left to right; one left box for the agents, one arrow into a middle box for the router; from the router three arrows to three boxes stacked on the right, one for each destination; readable at article width\nText (verbatim), and no other text: title 'Route agent traces to each tool with its own rules'; left box 'AI agents send traces once'; middle box 'OpenSpans router: rules in one file'; upper right box 'Own storage: full copy'; middle right box 'Evaluation tool: errors and a sample'; lower right box 'Vendor tool: personal data hashed'\nConstraints: no invented metrics, no numbers, no unsupported product architecture, no fake screenshots, no unrelated logos, no footer band, no caption, no watermark, no \"AI-generated\" label; very little text\nIMPORTANT: Do NOT add any footer band, bottom strip, caption, tagline, stars or decorative ornaments. The only text in the image is the title and the labels listed above. Leave the bottom area empty cream paper.",
+        "based_on": [
+          "https://github.com/openspans/openspans"
+        ],
+        "reviewed": true,
+        "sha256": "111bf37d33f973b69c415a07ca4cd5ae45ea33bad1361cd78b55370c738ca226",
+        "optimization": {
+          "format": "webp",
+          "quality": 82,
+          "max_width": 1440,
+          "source_sha256": "cc4952e6cf6931c0c92b9ec85704a29eecece90dba82c8ef2b465b038460e53b"
+        }
+      },
+      "image_width": 1152,
+      "image_height": 864
+    },
+    {
+      "title": "See agents, conversations and eval results in one place",
+      "publisher": "Dash0",
+      "url": "https://www.dash0.com/changelog/ai-observability-is-generally-available",
+      "published": "2026-12-17",
+      "source": "news",
+      "category_key": "observability",
+      "summary": "Dash0 made its AI Observability views for agents, conversations and evals generally available. They show what each agent did, what each user saw and whether the answer was good.",
+      "body": [
+        "Dash0 is an observability platform built on OpenTelemetry, an open standard for telemetry data. An eval is a check that scores an answer.",
+        "The changelog says that Dash0 could already show agent response times and costs. The new views add what each agent did and whether the answer was good.",
+        "First, the Agents view lists every agent with its turns, tool errors, response time, cost and eval results. The values appear next to the previous period, so a change that makes an agent slower or costlier shows as a jump. Tool and MCP server error rates are listed per agent.",
+        "Then the Conversations view shows a conversation turn by turn, as the user saw it, with each tool call, its arguments and its result. For a reported bad answer, a team can filter by the conversation ID and show only errors.",
+        "Finally, evals score agent answers with an LLM judge as the spans arrive. Each verdict sits on the span that it judged, with a one-sentence explanation. A check rule from an eval can notify the team when failures rise.",
+        "Agents come from agent invocation spans, and conversations come from the conversation ID attribute. The transcript, and evals that read messages, need instrumentation that captures message content."
+      ],
+      "format": "full",
+      "image": "/edition-images/2026-12-18/dash0-see-agents-conversations-and-eval-results-in-one-place.webp",
+      "takeaway": "Teams that send OpenTelemetry GenAI spans to Dash0 can use these views to connect agent cost, tool errors, conversations and answer quality. They should check that their instrumentation records message content and conversation IDs, because the transcripts and some evals need them.",
+      "dedupe_key": "article:dash0.com/changelog/ai-observability-is-generally-available",
+      "interest_score": 8,
+      "score_reason": "Primary-source general availability of agent, conversation and eval views built from OpenTelemetry GenAI spans, with stated data requirements and cost limits.",
+      "source_evidence": {
+        "url": "https://www.dash0.com/changelog/ai-observability-is-generally-available",
+        "publication_date": "2026-12-17",
+        "raw_date": "2026-12-17T09:00:00.000Z",
+        "method": "JSON-LD datePublished 2026-12-17T09:00:00.000Z and visible label 'Dec 17, 2026' on the original Dash0 changelog entry. The JSON-LD dateModified 2026-12-15T12:29:33.000Z is earlier than publication and is not used."
+      },
+      "image_provenance": {
+        "kind": "generated-editorial",
+        "generator": "built-in-imagegen",
+        "prompt": "Use case: infographic-diagram\nAsset type: newspaper story infographic, a standalone PNG\nPrimary request: explain how the Dash0 AI Observability views show each agent, each conversation and the evaluation result of each answer, built from OpenTelemetry GenAI spans\nSource-supported facts: the Agents view lists every agent with its turns, errored tool calls, response time, cost and eval results; cost flows from each service to its agents and the models they call; tool and MCP server error rates are listed per agent; the Conversations view shows a conversation turn by turn with every tool call, its arguments and its result; evals score answers with an LLM judge as the spans arrive, and each verdict sits on the span it judged; a check rule from an eval can notify a team when failures rise; the agents come from agent invocation spans and the conversations from the conversation identifier\nStyle: warm cream newsprint background, dark ink, restrained blue and orange accents, flat simple line art, generous spacing\nComposition: landscape 4:3; a clear title at the top; at the bottom one wide box for the incoming spans; three arrows go up from it to three boxes in a row; the right box has a small note under it; readable at article width\nText (verbatim), and no other text: title 'See agents, conversations and eval results in one place'; bottom box 'OpenTelemetry GenAI spans'; left box 'Agents: turns, errors, cost'; middle box 'Conversations: turn by turn with tool calls'; right box 'Evals: an LLM judge scores each answer'; small note under the right box 'Check rule alerts when failures rise'\nConstraints: no invented metrics, no numbers, no unsupported product architecture, no fake screenshots, no unrelated logos, no Dash0 logo, no footer band, no caption, no watermark, no \"AI-generated\" label; very little text\nIMPORTANT: Do NOT add any footer band, bottom strip, caption, tagline, stars or decorative ornaments. The only text in the image is the title and the labels listed above. Leave the bottom area empty cream paper.",
+        "based_on": [
+          "https://www.dash0.com/changelog/ai-observability-is-generally-available"
+        ],
+        "reviewed": true,
+        "sha256": "1f2793a22b21c4cb7610d6a02c6ed489a8ac7aa6e9e798121a4de346bb6f0ee6",
+        "optimization": {
+          "format": "webp",
+          "quality": 82,
+          "max_width": 1440,
+          "source_sha256": "6aa5e7f5c884c0ad391f662235503ede39b314c2c5d5944612b70d014148f795"
+        }
+      },
+      "image_width": 1152,
+      "image_height": 864
+    },
+    {
+      "title": "Measure whether agent tools complete developer tasks",
+      "publisher": "Datadog",
+      "url": "https://www.datadoghq.com/blog/engineering/measuring-agent-experience/",
+      "published": "2026-12-17",
+      "source": "news",
+      "category_key": "evals",
+      "summary": "A Datadog engineering post explains how a team measured agent experience for its CI/CD tools for AI agents. The team ran developer tasks with and without its MCP toolset, and the results changed its priorities.",
+      "body": [
+        "The Datadog Software Delivery MCP toolset gives AI agents access to Datadog CI/CD and test data. MCP, the Model Context Protocol, connects AI agents to tools. The team calls agent experience how easily an agent completes a user task with a product.",
+        "The post says that internal users sometimes could not complete tasks with the MCP tools. Inside the team, opinions were mostly based on gut feeling.",
+        "First, the team defined a maturity model that rates capability groups against explicit criteria. Then it built an evaluation set of developer tasks from Datadog Agent Observability traces and user feedback. Each task had an expected result and grading criteria.",
+        "The team compared three configurations with Claude Code. The baseline turned off the Software Delivery MCP. The other two turned it on, with and without third-party tools. Each test ran three to five times per configuration, and a grading agent evaluated the results.",
+        "In the baseline, Claude Code passed 11 of 16 tasks. Both MCP configurations passed more tasks, but the baseline showed that agents could already do many tasks with other tools. The team then improved tool descriptions and error messages and added write tools.",
+        "The team now runs an experiment before it adds a tool, skill or prompt to its MCP. It reruns the evaluations when models change."
+      ],
+      "format": "full",
+      "image": "/edition-images/2026-12-18/datadog-measure-whether-agent-tools-complete-developer-tasks.webp",
+      "takeaway": "Teams that build MCP tools for AI agents can measure agent experience with realistic tasks and a baseline that turns their tools off. The baseline shows where the tools add value and where existing tools are already sufficient.",
+      "dedupe_key": "article:datadoghq.com/blog/engineering/measuring-agent-experience",
+      "interest_score": 7,
+      "score_reason": "Primary-source engineering account of evaluating agent tools with task sets, baselines and grading, with reported results; narrower than a product release.",
+      "source_evidence": {
+        "url": "https://www.datadoghq.com/blog/engineering/measuring-agent-experience/",
+        "publication_date": "2026-12-17",
+        "raw_date": "2026-12-17T00:00:00.000Z",
+        "method": "JSON-LD datePublished 2026-12-17T00:00:00.000Z, article metadata 2026-12-17 and visible time element 'Dec 17, 2026' on the original Datadog blog post."
+      },
+      "image_provenance": {
+        "kind": "generated-editorial",
+        "generator": "built-in-imagegen",
+        "prompt": "Use case: infographic-diagram\nAsset type: newspaper story infographic, a standalone PNG\nPrimary request: explain how the Datadog Software Delivery MCP team measured agent experience by running the same developer tasks with and without its MCP toolset, and then improved the tools\nSource-supported facts: agent experience is how easy it is for an AI agent to use a product to complete a user's task correctly and safely; the team defined a maturity model with explicit criteria; the evaluation set covered developer tasks with an expected result and grading criteria; the baseline turned off the Software Delivery MCP, and other configurations turned it on; a grading agent evaluated the results, and people reviewed uncertain grades; after the results, the team improved tool descriptions and error messages and added write tools\nStyle: warm cream newsprint background, dark ink, restrained blue and orange accents, flat simple line art, generous spacing\nComposition: landscape 4:3; a clear title at the top; one box on the left for the developer tasks; two arrows from it to two boxes stacked in the middle, one for the baseline and one for the configuration with the toolset; both middle boxes lead to one grading box, and then an arrow leads to a right box; readable at article width\nText (verbatim), and no other text: title 'Measure whether agent tools complete developer tasks'; left box 'Developer tasks with expected results'; upper middle box 'Baseline: MCP toolset off'; lower middle box 'MCP toolset on'; grading box 'Grading agent, then human review'; right box 'Improve descriptions, errors and tools'\nConstraints: no invented metrics, no numbers, no pass counts, no unsupported product architecture, no fake screenshots, no unrelated logos, no Datadog logo, no footer band, no caption, no watermark, no \"AI-generated\" label; very little text\nIMPORTANT: Do NOT add any footer band, bottom strip, caption, tagline, stars or decorative ornaments. The only text in the image is the title and the labels listed above. Leave the bottom area empty cream paper.\nSTRICT: Draw NO toggle switches or on/off icons. The two middle boxes are parallel alternatives: one arrow from the left box to 'Baseline: MCP toolset off' and one arrow from the left box to 'MCP toolset on'. Do NOT draw any arrow between the baseline box and the 'MCP toolset on' box. Draw one arrow from the baseline box to the grading box and one arrow from the 'MCP toolset on' box to the grading box.",
+        "based_on": [
+          "https://www.datadoghq.com/blog/engineering/measuring-agent-experience/"
+        ],
+        "reviewed": true,
+        "sha256": "ea29668a64741b9c302acc1c01ebff221f6be8361e9ca45896b505fd33cb1a40",
+        "optimization": {
+          "format": "webp",
+          "quality": 82,
+          "max_width": 1440,
+          "source_sha256": "8b9b7ca9d0b702744c065bb53ae6eb7f221dcabb622b3de2161fb3129e5d17e0"
+        }
+      },
+      "image_width": 1152,
+      "image_height": 864
+    },
+    {
+      "title": "Test a new model on real traffic before users see it",
+      "publisher": "LaunchDarkly",
+      "url": "https://launchdarkly.com/changelog/test-a-new-model-on-real-traffic-with-shadow-testing/",
+      "published": "2026-12-17",
+      "source": "news",
+      "category_key": "evals",
+      "summary": "LaunchDarkly added shadow testing for AI agents. It copies some live requests to a candidate model or prompt. The same judges score both answers, and users get only the live answer.",
+      "body": [
+        "LaunchDarkly is a platform that controls feature releases and manages models and prompts for AI agents. A variation is one version of a model or prompt configuration. A judge is a model that scores an answer against a set of criteria.",
+        "The changelog says that teams can now test a new model or prompt on real production traffic. They can do this before any user sees the new model or prompt.",
+        "First, shadow testing sends a copy of a share of the live requests to a candidate variation in the background. Then the same judges score the answer of the live variation and the answer of the candidate. Finally, the results show quality, cost and latency side by side.",
+        "Users only ever get the answer from the live variation. When the candidate holds up, the team can move it into a guarded rollout from the same configuration.",
+        "Shadow testing works in the Python, Node.js and Go AI SDKs. Each shadowed request, and each judge that scores it, counts toward the AI runs of the account. Each one is also an extra call to the model provider, so the changelog says to start with a small share of traffic."
+      ],
+      "format": "full",
+      "image": "/edition-images/2026-12-18/launchdarkly-test-a-new-model-on-real-traffic-before-users-see-it.webp",
+      "takeaway": "Teams that plan to change the model or prompt of a production agent can compare the candidate with the live version first. The comparison uses real traffic before a rollout. They should start with a small share of traffic, because each shadowed request and each judge call adds model provider calls.",
+      "dedupe_key": "article:launchdarkly.com/changelog/test-a-new-model-on-real-traffic-with-shadow-testing",
+      "interest_score": 7,
+      "score_reason": "Primary-source release of shadow testing that compares a candidate model or prompt with the live one on production traffic; the changelog entry is short.",
+      "source_evidence": {
+        "url": "https://launchdarkly.com/changelog/test-a-new-model-on-real-traffic-with-shadow-testing/",
+        "publication_date": "2026-12-17",
+        "raw_date": "2026-12-17",
+        "method": "Visible label 'December 17, 2026' on the original LaunchDarkly changelog entry. The page has no machine-readable timestamp, so raw_date holds the visible calendar date."
+      },
+      "image_provenance": {
+        "kind": "generated-editorial",
+        "generator": "built-in-imagegen",
+        "prompt": "Use case: infographic-diagram\nAsset type: newspaper story infographic, a standalone PNG\nPrimary request: explain how LaunchDarkly shadow testing sends a copy of some live requests to a candidate model or prompt, scores both answers with the same judges, and keeps the live answer for users\nSource-supported facts: shadow testing sends a copy of a share of live requests to a candidate variation in the background; the same judges score both answers; quality, cost and latency appear side by side; users only ever get the answer from the live variation; when the candidate holds up, it can move into a guarded rollout from the same config; each shadowed request and each judge that scores it is an extra call to the model provider\nStyle: warm cream newsprint background, dark ink, restrained blue and orange accents, flat simple line art, generous spacing\nComposition: landscape 4:3; a clear title at the top; a flow from left to right; one left box for live requests; the path splits into an upper row with the live variation and a lower row with the candidate; the upper row continues to a user box; both rows lead to one judge box, and then to a comparison box on the right; readable at article width\nText (verbatim), and no other text: title 'Test a new model on real traffic before users see it'; left box 'Live requests'; upper middle box 'Live variation'; lower middle box 'Candidate: copy of some requests'; user box 'Users get the live answer only'; judge box 'Same judges score both answers'; right box 'Quality, cost and latency side by side'\nConstraints: no invented metrics, no numbers, no unsupported product architecture, no fake screenshots, no unrelated logos, no LaunchDarkly logo, no footer band, no caption, no watermark, no \"AI-generated\" label; very little text\nIMPORTANT: Do NOT add any footer band, bottom strip, caption, tagline, stars or decorative ornaments. The only text in the image is the title and the labels listed above. Leave the bottom area empty cream paper.\nSTRICT: Exactly five arrows in total: (1) from 'Live requests' to 'Live variation'; (2) from 'Live requests' to 'Candidate: copy of some requests'; (3) from 'Live variation' to 'Users get the live answer only'; (4) from 'Live variation' down to 'Same judges score both answers'; (5) from 'Candidate: copy of some requests' to 'Same judges score both answers'; plus one arrow from the judge box to 'Quality, cost and latency side by side'. The 'Users get the live answer only' box has NO outgoing arrow. Do not draw any arrow from the users box. No exclamation marks, no warning badges, no stray arrows.",
+        "based_on": [
+          "https://launchdarkly.com/changelog/test-a-new-model-on-real-traffic-with-shadow-testing/"
+        ],
+        "reviewed": true,
+        "sha256": "2b0b7507422dbd2722ab3df9e0d5265e469934c1145cc6c56808a7ef37bfbd27",
+        "optimization": {
+          "format": "webp",
+          "quality": 82,
+          "max_width": 1440,
+          "source_sha256": "f071b2a3a89d78277130e1be1246ea5bd013388144c0d6e80840bb9688f8479d"
+        }
+      },
+      "image_width": 1152,
+      "image_height": 864
+    }
+  ]
+}
